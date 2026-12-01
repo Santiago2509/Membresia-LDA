@@ -105,34 +105,11 @@ export default function CatalogoClient({ initialContents, initialCourses = [], i
 
   return (
     <div className="space-y-10">
-      <div className="space-y-6 rounded-[2rem] bg-white p-5 shadow-[0_10px_40px_rgba(11,31,58,0.06)] sm:p-8">
-        {/* Buscador */}
-        <label className="relative block">
-          <span className="sr-only">Buscar en el catálogo</span>
-          <Icon name="search" className="pointer-events-none absolute left-5 top-1/2 h-6 w-6 -translate-y-1/2 text-body" />
-          <input
-            type="search"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Buscar: crisis, respiración, pensamientos…"
-            className="h-16 w-full rounded-2xl border-2 border-ink/10 bg-paper pl-14 pr-14 text-lg text-ink placeholder:text-body/70 focus:border-brand focus:bg-white focus:outline-none"
-          />
-          {searchTerm && (
-            <button
-              type="button"
-              onClick={() => setSearchTerm('')}
-              aria-label="Borrar búsqueda"
-              className="absolute right-4 top-1/2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-body hover:bg-ink/5"
-            >
-              <Icon name="close" className="h-5 w-5" />
-            </button>
-          )}
-        </label>
-
-        {/* Formatos */}
-        <div>
-          <p className="mb-3 text-base font-semibold text-ink">¿Qué quieres ver?</p>
-          <div className="flex flex-wrap gap-2.5" role="group" aria-label="Filtrar por formato">
+      {/* Barra de búsqueda y filtros: compacta y sutil */}
+      <div className="space-y-4 border-b border-ink/10 pb-6">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          {/* Formatos */}
+          <div className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1 lg:pb-0" role="group" aria-label="Filtrar por formato">
             {typeOptions.map((opt) => {
               const isActive = selectedType === opt.key;
               return (
@@ -141,23 +118,46 @@ export default function CatalogoClient({ initialContents, initialCourses = [], i
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setSelectedType(opt.key)}
-                  className={`inline-flex h-12 cursor-pointer items-center gap-2 rounded-full border-2 px-5 text-base font-semibold transition-colors ${
-                    isActive ? 'border-ink bg-ink text-white' : 'border-ink/10 bg-white text-ink hover:border-ink/40'
+                  className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[15px] font-medium transition-colors ${
+                    isActive ? 'bg-ink text-white' : 'text-body hover:bg-ink/5 hover:text-ink'
                   }`}
                 >
-                  <Icon name={opt.icon} className="h-5 w-5" />
+                  <Icon name={opt.icon} className="h-4 w-4" />
                   {opt.label}
                 </button>
               );
             })}
           </div>
+
+          {/* Buscador */}
+          <label className="relative block w-full lg:w-72">
+            <span className="sr-only">Buscar en el catálogo</span>
+            <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-body" />
+            <input
+              type="search"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Buscar…"
+              className="h-10 w-full rounded-full border border-ink/15 bg-white pl-10 pr-9 text-[15px] text-ink placeholder:text-body/60 focus:border-ink/40 focus:outline-none"
+            />
+            {searchTerm && (
+              <button
+                type="button"
+                onClick={() => setSearchTerm('')}
+                aria-label="Borrar búsqueda"
+                className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-body hover:bg-ink/5"
+              >
+                <Icon name="close" className="h-4 w-4" />
+              </button>
+            )}
+          </label>
         </div>
 
-        {/* Temas */}
-        {categories.length > 0 && (
-          <div>
-            <p className="mb-3 text-base font-semibold text-ink">Temas</p>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por tema">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2" aria-live="polite">
+          {/* Temas */}
+          {categories.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar por tema">
+              <span className="mr-1 text-sm text-body">Temas:</span>
               {['all', ...categories].map((cat) => {
                 const isActive = cat === 'all' ? selectedCategory === 'all' : selectedCategory.toLowerCase() === cat.toLowerCase();
                 return (
@@ -166,32 +166,31 @@ export default function CatalogoClient({ initialContents, initialCourses = [], i
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`h-10 cursor-pointer rounded-full px-4 text-base transition-colors ${
-                      isActive ? 'bg-brand text-white' : 'bg-paper text-ink hover:bg-ink/10'
+                    className={`h-8 cursor-pointer rounded-full border px-3 text-sm transition-colors ${
+                      isActive ? 'border-ink bg-ink/5 font-semibold text-ink' : 'border-transparent text-body hover:text-ink'
                     }`}
                   >
-                    {cat === 'all' ? 'Todos los temas' : cat}
+                    {cat === 'all' ? 'Todos' : cat}
                   </button>
                 );
               })}
             </div>
-          </div>
-        )}
-
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 pt-5 text-base text-body" aria-live="polite">
-          <span>
-            {totalResults} {totalResults === 1 ? 'resultado encontrado' : 'resultados encontrados'}
-          </span>
-          {hasFilters && (
-            <button
-              type="button"
-              onClick={clearFilters}
-              className="inline-flex cursor-pointer items-center gap-1.5 font-semibold text-ink underline underline-offset-4"
-            >
-              <Icon name="refresh" className="h-4 w-4" />
-              Quitar filtros
-            </button>
+          ) : (
+            <span />
           )}
+
+          <span className="flex items-center gap-3 text-sm text-body">
+            {totalResults} {totalResults === 1 ? 'resultado' : 'resultados'}
+            {hasFilters && (
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="cursor-pointer font-semibold text-ink underline underline-offset-4"
+              >
+                Quitar filtros
+              </button>
+            )}
+          </span>
         </div>
       </div>
 

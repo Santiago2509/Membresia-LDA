@@ -40,90 +40,102 @@ export default async function CursoPage({ params }: { params: Promise<{ id: stri
 
   return (
     <div className="min-h-screen pt-28 pb-24 sm:pt-32">
-      <div className="mx-auto max-w-[1040px] px-4 sm:px-6 lg:px-10 space-y-10">
-        <Link
-          href="/catalogo"
-          className="inline-flex h-12 items-center gap-2 rounded-full border-2 border-ink/10 bg-white px-5 text-base font-semibold text-ink transition-colors hover:border-ink/40"
-        >
-          <Icon name="arrow-right" className="h-5 w-5 rotate-180" />
-          Volver al catálogo
+      <div className="mx-auto max-w-[880px] px-4 sm:px-6 lg:px-10">
+        <Link href="/catalogo" className="inline-flex items-center gap-1.5 text-[15px] font-medium text-body hover:text-ink">
+          <Icon name="arrow-right" className="h-4 w-4 rotate-180" />
+          Catálogo
         </Link>
 
-        {/* Portada y descripción */}
-        <header className="overflow-hidden rounded-[2rem] bg-white shadow-[0_10px_40px_rgba(11,31,58,0.06)]">
-          {course.cover_url && (
-            <img src={course.cover_url} alt="" className="aspect-[21/9] w-full object-cover" />
-          )}
-          <div className="space-y-4 p-6 sm:p-10">
-            <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-body">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-white">
-                <Icon name="school" className="h-4 w-4" />
-                Curso
-              </span>
-              <span>
-                {lessons.length} {lessons.length === 1 ? 'lección' : 'lecciones'}
-              </span>
-              {course.category && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span>{course.category}</span>
-                </>
-              )}
-            </p>
-            <h1 className="font-display text-4xl leading-[1.1] tracking-[-0.01em] text-ink sm:text-5xl">{course.title}</h1>
-            {course.description && (
-              <p className="whitespace-pre-line text-xl leading-relaxed text-body">{course.description}</p>
+        {/* Encabezado: solo el nombre del curso, sin imagen */}
+        <header className="mt-8 space-y-4 border-b border-ink/10 pb-10">
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold uppercase tracking-[0.12em] text-brand">
+            <span>Curso</span>
+            <span aria-hidden="true">·</span>
+            <span>
+              {lessons.length} {lessons.length === 1 ? 'lección' : 'lecciones'}
+            </span>
+            {course.category && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>{course.category}</span>
+              </>
             )}
-            {lessons[0] && (
+          </p>
+          <h1 className="font-display text-4xl leading-[1.1] tracking-[-0.01em] text-ink sm:text-5xl">{course.title}</h1>
+          {course.description && (
+            <p className="max-w-[60ch] whitespace-pre-line text-xl leading-relaxed text-body">{course.description}</p>
+          )}
+          {lessons[0] && (
+            <div className="pt-2">
               <Link
                 href={`/aula/contenido/${lessons[0].id}`}
                 prefetch={false}
-                className="inline-flex h-14 items-center gap-2 rounded-full bg-ink px-7 text-lg font-semibold text-white transition-colors hover:bg-brand"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-base font-semibold text-white transition-colors hover:bg-brand"
               >
-                Empezar el curso
+                Empezar por la lección 1
                 <Icon name="arrow-right" className="h-5 w-5" />
               </Link>
-            )}
-          </div>
+            </div>
+          )}
         </header>
 
-        {/* Lecciones en orden */}
-        <section className="space-y-4">
-          <h2 className="font-display text-3xl text-ink">Contenido del curso</h2>
+        {/* Recomendación de seguir el orden */}
+        {lessons.length > 1 && (
+          <div className="mt-10 flex gap-3 rounded-2xl bg-brand/[0.06] p-5 text-body">
+            <Icon name="spark" className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
+            <p className="text-base leading-relaxed">
+              <strong className="font-semibold text-ink">Te recomendamos seguir las lecciones en orden.</strong> Cada una se
+              apoya en la anterior, así que avanza paso a paso y a tu ritmo. Dentro de cada lección encontrarás el botón para
+              pasar a la siguiente.
+            </p>
+          </div>
+        )}
+
+        {/* Lecciones como una ruta numerada */}
+        <section className="mt-10" aria-labelledby="contenido-curso">
+          <h2 id="contenido-curso" className="mb-6 font-display text-2xl text-ink sm:text-3xl">
+            Ruta del curso
+          </h2>
           {lessons.length === 0 ? (
             <p className="rounded-2xl bg-white p-8 text-center text-lg text-body">Muy pronto estarán aquí las lecciones de este curso.</p>
           ) : (
-            <ol className="space-y-3">
+            <ol className="relative">
               {lessons.map((lesson, index) => {
                 const meta = TYPE_META[(lesson.type || '').toLowerCase()] || TYPE_META.article;
+                const isLast = index === lessons.length - 1;
                 return (
-                  <li key={lesson.id}>
+                  <li key={lesson.id} className="relative flex gap-4 sm:gap-6">
+                    {/* Número y línea que une los pasos */}
+                    <div className="flex flex-col items-center">
+                      <span className="z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-paper font-semibold text-ink sm:h-12 sm:w-12 sm:text-lg">
+                        {index + 1}
+                      </span>
+                      {!isLast && <span className="w-0.5 flex-1 bg-ink/15" aria-hidden="true" />}
+                    </div>
+
                     <Link
                       href={`/aula/contenido/${lesson.id}`}
                       prefetch={false}
-                      className="group flex items-center gap-4 rounded-[1.5rem] bg-white p-3 pr-5 shadow-[0_6px_24px_rgba(11,31,58,0.05)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_40px_rgba(11,31,58,0.1)] sm:gap-5"
+                      className="group mb-6 flex min-w-0 flex-1 items-center gap-4 rounded-2xl border border-ink/10 bg-white p-4 transition-all hover:border-ink/30 hover:shadow-[0_10px_30px_rgba(11,31,58,0.08)] sm:p-5"
                     >
-                      <span className="w-8 shrink-0 text-center font-display text-2xl text-body">{index + 1}</span>
-                      <div className="relative aspect-video w-28 shrink-0 overflow-hidden rounded-xl bg-[#e9e6df] sm:w-40">
-                        {lesson.thumbnail_url ? (
-                          <img src={lesson.thumbnail_url} alt="" className="h-full w-full object-cover" />
-                        ) : (
-                          <div className="flex h-full items-center justify-center text-body">
-                            <Icon name={meta.icon} className="h-8 w-8" />
-                          </div>
-                        )}
-                      </div>
                       <div className="min-w-0 flex-1">
-                        <p className="flex items-center gap-1.5 text-sm font-semibold text-body">
+                        <p className="flex items-center gap-1.5 text-sm font-medium text-body">
+                          <span>Lección {index + 1}</span>
+                          <span aria-hidden="true">·</span>
                           <Icon name={meta.icon} className="h-4 w-4" />
-                          {meta.label}
+                          <span>{meta.label}</span>
                         </p>
-                        <h3 className="mt-1 text-lg font-semibold leading-snug text-ink sm:text-xl">{lesson.title}</h3>
-                        {lesson.description && (
-                          <p className="mt-1 hidden line-clamp-2 text-base text-body sm:block">{lesson.description}</p>
-                        )}
+                        <h3 className="mt-1 text-lg font-semibold leading-snug text-ink group-hover:text-brand sm:text-xl">{lesson.title}</h3>
+                        {lesson.description && <p className="mt-1 line-clamp-2 text-base text-body">{lesson.description}</p>}
                       </div>
-                      <Icon name="lock" className="h-5 w-5 shrink-0 text-body" />
+                      {lesson.thumbnail_url && (
+                        <img
+                          src={lesson.thumbnail_url}
+                          alt=""
+                          className="hidden aspect-video w-32 shrink-0 rounded-xl object-cover sm:block"
+                        />
+                      )}
+                      <Icon name="lock" className="h-4 w-4 shrink-0 text-body/70" />
                     </Link>
                   </li>
                 );
@@ -133,18 +145,16 @@ export default async function CursoPage({ params }: { params: Promise<{ id: stri
         </section>
 
         {/* Llamado a la membresía */}
-        <section className="flex flex-col justify-between gap-4 rounded-[2rem] bg-ink p-8 text-white sm:flex-row sm:items-center">
+        <section className="mt-8 flex flex-col justify-between gap-4 rounded-2xl border border-ink/10 bg-white p-6 sm:flex-row sm:items-center">
           <div>
-            <h2 className="font-display text-2xl">Este curso es para miembros</h2>
-            <p className="mt-1 text-lg text-white/80">
-              Con la membresía accedes a este curso y a toda la biblioteca. Si ya eres miembro, inicia sesión.
-            </p>
+            <h2 className="text-lg font-semibold text-ink">Este curso es para miembros</h2>
+            <p className="mt-0.5 text-base text-body">Con la membresía accedes a este curso y a toda la biblioteca.</p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/login" className="inline-flex h-12 items-center rounded-full border-2 border-white/40 px-6 text-base font-semibold hover:bg-white/10">
+          <div className="flex flex-wrap gap-2">
+            <Link href="/login" className="inline-flex h-11 items-center rounded-full border border-ink/20 px-5 text-[15px] font-semibold text-ink hover:border-ink/50">
               Iniciar sesión
             </Link>
-            <Link href={EPAYCO_PLAN_URL} className="inline-flex h-12 items-center rounded-full bg-white px-6 text-base font-semibold text-ink hover:bg-white/90">
+            <Link href={EPAYCO_PLAN_URL} className="inline-flex h-11 items-center rounded-full bg-ink px-5 text-[15px] font-semibold text-white hover:bg-brand">
               Suscribirme · {MEMBERSHIP_PRICE_LABEL}/mes
             </Link>
           </div>
