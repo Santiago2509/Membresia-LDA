@@ -1,9 +1,8 @@
 import Link from 'next/link';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { TeamGrid } from '@/components/TeamGrid';
-import { Icon } from '@/components/ui/Icon';
+import TherapyCTA from '@/components/TherapyCTA';
 import { TEAM } from '@/lib/team';
-import { CLINIC } from '@/lib/clinic';
 
 export const metadata = {
   title: 'Nuestro equipo | Libre de Ansiedad',
@@ -24,25 +23,12 @@ export default function EquipoPage() {
           <TeamGrid members={TEAM} />
         </div>
 
-        <div className="mt-16 grid grid-cols-1 items-center gap-8 rounded-[2.5rem] border-2 border-ink/10 p-8 sm:p-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <h2 className="font-display text-3xl text-ink sm:text-4xl">¿Quieres trabajar con nuestro equipo?</h2>
-            <p className="mt-3 text-lg leading-relaxed text-body">
-              Agenda una valoración inicial gratis o escríbenos por WhatsApp y te ayudamos a elegir el acompañamiento
-              que necesitas.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 lg:col-span-5">
-            <a
-              href={CLINIC.whatsappTherapy}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-[#1f9d55] px-7 text-lg font-semibold text-white hover:bg-[#178a48]"
-            >
-              <Icon name="whatsapp" className="h-5 w-5" />
-              WhatsApp {CLINIC.phoneDisplay}
-            </a>
-          </div>
+        <div className="mt-16">
+          <TherapyCTA
+            eyebrow="Trabaja con nuestro equipo"
+            title="¿Quieres iniciar un proceso con nosotros?"
+            text="Escríbenos y te ayudamos a elegir el psicólogo y el acompañamiento que necesitas."
+          />
         </div>
 
         <p className="mt-10 text-center text-lg text-body">

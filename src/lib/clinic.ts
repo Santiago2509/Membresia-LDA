@@ -12,9 +12,14 @@ export const CLINIC = {
   whatsapp:
     'https://wa.me/573117606107?text=' +
     encodeURIComponent('Hola, te hablo desde la membresía de Libre de Ansiedad y quisiera recibir más información'),
-  whatsappTherapy:
+  /** Mensaje ya escrito para pedir una valoración con un psicólogo del centro. */
+  valoracionMessage:
+    'Hola, quiero agendar una valoración con un psicólogo de Libre de Ansiedad. ¿Me pueden indicar los pasos y los horarios disponibles?',
+  whatsappValoracion:
     'https://wa.me/573117606107?text=' +
-    encodeURIComponent('Hola, vengo de la membresía y quiero información sobre la terapia individual'),
+    encodeURIComponent(
+      'Hola, quiero agendar una valoración con un psicólogo de Libre de Ansiedad. ¿Me pueden indicar los pasos y los horarios disponibles?'
+    ),
   instagram: 'https://www.instagram.com/libredeansiedadoficial/',
   facebook: 'https://www.facebook.com/libredeansiedadoficial',
   youtube: 'https://www.youtube.com/c/LibredeAnsiedad',

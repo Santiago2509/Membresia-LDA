@@ -1,6 +1,7 @@
 import { AnimatedLogoIntro } from '@/components/AnimatedLogoIntro';
 import { Hero } from '@/components/Hero';
 import { FAQSection } from '@/components/FAQSection';
+import TherapyCTA from '@/components/TherapyCTA';
 import Link from 'next/link';
 import ContentCard from '@/components/ContentCard';
 import { BreathingExercise } from '@/components/BreathingExercise';
@@ -383,28 +384,11 @@ export default async function Home() {
 
       {/* 12. Acompañamiento 1 a 1 (servicios reales del centro) */}
       <section className="px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
-        <Reveal className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-8 rounded-[2.5rem] border-2 border-ink/10 p-8 sm:p-12 lg:grid-cols-12 lg:p-14">
-          <div className="lg:col-span-7">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-calm">Terapia con un psicólogo</p>
-            <h2 className="mt-4 hyphens-none font-display text-[1.85rem] leading-tight text-ink sm:text-5xl">
-              ¿Prefieres un acompañamiento personalizado?
-            </h2>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-body">
-              El centro también ofrece psicoterapia online 1 a 1 con un psicólogo especializado en ansiedad: evaluación
-              inicial, plan personalizado y técnicas prácticas para la ansiedad y el pánico. También hay sesiones grupales.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 lg:col-span-5">
-            <a
-              href={CLINIC.whatsappTherapy}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-16 items-center justify-center gap-3 rounded-full bg-[#1f9d55] px-7 text-lg font-semibold text-white transition-colors hover:bg-[#178a48]"
-            >
-              <Icon name="whatsapp" className="h-5 w-5" />
-              WhatsApp {CLINIC.phoneDisplay}
-            </a>
-          </div>
+        <Reveal>
+          <TherapyCTA
+            title="¿Prefieres un acompañamiento personalizado?"
+            text="Además de la membresía, el centro ofrece psicoterapia online con psicólogos especializados en ansiedad, estrés y pánico."
+          />
         </Reveal>
       </section>
 
