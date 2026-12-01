@@ -194,17 +194,8 @@ export default async function Home() {
 
       {/* 7. Quién soy (texto real de la web oficial) */}
       <section id="quien-soy" className="relative scroll-mt-24 overflow-hidden px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
-        {/* Foto a sangre a la derecha, que se desvanece hacia el texto */}
-        <div aria-hidden="true" className="absolute inset-y-0 right-0 hidden w-[52%] lg:block">
-          <img
-            src="/nelson-quien-soy.jpg"
-            alt=""
-            className="h-full w-full object-cover object-[75%_center] [mask-image:linear-gradient(90deg,transparent_0%,#000_38%,#000_85%,transparent_100%),linear-gradient(180deg,transparent_0%,#000_12%,#000_82%,transparent_100%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]"
-          />
-        </div>
-
-        <div className="relative mx-auto flex max-w-[1240px] flex-col lg:block">
-          <Reveal className="max-w-[640px] lg:py-10">
+        <div className="relative mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-6">
+          <Reveal className="order-2 lg:order-1 lg:col-span-7">
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-calm">Quién soy</p>
             <blockquote className="mt-5 font-display text-[1.85rem] leading-snug text-ink sm:text-[2.3rem]">
               “Soy psicólogo, especialista en el tratamiento de la ansiedad, pero también fui uno de los afectados.
@@ -214,7 +205,7 @@ export default async function Home() {
             <p className="mt-6 font-semibold text-ink">
               Nelson Arturo <span className="font-normal text-body">· Psicólogo especialista en ansiedad, fundador</span>
             </p>
-            <p className="mt-6 text-lg leading-relaxed text-body">
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-body">
               {CLINIC.name} es un centro de psicología online con un equipo de psicólogos clínicos especializados en
               ansiedad, estrés y trastornos emocionales. Trabajamos con Terapia Cognitivo-Conductual (TCC) y otras
               metodologías validadas por la ciencia, sin medicamentos.
@@ -228,12 +219,14 @@ export default async function Home() {
             </ul>
           </Reveal>
 
-          {/* En el celular: la foto arriba del texto, desvanecida abajo */}
-          <img
-            src="/nelson-quien-soy.jpg"
-            alt="Psic. Nelson Arturo"
-            className="-order-1 mx-auto mb-8 aspect-[4/5] w-full max-w-md rounded-t-[999px] object-cover object-[70%_center] [mask-image:linear-gradient(180deg,#000_70%,transparent)] lg:hidden"
-          />
+          {/* Foto de Nelson: tamaño contenido y bordes que se desvanecen en el fondo */}
+          <Reveal delay={120} className="order-1 lg:order-2 lg:col-span-5">
+            <img
+              src="/nelson-quien-soy.jpg"
+              alt="Psic. Nelson Arturo"
+              className="mx-auto aspect-[4/5] w-full max-w-[460px] object-cover object-[70%_center] [mask-image:radial-gradient(ellipse_at_center,#000_45%,transparent_71%)]"
+            />
+          </Reveal>
         </div>
 
         {/* Cifras publicadas por el centro, animadas */}
