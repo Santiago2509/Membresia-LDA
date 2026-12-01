@@ -197,11 +197,11 @@ export default async function Home() {
         {/* Bloque del texto + foto. La foto solo ocupa la altura de este bloque (no la de las cifras). */}
         <div className="relative">
           {/* Foto a sangre a la derecha: desvanecida hacia el texto y arriba/abajo */}
-          <div aria-hidden="true" className="absolute inset-y-0 right-[-2.5rem] hidden w-[40%] [mask-image:linear-gradient(180deg,transparent_0%,#000_14%,#000_84%,transparent_100%)] lg:block">
+          <div aria-hidden="true" className="absolute inset-y-0 right-[-2.5rem] hidden w-[42%] [mask-image:linear-gradient(180deg,transparent_0%,#000_14%,#000_84%,transparent_100%)] lg:block">
             <img
               src="/nelson-quien-soy.jpg"
               alt=""
-              className="h-full w-full object-cover object-[72%_center] [mask-image:linear-gradient(90deg,transparent_0%,#000_40%)]"
+              className="h-full w-full object-cover object-[58%_center] [mask-image:linear-gradient(90deg,transparent_0%,#000_16%)]"
             />
           </div>
 
