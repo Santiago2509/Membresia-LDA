@@ -5,7 +5,6 @@ import { YouTubeLite } from '@/components/YouTubeLite';
 import { Icon } from '@/components/ui/Icon';
 import { TESTIMONIALS, TESTIMONIAL_VIDEO_ID } from '@/lib/testimonials';
 import { EPAYCO_PLAN_URL } from '@/lib/membership';
-import { CLINIC } from '@/lib/clinic';
 
 export const metadata = {
   title: 'Testimonios | Libre de Ansiedad',
