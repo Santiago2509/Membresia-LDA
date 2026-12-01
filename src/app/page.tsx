@@ -263,7 +263,7 @@ export default async function Home() {
               <Icon name="arrow-right" className="h-5 w-5" />
             </Link>
           </Reveal>
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="mt-12 grid max-w-[960px] grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
             {TEAM.map((m, i) => (
               <Reveal key={m.id} delay={i * 80}>
                 <Link href={`/equipo#${m.id}`} className="group block">
@@ -395,15 +395,6 @@ export default async function Home() {
             </p>
           </div>
           <div className="flex flex-col gap-3 lg:col-span-5">
-            <a
-              href={CLINIC.freeSession}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-16 items-center justify-center gap-3 rounded-full bg-ink px-7 text-lg font-semibold text-white transition-colors hover:bg-brand"
-            >
-              <Icon name="calendar" className="h-5 w-5" />
-              Agendar primera sesión gratis
-            </a>
             <a
               href={CLINIC.whatsappTherapy}
               target="_blank"

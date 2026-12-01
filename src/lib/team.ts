@@ -59,27 +59,4 @@ export const TEAM: TeamMember[] = [
       'Acompañamiento en la construcción de hábitos saludables para la salud mental',
     ],
   },
-  {
-    id: 'camila-cubillos',
-    name: 'Camila Cubillos',
-    role: 'Psicóloga con énfasis clínico',
-    photo: '/equipo/camila-cubillos.jpg',
-    summary:
-      'Egresada de la Universidad Konrad Lorenz. Trabaja desde un enfoque cognitivo-conductual, respaldado científicamente.',
-    bio: [
-      'Soy Camila Cubillos, psicóloga con énfasis clínico, egresada de la Universidad Konrad Lorenz. Cuento con experiencia en atención clínica y he tenido el privilegio de acompañar a consultantes que han logrado avances significativos en sus procesos de cambio.',
-      'Trabajo desde un enfoque cognitivo-conductual, respaldado científicamente, y creo profundamente en el poder de la terapia para transformar vidas. Al igual que tú, he vivido momentos de ansiedad, y por eso entiendo cuán desafiante puede ser enfrentarla.',
-    ],
-  },
-  {
-    id: 'aura-vargas',
-    name: 'Aura María Vargas',
-    role: 'Psicóloga clínica y de la salud',
-    photo: '/equipo/aura-vargas.jpg',
-    summary:
-      'Formación en Psicología Clínica y de la Salud. Interviene en ansiedad, desregulación emocional y duelo.',
-    bio: [
-      'Soy Aura Vargas, psicóloga con formación en Psicología Clínica y de la Salud. Cuento con más de 2 años de experiencia en procesos terapéuticos, realizando intervención en ansiedad, desregulación emocional, duelo, entre otros.',
-    ],
-  },
 ];

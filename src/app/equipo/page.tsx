@@ -34,15 +34,6 @@ export default function EquipoPage() {
           </div>
           <div className="flex flex-col gap-3 lg:col-span-5">
             <a
-              href={CLINIC.freeSession}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-ink px-7 text-lg font-semibold text-white hover:bg-brand"
-            >
-              <Icon name="calendar" className="h-5 w-5" />
-              Agendar primera sesión gratis
-            </a>
-            <a
               href={CLINIC.whatsappTherapy}
               target="_blank"
               rel="noopener noreferrer"

@@ -15,7 +15,6 @@ export const CLINIC = {
   whatsappTherapy:
     'https://wa.me/573117606107?text=' +
     encodeURIComponent('Hola, vengo de la membresía y quiero información sobre la terapia individual'),
-  freeSession: 'https://tally.so/r/QKe6Z1',
   instagram: 'https://www.instagram.com/libredeansiedadoficial/',
   facebook: 'https://www.facebook.com/libredeansiedadoficial',
   youtube: 'https://www.youtube.com/c/LibredeAnsiedad',

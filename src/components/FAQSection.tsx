@@ -33,7 +33,7 @@ const faqs: FAQItem[] = [
   },
   {
     question: '¿También puedo tener terapia individual?',
-    answer: 'Sí. El centro Libre de Ansiedad ofrece psicoterapia online 1 a 1 y sesiones grupales con psicólogos especializados en ansiedad. Puedes agendar tu primera sesión gratis o escribirnos por WhatsApp al +57 311 760 61 07.',
+    answer: 'Sí. El centro Libre de Ansiedad ofrece psicoterapia online 1 a 1 y sesiones grupales con psicólogos especializados en ansiedad. Escríbenos por WhatsApp al +57 311 760 61 07 y te orientamos.',
   },
   {
     question: '¿Desde qué países puedo suscribirme?',

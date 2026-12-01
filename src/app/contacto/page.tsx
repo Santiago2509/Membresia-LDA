@@ -13,13 +13,6 @@ const channels = [
     href: CLINIC.whatsapp,
     cta: 'Escribir por WhatsApp',
   },
-  {
-    title: 'Primera sesión gratis',
-    detail: 'Psicoterapia online 1 a 1',
-    text: 'Agenda una valoración inicial con un psicólogo especializado en ansiedad.',
-    href: CLINIC.freeSession,
-    cta: 'Agendar sesión',
-  },
 ];
 
 const social = [

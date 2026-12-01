@@ -37,7 +37,7 @@ export default function TestimoniosPage() {
           <div>
             <h2 className="font-display text-3xl sm:text-4xl">Tu historia también puede cambiar</h2>
             <p className="mt-3 max-w-xl text-lg text-white/75">
-              Empieza a tu ritmo con la membresía o agenda una primera sesión gratis con el equipo.
+              Empieza a tu ritmo con la membresía o escríbenos para iniciar un proceso con el equipo.
             </p>
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
@@ -48,14 +48,6 @@ export default function TestimoniosPage() {
               Suscribirme
               <Icon name="arrow-right" className="h-5 w-5" />
             </Link>
-            <a
-              href={CLINIC.freeSession}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-14 items-center justify-center rounded-full border-2 border-white/30 px-7 text-lg font-semibold text-white hover:border-white"
-            >
-              Primera sesión gratis
-            </a>
           </div>
         </div>
       </div>
