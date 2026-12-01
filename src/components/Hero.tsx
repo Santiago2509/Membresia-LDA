@@ -3,12 +3,12 @@ import { Icon } from './ui/Icon';
 import { EPAYCO_PLAN_URL, MEMBERSHIP_PRICE_LABEL } from '@/lib/membership';
 import { TEAM } from '@/lib/team';
 
-/** Ideas que rodean la foto de Nelson (como notas alrededor de él). */
+/** Ideas clave, en una franja debajo de la portada. */
 const AROUND = [
-  { text: 'Terapia Cognitivo-Conductual', className: 'left-0 top-[30%] -translate-x-[18%]' },
-  { text: 'Sin medicamentos', className: 'left-0 top-[64%] -translate-x-[6%]' },
-  { text: 'A tu ritmo, desde casa', className: 'right-0 top-[24%] translate-x-[14%]' },
-  { text: 'Psicólogos especializados', className: 'right-0 top-[58%] translate-x-[18%]' },
+  { text: 'Terapia Cognitivo-Conductual' },
+  { text: 'Sin medicamentos' },
+  { text: 'A tu ritmo, desde casa' },
+  { text: 'Psicólogos especializados' },
 ];
 
 /**
@@ -41,7 +41,7 @@ export function Hero() {
 
         {/* Texto · Nelson · tarjeta de confianza */}
         <div className="relative mt-10 grid grid-cols-1 items-end gap-8 lg:mt-6 lg:grid-cols-12">
-          <div className="order-2 pb-10 lg:order-1 lg:col-span-3 lg:pb-24">
+          <div className="order-2 max-w-sm pb-6 lg:order-1 lg:col-span-4 lg:pb-24">
             <p className="text-lg leading-relaxed text-body">
               <strong className="font-semibold text-ink">Videos, audios guiados y guías prácticas</strong> del Psic.
               Nelson Arturo para trabajar tu ansiedad desde casa.
@@ -68,26 +68,17 @@ export function Hero() {
           </div>
 
           {/* Nelson al centro, con las ideas a su alrededor */}
-          <div className="relative order-1 mx-auto w-full max-w-[560px] lg:order-2 lg:col-span-6">
+          <div className="relative order-1 mx-auto w-full max-w-[420px] lg:order-2 lg:col-span-4">
             <div aria-hidden="true" className="absolute inset-x-[12%] bottom-0 top-[18%] rounded-t-full bg-white/45 blur-2xl" />
             <img
               alt="Psic. Nelson Arturo, creador de Libre de Ansiedad"
               src="/foto%20inicio%20nelson.png"
-              className="relative mx-auto w-[76%] [mask-image:linear-gradient(180deg,#000_78%,transparent)]"
+              className="relative mx-auto w-full [mask-image:linear-gradient(180deg,#000_78%,transparent)]"
             />
-            {AROUND.map((item) => (
-              <span
-                key={item.text}
-                className={`absolute hidden items-center gap-2 whitespace-nowrap rounded-full bg-white/75 px-3.5 py-2 text-[15px] font-medium text-ink shadow-[0_8px_24px_rgba(11,31,58,0.08)] backdrop-blur lg:inline-flex ${item.className}`}
-              >
-                <span className="h-2 w-2 rounded-full bg-calm ring-4 ring-calm/20" />
-                {item.text}
-              </span>
-            ))}
           </div>
 
           {/* Tarjeta flotante de confianza */}
-          <div className="order-3 pb-10 lg:col-span-3 lg:pb-32">
+          <div className="order-3 w-full max-w-xs justify-self-center pb-6 lg:col-span-4 lg:justify-self-end lg:pb-32">
             <div className="animate-float rounded-3xl bg-white/60 p-5 shadow-[0_20px_50px_rgba(11,31,58,0.10)] backdrop-blur-md">
               <div className="flex -space-x-3">
                 {TEAM.map((m) => (
@@ -111,7 +102,7 @@ export function Hero() {
         </div>
 
         {/* En el celular, las ideas clave van en una fila */}
-        <ul className="-mt-2 flex flex-wrap justify-center gap-x-5 gap-y-2 pb-12 lg:hidden">
+        <ul className="flex flex-wrap justify-center gap-x-8 gap-y-2 border-t border-ink/10 py-6">
           {AROUND.map((item) => (
             <li key={item.text} className="inline-flex items-center gap-2 text-base text-ink">
               <span className="h-2 w-2 rounded-full bg-calm" />

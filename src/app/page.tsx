@@ -240,7 +240,7 @@ export default async function Home() {
         </div>
 
         {/* Cifras publicadas por el centro, animadas */}
-        <dl className="mx-auto mt-20 grid max-w-[1240px] grid-cols-2 gap-y-10 border-y border-ink/10 py-10 lg:grid-cols-4">
+        <dl className="mx-auto mt-6 grid max-w-[1240px] grid-cols-2 gap-y-10 border-y border-ink/10 py-10 lg:grid-cols-4">
           {CLINIC_STATS.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 80} className="lg:border-l lg:border-ink/10 lg:first:border-l-0">
               <div className="h-full px-4 text-center">
