@@ -3,9 +3,9 @@
 import { useEffect, useState } from 'react';
 
 const svgMarkup = `
-<svg class="logo w-full max-w-[980px] h-auto block mx-auto drop-shadow-sm select-none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1526 540" role="img" aria-label="Libre de Ansiedad by Nelson Arturo">
+<svg class="logo w-full max-w-[980px] h-auto block mx-auto select-none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1526 540" role="img" aria-label="Libre de Ansiedad by Nelson Arturo">
 <style>
-  .bg{fill:#e6e6e6}
+  .bg{fill:none}
   .fb{transform-box:fill-box;transform-origin:center}
 
   /* ---------- AVES (entran primero, dejan estela) ---------- */
@@ -33,7 +33,7 @@ const svgMarkup = `
      animation:draw 1.3s cubic-bezier(.6,0,.3,1) .9s both,fillin .4s ease-out 1.9s forwards}
   @keyframes draw{to{stroke-dashoffset:0}}
   @keyframes fillin{to{fill-opacity:1}}
-  .gap{fill:#e6e6e6;opacity:0;animation:fadein .4s ease-out 2s forwards}
+  .gap{fill:#f3f4f2;opacity:0;animation:fadein .4s ease-out 2s forwards}
   @keyframes fadein{to{opacity:1}}
   .p{stroke:#000;stroke-width:5;stroke-linejoin:round;opacity:0;
      animation:paint .9s cubic-bezier(.34,1.7,.5,1) var(--d) both}
@@ -183,7 +183,7 @@ export function AnimatedLogoIntro() {
   };
 
   return (
-    <section className="relative w-full min-h-screen bg-[#e6e6e6] pt-24 pb-16 flex flex-col items-center justify-center px-4 sm:px-8 overflow-hidden select-none border-b border-black/5 shadow-inner">
+    <section className="relative w-full min-h-screen bg-[linear-gradient(180deg,#f7f5f0_0%,#f4f4f1_45%,#dfeaf3_78%,#b9d7ee_100%)] pt-24 pb-16 flex flex-col items-center justify-center px-4 sm:px-8 overflow-hidden select-none">
       {/* Contenedor central del SVG */}
       <div 
         className="w-full max-w-[1050px] mx-auto flex items-center justify-center transition-transform duration-700 hover:scale-[1.01]"
