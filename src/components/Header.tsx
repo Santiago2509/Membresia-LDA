@@ -79,7 +79,7 @@ export function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        solid ? 'border-b border-ink/10 bg-paper/95 backdrop-blur-md' : 'border-b border-transparent bg-transparent'
+        solid ? 'border-b border-white/40 bg-white/65 backdrop-blur-xl' : 'border-b border-transparent bg-transparent'
       } ${visible ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-4 opacity-0'}`}
     >
       <div className="mx-auto flex h-[76px] max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">

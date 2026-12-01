@@ -64,7 +64,7 @@ export function FAQSection() {
             return (
               <div
                 key={faq.question}
-                className={`rounded-2xl border-2 bg-white transition-colors ${isOpen ? 'border-ink/30' : 'border-transparent'}`}
+                className={`rounded-2xl border-2 bg-white/55 backdrop-blur transition-colors ${isOpen ? 'border-ink/30' : 'border-transparent'}`}
               >
                 <h3>
                   <button

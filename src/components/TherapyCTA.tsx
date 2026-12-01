@@ -14,20 +14,20 @@ const INCLUDES = [
 ];
 
 /**
- * Bloque para agendar una valoración por WhatsApp. El botón abre WhatsApp con el
- * mensaje ya escrito; la persona solo tiene que enviarlo.
+ * Bloque abierto (sin caja) para agendar una valoración por WhatsApp. El botón abre
+ * WhatsApp con el mensaje ya escrito; la persona solo tiene que enviarlo.
  */
 export default function TherapyCTA({ eyebrow = 'Terapia con un psicólogo', title, text }: TherapyCTAProps) {
   return (
-    <div className="mx-auto grid max-w-[1240px] grid-cols-1 overflow-hidden rounded-[2rem] border border-ink/10 bg-white lg:grid-cols-2">
-      <div className="p-8 sm:p-12">
+    <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
+      <div>
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-calm">{eyebrow}</p>
-        <h2 className="mt-4 hyphens-none font-display text-3xl leading-tight text-ink sm:text-4xl">{title}</h2>
-        <p className="mt-4 text-lg leading-relaxed text-body">{text}</p>
-        <ul className="mt-6 space-y-3">
+        <h2 className="mt-4 hyphens-none font-display text-3xl leading-tight text-ink sm:text-[2.6rem]">{title}</h2>
+        <p className="mt-4 max-w-xl text-lg leading-relaxed text-body">{text}</p>
+        <ul className="mt-7 space-y-3">
           {INCLUDES.map((item) => (
-            <li key={item} className="flex items-start gap-3 text-base text-ink">
-              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-calm/15 text-calm">
+            <li key={item} className="flex items-start gap-3 text-lg text-ink">
+              <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-calm/15 text-calm">
                 <Icon name="check" className="h-4 w-4" />
               </span>
               {item}
@@ -36,29 +36,30 @@ export default function TherapyCTA({ eyebrow = 'Terapia con un psicólogo', titl
         </ul>
       </div>
 
-      <div className="flex flex-col justify-center gap-5 bg-ink p-8 text-white sm:p-12">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/60">Agenda tu valoración</p>
-          <p className="mt-2 text-lg leading-relaxed text-white/85">
-            Escríbenos por WhatsApp. Ya dejamos el mensaje listo: solo tienes que enviarlo.
+      {/* Conversación de WhatsApp: el mensaje ya está escrito */}
+      <div className="relative">
+        <div aria-hidden="true" className="absolute -inset-6 rounded-full bg-[#d6efe2] opacity-70 blur-3xl" />
+        <div className="relative space-y-4">
+          <p className="flex items-center gap-2 text-base font-semibold text-ink">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1f9d55] text-white">
+              <Icon name="whatsapp" className="h-5 w-5" />
+            </span>
+            Agenda tu valoración por WhatsApp
           </p>
+          <div className="ml-auto max-w-md rounded-3xl rounded-br-md bg-white/80 p-5 text-lg leading-relaxed text-ink shadow-[0_14px_40px_rgba(11,31,58,0.08)] backdrop-blur">
+            {CLINIC.valoracionMessage}
+          </div>
+          <p className="text-right text-sm text-body">Ya dejamos el mensaje listo: solo tienes que enviarlo.</p>
+          <a
+            href={CLINIC.whatsappValoracion}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-16 items-center justify-center gap-2.5 rounded-full bg-[#1f9d55] px-6 text-lg font-semibold text-white shadow-[0_12px_30px_rgba(31,157,85,0.3)] transition-colors hover:bg-[#178a48]"
+          >
+            <Icon name="whatsapp" className="h-5 w-5" />
+            Agendar valoración · {CLINIC.phoneDisplay}
+          </a>
         </div>
-
-        {/* Vista previa del mensaje que se enviará */}
-        <div className="rounded-2xl rounded-tl-sm bg-white/10 p-4 text-base leading-relaxed text-white/90">
-          “{CLINIC.valoracionMessage}”
-        </div>
-
-        <a
-          href={CLINIC.whatsappValoracion}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-[#1f9d55] px-6 text-lg font-semibold text-white transition-colors hover:bg-[#178a48]"
-        >
-          <Icon name="whatsapp" className="h-5 w-5" />
-          Agendar valoración por WhatsApp
-        </a>
-        <p className="text-center text-sm text-white/60">{CLINIC.phoneDisplay}</p>
       </div>
     </div>
   );

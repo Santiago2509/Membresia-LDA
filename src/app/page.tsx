@@ -101,13 +101,17 @@ export default async function Home() {
       {/* 1. Animación de entrada del logo (se mantiene tal cual) */}
       <AnimatedLogoIntro />
 
+      {/* Fondo de toda la portada: degradado suave de colores calmantes (cielo, menta, lavanda, crema)
+          para que las secciones se fundan entre sí en vez de verse como cajas sueltas */}
+      <div className="relative overflow-hidden bg-[linear-gradient(180deg,#f7f5f0_0%,#eef5f1_16%,#f7f5f0_30%,#edf3f8_46%,#f3eff7_62%,#eef5f1_80%,#f7f5f0_100%)]">
+
       {/* 2. Presentación */}
       <Hero />
 
       {/* 3. Ejercicio de respiración interactivo */}
       <section id="respira" className="scroll-mt-24 px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
         <Reveal className="mx-auto max-w-[1240px]">
-          <BreathingExercise />
+          <BreathingExercise open />
         </Reveal>
       </section>
 
@@ -136,18 +140,15 @@ export default async function Home() {
               title="Material para los momentos difíciles y para el trabajo de fondo"
             />
           </Reveal>
-          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {formats.map((f, i) => (
               <Reveal key={f.name} delay={i * 90} className="h-full">
-                <div className="group h-full rounded-[1.75rem] bg-white p-7 shadow-[0_10px_40px_rgba(11,31,58,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(11,31,58,0.12)]">
-                  <span
-                    className="flex h-14 w-14 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110"
-                    style={{ backgroundColor: `${f.color}1f`, color: f.color }}
-                  >
-                    <Icon name={f.icon} className="h-7 w-7" />
+                <div className="h-full border-t-2 pt-6" style={{ borderColor: `${f.color}55` }}>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full" style={{ backgroundColor: `${f.color}1f`, color: f.color }}>
+                    <Icon name={f.icon} className="h-6 w-6" />
                   </span>
-                  <h3 className="mt-6 font-display text-2xl text-ink">{f.name}</h3>
-                  <p className="mt-3 text-lg leading-relaxed text-body">{f.text}</p>
+                  <h3 className="mt-5 font-display text-2xl text-ink">{f.name}</h3>
+                  <p className="mt-2 text-lg leading-relaxed text-body">{f.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -157,25 +158,24 @@ export default async function Home() {
 
       {/* 6. Cómo funciona */}
       <section className="px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
-        <div className="mx-auto max-w-[1240px] rounded-[2.5rem] bg-ink px-6 py-14 text-white sm:px-10 lg:px-16 lg:py-20">
+        <div className="mx-auto max-w-[1240px]">
           <Reveal>
             <SectionHeading
               eyebrow="Cómo funciona"
               title="Tres pasos y estás dentro"
               text="Todo es automático. No tienes que esperar a que alguien te habilite."
-              tone="dark"
             />
           </Reveal>
           <div className="relative mt-14">
-          <div aria-hidden="true" className="absolute left-7 right-7 top-7 hidden h-px bg-white/20 md:block" />
+          <div aria-hidden="true" className="absolute left-7 right-7 top-7 hidden h-px bg-ink/15 md:block" />
           <ol className="relative grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
             {steps.map((step, i) => (
               <Reveal as="li" key={step.title} delay={i * 120} className="relative">
-                <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-white font-display text-2xl text-ink">
+                <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-ink font-display text-2xl text-white shadow-[0_8px_24px_rgba(11,31,58,0.2)]">
                   {i + 1}
                 </span>
                 <h3 className="mt-6 font-display text-2xl">{step.title}</h3>
-                <p className="mt-3 max-w-sm text-lg leading-relaxed text-white/75">{step.text}</p>
+                <p className="mt-3 max-w-sm text-lg leading-relaxed text-body">{step.text}</p>
               </Reveal>
             ))}
           </ol>
@@ -183,7 +183,7 @@ export default async function Home() {
           <Reveal delay={200} className="mt-14">
             <Link
               href={EPAYCO_PLAN_URL}
-              className="group inline-flex h-16 w-full items-center justify-center gap-3 rounded-full bg-white px-8 text-lg font-semibold text-ink transition-colors hover:bg-sun sm:w-auto"
+              className="group inline-flex h-16 w-full items-center justify-center gap-3 rounded-full bg-ink px-8 text-lg font-semibold text-white transition-colors hover:bg-brand sm:w-auto"
             >
               Empezar ahora
               <Icon name="arrow-right" className="h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -196,15 +196,15 @@ export default async function Home() {
       <section id="quien-soy" className="scroll-mt-24 px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
         <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-[2rem] bg-[#d9d9d6]">
+            <div className="relative">
               <img
                 src="/nelson-quien-soy.jpg"
                 alt="Psic. Nelson Arturo"
-                className="aspect-[4/5] w-full object-cover object-[70%_center]"
+                className="aspect-[4/5] w-full rounded-t-[999px] object-cover object-[70%_center] [mask-image:linear-gradient(180deg,#000_70%,transparent)]"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent p-7 pt-24 text-white">
-                <p className="font-display text-3xl">Nelson Arturo</p>
-                <p className="mt-1 text-base text-white/85">Psicólogo especialista en ansiedad</p>
+              <div className="-mt-16 relative px-2">
+                <p className="font-display text-3xl text-ink">Nelson Arturo</p>
+                <p className="mt-1 text-base text-body">Psicólogo especialista en ansiedad · Fundador</p>
               </div>
             </div>
           </Reveal>
@@ -223,7 +223,7 @@ export default async function Home() {
             </p>
             <ul className="mt-8 flex flex-wrap gap-2.5" aria-label="Áreas que trabaja el centro">
               {CLINIC_TOPICS.map((topic) => (
-                <li key={topic} className="rounded-full bg-white px-4 py-2 text-base text-ink shadow-[0_2px_10px_rgba(11,31,58,0.05)]">
+                <li key={topic} className="rounded-full border border-ink/15 px-4 py-2 text-base text-ink">
                   {topic}
                 </li>
               ))}
@@ -232,10 +232,10 @@ export default async function Home() {
         </div>
 
         {/* Cifras publicadas por el centro, animadas */}
-        <dl className="mx-auto mt-16 grid max-w-[1240px] grid-cols-2 gap-4 lg:grid-cols-4">
+        <dl className="mx-auto mt-20 grid max-w-[1240px] grid-cols-2 gap-y-10 border-y border-ink/10 py-10 lg:grid-cols-4">
           {CLINIC_STATS.map((stat, i) => (
-            <Reveal key={stat.label} delay={i * 80}>
-              <div className="h-full rounded-[1.5rem] bg-white p-6">
+            <Reveal key={stat.label} delay={i * 80} className="lg:border-l lg:border-ink/10 lg:first:border-l-0">
+              <div className="h-full px-4 text-center">
                 <dt className="sr-only">{stat.label}</dt>
                 <dd>
                   <CountUp value={stat.value} className="block font-display text-4xl text-ink sm:text-5xl" />
@@ -394,6 +394,7 @@ export default async function Home() {
 
       {/* 13. Preguntas frecuentes */}
       <FAQSection />
+      </div>
     </>
   );
 }

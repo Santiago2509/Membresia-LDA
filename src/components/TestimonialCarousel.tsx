@@ -23,7 +23,7 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
   if (!current) return null;
 
   return (
-    <div className="rounded-[2.5rem] bg-white p-7 shadow-[0_20px_60px_rgba(11,31,58,0.08)] sm:p-12 lg:p-16" aria-roledescription="carrusel">
+    <div className="py-2" aria-roledescription="carrusel">
       <div key={current.id} className="animate-fade-up" aria-live="polite">
         <Icon name="quote" className="h-12 w-12 text-sun" />
         <blockquote className="mt-6 font-display text-[1.7rem] leading-snug text-ink sm:text-4xl">

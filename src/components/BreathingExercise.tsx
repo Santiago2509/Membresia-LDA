@@ -28,7 +28,8 @@ function advance(prev: State): State {
   return { ...prev, phaseIndex: next, remaining: PHASES[next].seconds };
 }
 
-export function BreathingExercise() {
+/** `open`: sin caja blanca, para integrarse con el fondo (portada). */
+export function BreathingExercise({ open = false }: { open?: boolean } = {}) {
   const [running, setRunning] = useState(false);
   const [started, setStarted] = useState(false);
   const [state, setState] = useState<State>(INITIAL);
@@ -60,7 +61,7 @@ export function BreathingExercise() {
   const transitionSeconds = started && isRunning ? phase.seconds : 0.6;
 
   return (
-    <div className="grid grid-cols-1 items-center gap-10 rounded-[2rem] bg-white p-6 shadow-[0_20px_60px_rgba(11,31,58,0.08)] sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14">
+    <div className={`grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16 ${open ? 'py-4' : 'rounded-[2rem] bg-white p-6 shadow-[0_20px_60px_rgba(11,31,58,0.08)] sm:p-10 lg:p-14'}`}>
       {/* Círculo animado */}
       <div className="relative mx-auto flex aspect-square w-full max-w-[340px] items-center justify-center">
         <div className="absolute inset-0 rounded-full bg-sky/10" />
