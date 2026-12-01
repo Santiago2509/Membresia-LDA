@@ -14,7 +14,8 @@ import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
 import { CONTENT_CARD_COLUMNS, EPAYCO_PLAN_URL, MEMBERSHIP_PRICE_LABEL } from '@/lib/membership';
 import { toContentCard } from '@/lib/contentCards';
-import { selectStandalone } from '@/lib/courses';
+import { getCoursesWithCounts, selectStandalone } from '@/lib/courses';
+import CourseCard from '@/components/CourseCard';
 import { CLINIC, CLINIC_STATS, CLINIC_TOPICS } from '@/lib/clinic';
 import { TestimonialCarousel } from '@/components/TestimonialCarousel';
 import { FEATURED_TESTIMONIALS, TESTIMONIALS } from '@/lib/testimonials';
@@ -95,6 +96,15 @@ export default async function Home() {
   });
 
   const contents = rows.map(toContentCard);
+
+  // "Lo último en el aula": cursos y contenido suelto juntos, del más nuevo al más viejo
+  const courses = await getCoursesWithCounts();
+  const latest = [
+    ...courses.map((course) => ({ kind: 'course' as const, date: course.created_at, course })),
+    ...contents.map((item) => ({ kind: 'content' as const, date: item.created_at || '', item })),
+  ]
+    .sort((a, b) => (a.date < b.date ? 1 : -1))
+    .slice(0, 3);
 
   return (
     <>
@@ -293,7 +303,7 @@ export default async function Home() {
       </section>
 
       {/* 9. Contenido reciente (desde Supabase) */}
-      {contents.length > 0 && (
+      {latest.length > 0 && (
         <section id="cursos-destacados" className="px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
           <div className="mx-auto max-w-[1240px]">
             <Reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
@@ -307,9 +317,9 @@ export default async function Home() {
               </Link>
             </Reveal>
             <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {contents.map((item, i) => (
-                <Reveal key={item.id} delay={i * 90}>
-                  <ContentCard item={item} />
+              {latest.map((entry, i) => (
+                <Reveal key={entry.kind === 'course' ? `curso-${entry.course.id}` : entry.item.id} delay={i * 90}>
+                  {entry.kind === 'course' ? <CourseCard course={entry.course} /> : <ContentCard item={entry.item} />}
                 </Reveal>
               ))}
             </div>
