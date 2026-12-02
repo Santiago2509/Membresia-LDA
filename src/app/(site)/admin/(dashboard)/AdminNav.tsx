@@ -31,6 +31,12 @@ export function AdminNav({ adminEmail }: { adminEmail: string }) {
           icon: 'receipt_long',
           exact: false,
         },
+        {
+          href: '/admin/estadisticas',
+          label: 'Estadísticas',
+          icon: 'monitoring',
+          exact: false,
+        },
       ],
     },
     {

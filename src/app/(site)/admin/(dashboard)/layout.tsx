@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import { verifyAdmin } from '@/lib/authAdmin';
 import { AdminNav } from './AdminNav';
+import { IgnoreThisBrowser } from '@/components/SiteAnalytics';
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const auth = await verifyAdmin();
@@ -15,6 +16,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className="flex flex-col md:flex-row min-h-screen bg-surface-container-low font-body-md text-on-surface">
       {/* Navigation (Sidebar en desktop + Topbar en mobile) */}
       <AdminNav adminEmail={adminEmail || ''} />
+      {/* Las visitas de quien administra no se cuentan en las estadísticas */}
+      <IgnoreThisBrowser />
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 relative">
