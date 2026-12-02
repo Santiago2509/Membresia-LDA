@@ -40,5 +40,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error('No se pudo armar el mapa del sitio con el contenido:', error);
   }
 
+  // Landings publicadas que sí deben aparecer en Google
+  const { data: landings } = await supabaseAdmin
+    .from('landing_pages')
+    .select('slug, updated_at')
+    .eq('status', 'published')
+    .eq('seo_noindex', false);
+  for (const l of landings || []) {
+    pages.push({ url: `${SITE_URL}/${l.slug}`, lastModified: new Date(l.updated_at), changeFrequency: 'monthly', priority: 0.7 });
+  }
+
   return pages;
 }

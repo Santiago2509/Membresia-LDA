@@ -54,6 +54,12 @@ export function AdminNav({ adminEmail }: { adminEmail: string }) {
           icon: 'add_circle',
           exact: false,
         },
+        {
+          href: '/admin/landings',
+          label: 'Landing pages',
+          icon: 'web',
+          exact: false,
+        },
       ],
     },
   ];

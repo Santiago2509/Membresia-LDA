@@ -198,7 +198,12 @@ function toChecks(results: any[]): SeoCheck[] {
 
 export function analyzeSeo(input: SeoAnalysisInput): SeoAnalysisResult {
   const raw = input.text || '';
-  const html = /<\/?[a-z][\s\S]*>/i.test(raw) ? raw : (marked.parse(raw, { async: false }) as string);
+  const asHtml = /<\/?[a-z][\s\S]*>/i.test(raw) ? raw : (marked.parse(raw, { async: false }) as string);
+  // Los estilos, scripts y dibujos SVG no son texto para el lector
+  const html = asHtml
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<svg[\s\S]*?<\/svg>/gi, '');
   const title = input.title || '';
 
   const paper = new Paper(html, {
