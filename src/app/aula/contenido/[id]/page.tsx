@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { toMetaDescription } from '@/lib/seo';
+import { getSeoFields } from '@/lib/seoFields';
 import { getVideoThumbnail } from '@/lib/videoUtils';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { createServerClient } from '@supabase/ssr';
@@ -20,13 +21,17 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     .eq('id', id)
     .maybeSingle();
   if (!data) return { title: 'Contenido no encontrado', robots: { index: false } };
-  const description = toMetaDescription(data.description) || `${data.title}. Contenido de la membresía Libre de Ansiedad.`;
+  const seo = await getSeoFields('content', id);
+  const title = seo?.seo_title || data.title;
+  const description =
+    toMetaDescription(seo?.seo_description || data.description) || `${data.title}. Contenido de la membresía Libre de Ansiedad.`;
   const image = data.thumbnail_url || getVideoThumbnail(data.url);
   return {
-    title: data.title,
+    title,
     description,
+    robots: seo?.seo_noindex ? { index: false, follow: true } : undefined,
     alternates: { canonical: `/aula/contenido/${data.id}` },
-    openGraph: { type: 'article', title: data.title, description, images: image ? [image] : undefined },
+    openGraph: { type: 'article', title, description, images: image ? [image] : undefined },
   };
 }
 

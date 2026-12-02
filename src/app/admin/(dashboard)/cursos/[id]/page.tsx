@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getCourseWithLessons } from '@/lib/courses';
+import { getSeoFields } from '@/lib/seoFields';
 import CourseForm from '../CourseForm';
 import CourseLessons from './CourseLessons';
 import DeleteCourseButton from './DeleteCourseButton';
@@ -12,6 +13,7 @@ export default async function AdminCursoPage({ params }: { params: Promise<{ id:
   const result = await getCourseWithLessons(id);
   if (!result) notFound();
   const { course, lessons } = result;
+  const seo = await getSeoFields('courses', id);
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-16">
@@ -56,6 +58,12 @@ export default async function AdminCursoPage({ params }: { params: Promise<{ id:
             description: course.description || '',
             category: course.category || '',
             cover_url: course.cover_url || '',
+            seo: {
+              keyphrase: seo?.seo_keyphrase || '',
+              title: seo?.seo_title || '',
+              description: seo?.seo_description || '',
+              noindex: Boolean(seo?.seo_noindex),
+            },
           }}
         />
       </section>

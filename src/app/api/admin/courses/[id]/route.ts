@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { verifyAdmin } from '@/lib/authAdmin';
+import { pickSeoFields, withSeoFallback } from '@/lib/seoFields';
 import { getCourseWithLessons } from '@/lib/courses';
 
 export const dynamic = 'force-dynamic';
@@ -22,14 +23,17 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
   if (!auth) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
 
   const { id } = await params;
-  const { title, description, cover_url, category } = await req.json();
+  const body = await req.json();
+  const { title, description, cover_url, category } = body;
   if (!title?.trim()) {
     return NextResponse.json({ error: 'El nombre del curso es obligatorio' }, { status: 400 });
   }
 
-  const { data, error } = await supabaseAdmin
+  const { data, error } = await withSeoFallback(pickSeoFields(body), (seoFields) =>
+    supabaseAdmin
     .from('courses')
     .update({
+      ...seoFields,
       title: title.trim(),
       description: description?.trim() || null,
       cover_url: cover_url || null,
@@ -38,7 +42,8 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
     })
     .eq('id', id)
     .select()
-    .single();
+    .single()
+  );
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   return NextResponse.json({ success: true, course: data });

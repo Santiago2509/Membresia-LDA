@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { getEmbedUrl, getVideoThumbnail, isDriveUrl } from '@/lib/videoUtils';
 import AdminPdfPreview from '@/components/AdminPdfPreview';
 import CourseSelect from '@/components/admin/CourseSelect';
+import SeoPanel, { type SeoValues } from '@/components/admin/SeoPanel';
 
 export default function NuevoContenidoPage() {
   const router = useRouter();
@@ -19,6 +20,7 @@ export default function NuevoContenidoPage() {
   const [category, setCategory] = useState('');
   const [isPremium, setIsPremium] = useState(true);
   const [courseId, setCourseId] = useState('');
+  const [seo, setSeo] = useState<SeoValues>({ keyphrase: '', title: '', description: '', noindex: false });
 
   // Si se llega desde la página de un curso (?curso=ID), la lección queda en ese curso
   useEffect(() => {
@@ -81,6 +83,10 @@ export default function NuevoContenidoPage() {
           category: category.trim(),
           is_premium: courseId ? true : isPremium,
           course_id: courseId || null,
+          seo_keyphrase: seo.keyphrase.trim() || null,
+          seo_title: seo.title.trim() || null,
+          seo_description: seo.description.trim() || null,
+          seo_noindex: seo.noindex,
           url: url.trim() || null,
           thumbnail_url: finalThumbnailUrl,
           body: body.trim() || null,
@@ -410,6 +416,17 @@ export default function NuevoContenidoPage() {
           </div>
 
         </div>
+
+        {/* SEO / Google (análisis tipo Yoast) */}
+        <SeoPanel
+          value={seo}
+          onChange={setSeo}
+          text={[title ? `# ${title}` : '', body, bodyAfter].filter(Boolean).join('\n\n')}
+          fallbackTitle={title}
+          fallbackDescription={description}
+          path={'/aula/contenido/nuevo'}
+          image={(thumbnailUrlInput.trim() || autoDetectedThumbnail || null)}
+        />
 
         {/* Botones de Envío */}
         <div className="flex items-center justify-end gap-4 pt-4">

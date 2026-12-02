@@ -2,12 +2,14 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import SeoPanel, { type SeoValues } from '@/components/admin/SeoPanel';
 
 export interface CourseFormValues {
   title: string;
   description: string;
   category: string;
   cover_url: string;
+  seo?: SeoValues;
 }
 
 /** Formulario de curso (crear o editar): nombre, descripción, tema y portada. */
@@ -18,6 +20,7 @@ export default function CourseForm({ courseId, initial }: { courseId?: string; i
   const [category, setCategory] = useState(initial?.category || '');
   const [coverUrl, setCoverUrl] = useState(initial?.cover_url || '');
   const [coverFile, setCoverFile] = useState<File | null>(null);
+  const [seo, setSeo] = useState<SeoValues>(initial?.seo || { keyphrase: '', title: '', description: '', noindex: false });
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ type: 'ok' | 'error'; text: string } | null>(null);
 
@@ -39,7 +42,16 @@ export default function CourseForm({ courseId, initial }: { courseId?: string; i
       const res = await fetch(courseId ? `/api/admin/courses/${courseId}` : '/api/admin/courses', {
         method: courseId ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title, description, category, cover_url: finalCover }),
+        body: JSON.stringify({
+          title,
+          description,
+          category,
+          cover_url: finalCover,
+          seo_keyphrase: seo.keyphrase.trim() || null,
+          seo_title: seo.title.trim() || null,
+          seo_description: seo.description.trim() || null,
+          seo_noindex: seo.noindex,
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'No se pudo guardar el curso.');
@@ -88,6 +100,16 @@ export default function CourseForm({ courseId, initial }: { courseId?: string; i
       {preview && (
         <img src={preview} alt="Portada del curso" className="w-full max-w-md aspect-[16/9] object-cover rounded-2xl border border-black/10" />
       )}
+
+      <SeoPanel
+        value={seo}
+        onChange={setSeo}
+        text={[title ? `# ${title}` : '', description].filter(Boolean).join('\n\n')}
+        fallbackTitle={title}
+        fallbackDescription={description}
+        path={courseId ? `/cursos/${courseId}` : '/cursos/nuevo'}
+        image={preview || null}
+      />
 
       {message && (
         <p className={`text-sm font-medium ${message.type === 'ok' ? 'text-green-700' : 'text-red-700'}`}>{message.text}</p>

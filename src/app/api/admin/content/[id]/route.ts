@@ -3,6 +3,7 @@ import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { verifyAdmin } from '@/lib/authAdmin';
 import { getVideoThumbnail } from '@/lib/videoUtils';
 import { nextLessonPosition } from '@/lib/courses';
+import { pickSeoFields, withSeoFallback } from '@/lib/seoFields';
 
 export async function GET(
   req: NextRequest,
@@ -75,10 +76,12 @@ export async function PUT(
       : { course_id: null, position: 0 };
   }
 
-  const { data, error } = await supabaseAdmin
+  const { data, error } = await withSeoFallback(pickSeoFields(body), (seoFields) =>
+    supabaseAdmin
     .from('content')
     .update({
       ...courseFields,
+      ...seoFields,
       title,
       description,
       type,
@@ -94,7 +97,8 @@ export async function PUT(
     })
     .eq('id', id)
     .select()
-    .single();
+    .single()
+  );
 
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getCourseWithLessons } from '@/lib/courses';
 import { SITE_URL, toMetaDescription } from '@/lib/seo';
+import { getSeoFields } from '@/lib/seoFields';
 import { EPAYCO_PLAN_URL, MEMBERSHIP_PRICE_LABEL } from '@/lib/membership';
 import { Icon, type IconName } from '@/components/ui/Icon';
 
@@ -22,16 +23,19 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const result = await getCourseWithLessons(id);
   if (!result) return { title: 'Curso no encontrado', robots: { index: false } };
   const { course, lessons } = result;
+  const seo = await getSeoFields('courses', id);
+  const title = seo?.seo_title || course.title;
   const description =
-    toMetaDescription(course.description) ||
+    toMetaDescription(seo?.seo_description || course.description) ||
     `Curso de ${lessons.length} lecciones de Libre de Ansiedad con el Psic. Nelson Arturo.`;
   return {
-    title: course.title,
+    title,
+    robots: seo?.seo_noindex ? { index: false, follow: true } : undefined,
     description,
     alternates: { canonical: `/cursos/${course.id}` },
     openGraph: {
       type: 'website',
-      title: course.title,
+      title,
       description,
       images: course.cover_url ? [course.cover_url] : undefined,
     },

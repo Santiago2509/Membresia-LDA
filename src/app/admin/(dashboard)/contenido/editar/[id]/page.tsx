@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { getEmbedUrl, getVideoThumbnail, isDriveUrl } from '@/lib/videoUtils';
 import AdminPdfPreview from '@/components/AdminPdfPreview';
 import CourseSelect from '@/components/admin/CourseSelect';
+import SeoPanel, { type SeoValues } from '@/components/admin/SeoPanel';
 
 export default function EditarContenidoPage() {
   const router = useRouter();
@@ -23,6 +24,7 @@ export default function EditarContenidoPage() {
   const [category, setCategory] = useState('');
   const [isPremium, setIsPremium] = useState(true);
   const [courseId, setCourseId] = useState('');
+  const [seo, setSeo] = useState<SeoValues>({ keyphrase: '', title: '', description: '', noindex: false });
 
   // Estructura de la lección
   const [body, setBody] = useState('');
@@ -57,6 +59,12 @@ export default function EditarContenidoPage() {
         setUrl(item.url || '');
         setIsPremium(item.is_premium ?? true);
         setCourseId(item.course_id || '');
+        setSeo({
+          keyphrase: item.seo_keyphrase || '',
+          title: item.seo_title || '',
+          description: item.seo_description || '',
+          noindex: Boolean(item.seo_noindex),
+        });
         setBody(item.body || '');
         setBodyAfter(item.body_after || '');
         setResourceUrl(item.resource_url || '');
@@ -111,6 +119,10 @@ export default function EditarContenidoPage() {
           category: category.trim(),
           is_premium: courseId ? true : isPremium,
           course_id: courseId || null,
+          seo_keyphrase: seo.keyphrase.trim() || null,
+          seo_title: seo.title.trim() || null,
+          seo_description: seo.description.trim() || null,
+          seo_noindex: seo.noindex,
           url: url.trim() || null,
           thumbnail_url: finalThumbnailUrl,
           body: body.trim() || null,
@@ -438,6 +450,17 @@ export default function EditarContenidoPage() {
           </div>
 
         </div>
+
+        {/* SEO / Google (análisis tipo Yoast) */}
+        <SeoPanel
+          value={seo}
+          onChange={setSeo}
+          text={[title ? `# ${title}` : '', body, bodyAfter].filter(Boolean).join('\n\n')}
+          fallbackTitle={title}
+          fallbackDescription={description}
+          path={`/aula/contenido/${params.id}`}
+          image={effectiveThumbnail}
+        />
 
         {/* Botones de Envío */}
         <div className="flex items-center justify-end gap-4 pt-4">
