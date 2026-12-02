@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getCourseWithLessons } from '@/lib/courses';
+import { SITE_URL, toMetaDescription } from '@/lib/seo';
 import { EPAYCO_PLAN_URL, MEMBERSHIP_PRICE_LABEL } from '@/lib/membership';
 import { Icon, type IconName } from '@/components/ui/Icon';
 
@@ -19,11 +20,21 @@ const TYPE_META: Record<string, { label: string; icon: IconName }> = {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const result = await getCourseWithLessons(id);
-  if (!result) return { title: 'Curso no encontrado | Libre de Ansiedad' };
+  if (!result) return { title: 'Curso no encontrado', robots: { index: false } };
+  const { course, lessons } = result;
+  const description =
+    toMetaDescription(course.description) ||
+    `Curso de ${lessons.length} lecciones de Libre de Ansiedad con el Psic. Nelson Arturo.`;
   return {
-    title: `${result.course.title} | Libre de Ansiedad`,
-    description: result.course.description || undefined,
-    openGraph: result.course.cover_url ? { images: [result.course.cover_url] } : undefined,
+    title: course.title,
+    description,
+    alternates: { canonical: `/cursos/${course.id}` },
+    openGraph: {
+      type: 'website',
+      title: course.title,
+      description,
+      images: course.cover_url ? [course.cover_url] : undefined,
+    },
   };
 }
 
@@ -38,8 +49,22 @@ export default async function CursoPage({ params }: { params: Promise<{ id: stri
   if (!result) notFound();
   const { course, lessons } = result;
 
+  const courseJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: course.title,
+    description: course.description || undefined,
+    url: `${SITE_URL}/cursos/${course.id}`,
+    image: course.cover_url || undefined,
+    inLanguage: 'es',
+    provider: { '@type': 'Organization', name: 'Libre de Ansiedad', url: SITE_URL },
+    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online' },
+    numberOfLessons: lessons.length,
+  };
+
   return (
     <div className="min-h-screen pt-28 pb-24 sm:pt-32">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }} />
       <div className="mx-auto max-w-[880px] px-4 sm:px-6 lg:px-10">
         <Link href="/catalogo" className="inline-flex items-center gap-1.5 text-[15px] font-medium text-body hover:text-ink">
           <Icon name="arrow-right" className="h-4 w-4 rotate-180" />

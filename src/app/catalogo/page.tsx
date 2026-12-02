@@ -6,6 +6,13 @@ import { CONTENT_CARD_COLUMNS } from '@/lib/membership';
 import { toContentCard } from '@/lib/contentCards';
 import { getCoursesWithCounts, selectStandalone } from '@/lib/courses';
 
+export const metadata = {
+  title: 'Catálogo de cursos, videos y guías para la ansiedad',
+  description:
+    'Cursos, videos, audios guiados y guías en PDF para entender tu ansiedad y aprender a manejarla, con Terapia Cognitivo-Conductual.',
+  alternates: { canonical: '/catalogo' },
+};
+
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 

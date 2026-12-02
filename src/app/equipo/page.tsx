@@ -5,7 +5,8 @@ import TherapyCTA from '@/components/TherapyCTA';
 import { TEAM } from '@/lib/team';
 
 export const metadata = {
-  title: 'Nuestro equipo | Libre de Ansiedad',
+  title: 'Nuestro equipo de psicólogos',
+  alternates: { canonical: '/equipo' },
   description: 'Conoce a los psicólogos de Libre de Ansiedad, especializados en ansiedad y Terapia Cognitivo-Conductual.',
 };
 

@@ -2,7 +2,9 @@ import { BrandStripe } from '@/components/BrandStripe';
 import { CLINIC } from '@/lib/clinic';
 
 export const metadata = {
-  title: 'Contacto | Libre de Ansiedad',
+  title: 'Contacto',
+  description: 'Escríbenos por WhatsApp o redes sociales. Te orientamos sobre la membresía y la psicoterapia online con nuestro equipo.',
+  alternates: { canonical: '/contacto' },
 };
 
 const channels = [

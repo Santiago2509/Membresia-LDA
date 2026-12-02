@@ -16,6 +16,8 @@ import CourseCard from '@/components/CourseCard';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 
+
+export const metadata = { title: 'Mi aula', robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
 export const revalidate = 0; // Datos frescos de sesión y contenidos
 

@@ -7,7 +7,8 @@ import { TESTIMONIALS, TESTIMONIAL_VIDEO_ID } from '@/lib/testimonials';
 import { EPAYCO_PLAN_URL } from '@/lib/membership';
 
 export const metadata = {
-  title: 'Testimonios | Libre de Ansiedad',
+  title: 'Testimonios de pacientes',
+  alternates: { canonical: '/testimonios' },
   description: 'Historias reales de pacientes que trabajaron su ansiedad con el equipo de Libre de Ansiedad.',
 };
 

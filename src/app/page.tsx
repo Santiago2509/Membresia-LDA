@@ -23,6 +23,8 @@ import { TEAM } from '@/lib/team';
 
 export const revalidate = 0;
 
+export const metadata = { alternates: { canonical: '/' } };
+
 const formats: { name: string; icon: IconName; color: string; text: string }[] = [
   {
     name: 'Videos',

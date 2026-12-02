@@ -10,6 +10,8 @@ import { MEMBERSHIP_PRICE_LABEL } from '@/lib/membership';
 import { format, differenceInDays } from 'date-fns';
 import { es } from 'date-fns/locale';
 
+
+export const metadata = { title: 'Mi perfil', robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
 
 export default async function PerfilPage() {

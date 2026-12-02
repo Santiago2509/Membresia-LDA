@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { isIndexableHost } from '@/lib/seo';
 
 export async function proxy(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
@@ -43,6 +44,12 @@ export async function proxy(request: NextRequest) {
       redirectResponse.cookies.set(cookie.name, cookie.value);
     });
     return redirectResponse;
+  }
+
+  // Dirección de prueba (*.vercel.app): que Google no la indexe, para no duplicar el
+  // contenido del dominio real. En el dominio real no se agrega nada.
+  if (!isIndexableHost(request.headers.get('host'))) {
+    supabaseResponse.headers.set('X-Robots-Tag', 'noindex, nofollow');
   }
 
   // La protección de rutas y permisos la gestiona de forma segura y autoritativa

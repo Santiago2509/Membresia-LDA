@@ -1,4 +1,7 @@
 import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+import { toMetaDescription } from '@/lib/seo';
+import { getVideoThumbnail } from '@/lib/videoUtils';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
@@ -8,6 +11,24 @@ import { getLessonNavigation } from '@/lib/courses';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const { data } = await supabaseAdmin
+    .from('content')
+    .select('id, title, description, thumbnail_url, url')
+    .eq('id', id)
+    .maybeSingle();
+  if (!data) return { title: 'Contenido no encontrado', robots: { index: false } };
+  const description = toMetaDescription(data.description) || `${data.title}. Contenido de la membresía Libre de Ansiedad.`;
+  const image = data.thumbnail_url || getVideoThumbnail(data.url);
+  return {
+    title: data.title,
+    description,
+    alternates: { canonical: `/aula/contenido/${data.id}` },
+    openGraph: { type: 'article', title: data.title, description, images: image ? [image] : undefined },
+  };
+}
 
 export default async function ContenidoPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = await params;

@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { DEFAULT_DESCRIPTION, DEFAULT_SHARE_IMAGE, ORGANIZATION_JSON_LD, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -18,8 +19,22 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Libre de Ansiedad | Psicología & Bienestar",
-  description: "Un espacio para aprender, comprender y cuidar tu bienestar emocional y mental con rigor científico y calidez humana.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Libre de Ansiedad | Centro de Psicología Especializado en Ansiedad",
+    template: "%s | Libre de Ansiedad",
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  openGraph: {
+    type: "website",
+    locale: "es_CO",
+    siteName: SITE_NAME,
+    title: "Libre de Ansiedad | Centro de Psicología Especializado en Ansiedad",
+    description: DEFAULT_DESCRIPTION,
+    images: [{ url: DEFAULT_SHARE_IMAGE, alt: "Psic. Nelson Arturo, Libre de Ansiedad" }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -40,6 +55,11 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-paper font-body-md text-ink antialiased min-h-screen flex flex-col">
+        {/* Datos del centro para Google */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_JSON_LD) }}
+        />
         <Header />
         <main className="w-full flex-grow flex flex-col">
           {children}
