@@ -60,6 +60,8 @@ function Counter({ length, min, max }: { length: number; min: number; max: numbe
 export default function SeoPanel({ value, onChange, text, fallbackTitle, fallbackDescription, path, image }: SeoPanelProps) {
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [loading, setLoading] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
+  const [retry, setRetry] = useState(0);
   const [tab, setTab] = useState<'seo' | 'readability'>('seo');
 
   const title = value.title || fallbackTitle;
@@ -76,13 +78,21 @@ export default function SeoPanel({ value, onChange, text, fallbackTitle, fallbac
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ text, keyphrase: value.keyphrase, title, description }),
         });
-        if (res.ok) setAnalysis(await res.json());
+        if (res.ok) {
+          setAnalysis(await res.json());
+          setFailure(null);
+        } else {
+          const data = await res.json().catch(() => ({}));
+          setFailure(`${data.error || 'El servidor no pudo analizar el contenido'} (código ${res.status})`);
+        }
+      } catch {
+        setFailure('No hubo respuesta del servidor.');
       } finally {
         setLoading(false);
       }
     }, 700);
     return () => clearTimeout(timer);
-  }, [text, value.keyphrase, title, description]);
+  }, [text, value.keyphrase, title, description, retry]);
 
   const current = analysis?.[tab];
   const input =
@@ -193,7 +203,20 @@ export default function SeoPanel({ value, onChange, text, fallbackTitle, fallbac
         </div>
         <ul className="divide-y divide-black/5">
           {!current ? (
-            <li className="p-4 text-xs text-neutral-500">{loading ? 'Analizando…' : 'Escribe el contenido para analizarlo.'}</li>
+            <li className="p-4 text-xs text-neutral-500">
+              {loading ? (
+                'Analizando…'
+              ) : failure ? (
+                <span className="text-red-700">
+                  No se pudo hacer el análisis: {failure}.{' '}
+                  <button type="button" onClick={() => setRetry((r) => r + 1)} className="font-semibold underline">
+                    Reintentar
+                  </button>
+                </span>
+              ) : (
+                'Escribe el contenido para analizarlo.'
+              )}
+            </li>
           ) : (
             current.checks.map((c) => (
               <li key={c.id} className="flex gap-3 p-3">

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { verifyAdmin } from '@/lib/authAdmin';
 import { findWpImageUrls, wpPath } from '@/lib/wpMedia';
+import { plainText } from '@/lib/blog';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -23,7 +24,7 @@ export async function POST(req: NextRequest) {
 
   const { data: posts, error } = await supabaseAdmin
     .from('blog_posts')
-    .select('id, body, cover_image')
+    .select('id, body, cover_image, excerpt')
     .order('id')
     .range(offset, offset + pageSize - 1);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
@@ -41,8 +42,13 @@ export async function POST(req: NextRequest) {
       body = body.replace(/Has clic aqu[ií]\s*(?:-|&#8211;|–)*(?:&gt;|>)\s*(?:<b>\s*<\/b>)?\s*<a[^>]*>[\s\S]*?Gu[ií]a R[aá]pida[\s\S]*?<\/a>\s*(?:<br\s*\/?>)?/gi, '');
     }
     const cover = post.cover_image ? byPath.get(wpPath(post.cover_image) || '') || post.cover_image : post.cover_image;
-    if (body !== post.body || cover !== post.cover_image) {
-      const { error: upErr } = await supabaseAdmin.from('blog_posts').update({ body, cover_image: cover }).eq('id', post.id);
+    let excerpt: string | null = post.excerpt;
+    if (removeGuideLink && excerpt && /^Has clic aqu/i.test(excerpt)) excerpt = plainText(body, 200) || null;
+    if (body !== post.body || cover !== post.cover_image || excerpt !== post.excerpt) {
+      const { error: upErr } = await supabaseAdmin
+        .from('blog_posts')
+        .update({ body, cover_image: cover, excerpt })
+        .eq('id', post.id);
       if (upErr) return NextResponse.json({ error: upErr.message }, { status: 500 });
       changed++;
     }

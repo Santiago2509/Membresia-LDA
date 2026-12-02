@@ -20,6 +20,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(result);
   } catch (error) {
     console.error('Error en el análisis SEO:', error);
-    return NextResponse.json({ error: 'No se pudo analizar el contenido' }, { status: 500 });
+    return NextResponse.json(
+      { error: `No se pudo analizar el contenido: ${error instanceof Error ? error.message : String(error)}` },
+      { status: 500 }
+    );
   }
 }
