@@ -19,6 +19,7 @@ export interface LandingPage {
 const RESERVED = new Set([
   'admin', 'api', 'aula', 'catalogo', 'checkout', 'contacto', 'cursos', 'equipo', 'login',
   'restablecer', 'testimonios', 'blog', 'robots.txt', 'sitemap.xml', 'favicon.ico', '_next',
+  'politica-de-privacidad', 'wp-content', 'wp-admin', 'feed',
 ]);
 
 /** Convierte un texto en una dirección válida: minúsculas, sin tildes, con guiones. */

@@ -81,6 +81,23 @@ export function AdminNav({ adminEmail }: { adminEmail: string }) {
       ],
     },
     {
+      group: 'Contactos',
+      items: [
+        {
+          href: '/admin/contactos',
+          label: 'Contactos',
+          icon: 'contacts',
+          exact: false,
+        },
+        {
+          href: '/admin/cuestionarios',
+          label: 'Cuestionarios',
+          icon: 'quiz',
+          exact: false,
+        },
+      ],
+    },
+    {
       group: 'Sitio',
       items: [
         {
@@ -124,7 +141,7 @@ export function AdminNav({ adminEmail }: { adminEmail: string }) {
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="md:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex">
-          <div className="w-72 bg-surface-container-lowest h-full p-6 flex flex-col justify-between shadow-2xl">
+          <div className="w-72 bg-surface-container-lowest h-full p-6 flex flex-col justify-between gap-6 overflow-y-auto shadow-2xl">
             <div>
               <div className="flex justify-between items-center mb-6">
                 <Link href="/" className="inline-flex items-center gap-2">
@@ -203,7 +220,7 @@ export function AdminNav({ adminEmail }: { adminEmail: string }) {
           </Link>
         </div>
 
-        <div className="flex-1 px-4 space-y-6 overflow-y-auto">
+        <div className="flex-1 min-h-0 px-4 space-y-5 overflow-y-auto">
           {links.map((section) => (
             <div key={section.group}>
               <span className="px-4 text-label-xs font-bold uppercase tracking-wider text-on-surface-variant/60 mb-2 block">

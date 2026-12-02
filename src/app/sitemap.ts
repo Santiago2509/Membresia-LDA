@@ -67,5 +67,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error('No se pudieron agregar artículos o landings al mapa del sitio:', error);
   }
 
+  try {
+    // Cuestionarios publicados (ej. /test-de-ansiedad)
+    const { data: quizzes } = await supabaseAdmin
+      .from('quizzes')
+      .select('slug, updated_at')
+      .eq('status', 'published')
+      .eq('seo_noindex', false);
+    for (const q of quizzes || []) {
+      pages.push({ url: `${SITE_URL}/${q.slug}`, lastModified: new Date(q.updated_at), changeFrequency: 'monthly', priority: 0.7 });
+    }
+  } catch (error) {
+    console.error('No se pudieron agregar los cuestionarios al mapa del sitio:', error);
+  }
+
   return pages;
 }

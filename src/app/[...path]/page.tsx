@@ -6,6 +6,9 @@ import { toMetaDescription } from '@/lib/seo';
 import { SiteChrome } from '@/components/SiteChrome';
 import BlogArticle from '@/components/BlogArticle';
 import { findRedirect, logNotFound, wordpressPatternRedirect } from '@/lib/redirects';
+import { getPublishedQuiz, prepareQuizEmbeds } from '@/lib/quizzes';
+import QuizPage from '@/components/QuizPage';
+import QuizMounter from '@/components/QuizMounter';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,6 +38,19 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       robots: landing.seo_noindex ? { index: false, follow: true } : undefined,
       alternates: { canonical: `/${landing.slug}` },
       openGraph: { type: 'website', title, description, images: landing.seo_image ? [landing.seo_image] : undefined },
+    };
+  }
+
+  const quiz = await getPublishedQuiz(slug);
+  if (quiz) {
+    const title = quiz.seo_title || quiz.title;
+    const description = toMetaDescription(quiz.seo_description || quiz.description) || undefined;
+    return {
+      title,
+      description,
+      robots: quiz.seo_noindex ? { index: false, follow: true } : undefined,
+      alternates: { canonical: `/${quiz.slug}` },
+      openGraph: { type: 'website', title, description },
     };
   }
 
@@ -68,17 +84,35 @@ export default async function RootPathPage({ params }: Params) {
   if (slug) {
     const landing = await getPublishedLanding(slug);
     if (landing) {
-      return <div className="lda-landing w-full" dangerouslySetInnerHTML={{ __html: landing.html }} />;
+      const { html, quizzes } = await prepareQuizEmbeds(landing.html);
+      return (
+        <>
+          <div className="lda-landing w-full" dangerouslySetInnerHTML={{ __html: html }} />
+          {quizzes.length > 0 && <QuizMounter quizzes={quizzes} />}
+        </>
+      );
+    }
+
+    const quiz = await getPublishedQuiz(slug);
+    if (quiz) {
+      return (
+        <SiteChrome>
+          <QuizPage quiz={{ id: quiz.id, slug: quiz.slug, title: quiz.title, description: quiz.description, config: quiz.config }} />
+        </SiteChrome>
+      );
     }
 
     const post = await getPublishedPost(slug);
     if (post) {
       const related = await getRelatedPosts(post);
-      const { html, toc } = renderPostWithToc(post);
+      const rendered = renderPostWithToc(post);
+      const { html, quizzes } = await prepareQuizEmbeds(rendered.html);
+      const toc = rendered.toc;
       const cleanExcerpt = post.excerpt && /^Has clic aqu/i.test(post.excerpt) ? null : post.excerpt;
       return (
         <SiteChrome>
           <BlogArticle post={{ ...post, excerpt: cleanExcerpt }} html={html} toc={toc} minutes={readingMinutes(html)} related={related} />
+          {quizzes.length > 0 && <QuizMounter quizzes={quizzes} />}
         </SiteChrome>
       );
     }
