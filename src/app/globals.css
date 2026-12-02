@@ -241,3 +241,10 @@ html {
 .lda-article iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 1rem; }
 .lda-article table { width: 100%; border-collapse: collapse; font-size: 1rem; }
 .lda-article th, .lda-article td { border-bottom: 1px solid rgb(11 31 58 / 0.1); padding: 0.6em; text-align: left; }
+
+/* Ajustes de lectura del blog */
+.lda-article { font-size: 1.15rem; line-height: 1.9; }
+.lda-article h2 { scroll-margin-top: 96px; padding-top: 0.4em; }
+.lda-article p:first-child { font-size: 1.25rem; color: var(--color-ink); }
+.lda-article iframe { margin-top: 1.6em; margin-bottom: 1.6em; box-shadow: 0 18px 40px rgb(11 31 58 / 0.12); }
+.lda-article img { margin-top: 1.6em; margin-bottom: 1.6em; }

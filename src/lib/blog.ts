@@ -57,8 +57,53 @@ export async function findPostByOldSlug(slug: string): Promise<string | null> {
 
 /** Cuerpo listo para mostrar (Markdown convertido y HTML limpio). */
 export function renderPostBody(post: Pick<BlogPost, 'body' | 'body_format'>): string {
-  const html = post.body_format === 'markdown' ? (marked.parse(post.body || '', { async: false }) as string) : post.body;
-  return sanitizeArticleHtml(embedVideoLinks(html));
+  return renderPostWithToc(post).html;
+}
+
+/** Aviso viejo de WordPress al inicio de muchos artículos ("Has clic aquí --> Guía Rápida…"). */
+const GUIDE_NOTICE =
+  /Has clic aqu[ií](?:\s|&nbsp;|<\/?(?:strong|b|em)>)*(?:-|&#8211;|–)*(?:&gt;|>)(?:\s|&nbsp;|<b>(?:\s|&nbsp;)*<\/b>|<\/?(?:strong|em|b)>)*<a[^>]*>[\s\S]*?Gu[ií]a r[aá]pida[\s\S]*?<\/a>(?:\s|&nbsp;|<\/?(?:strong|em|b)>)*(?:<br\s*\/?>)?/gi;
+
+export interface TocItem {
+  id: string;
+  text: string;
+}
+
+/** Cuerpo listo para mostrar y el índice de subtítulos (H2) con sus anclas. */
+export function renderPostWithToc(post: Pick<BlogPost, 'body' | 'body_format'>): { html: string; toc: TocItem[] } {
+  const raw = post.body_format === 'markdown' ? (marked.parse(post.body || '', { async: false }) as string) : post.body;
+  let html = sanitizeArticleHtml(embedVideoLinks((raw || '').replace(GUIDE_NOTICE, '')));
+  // Párrafos que quedaron vacíos al quitar el aviso
+  html = html
+    .replace(/<(strong|b|em)>(?:\s|&nbsp;)*<\/\1>/gi, '')
+    .replace(/<li>(?:\s|&nbsp;)*<\/li>/gi, '')
+    .replace(/<(ol|ul)[^>]*>(?:\s|&nbsp;)*<\/\1>/gi, '')
+    .replace(/<p>(?:\s|&nbsp;|<br\s*\/?>)*<\/p>/gi, '');
+
+  const toc: TocItem[] = [];
+  const used = new Set<string>();
+  html = html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (_m, attrs: string, inner: string) => {
+    const text = plainText(inner, 120);
+    let id = text
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 60) || 'seccion';
+    while (used.has(id)) id += '-2';
+    used.add(id);
+    if (text) toc.push({ id, text });
+    const cleanAttrs = attrs.replace(/\sid="[^"]*"/i, '');
+    return `<h2 id="${id}"${cleanAttrs}>${inner}</h2>`;
+  });
+  return { html, toc };
+}
+
+/** Minutos de lectura aproximados (220 palabras por minuto). */
+export function readingMinutes(html: string): number {
+  const words = plainText(html, 1_000_000).split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 220));
 }
 
 /**

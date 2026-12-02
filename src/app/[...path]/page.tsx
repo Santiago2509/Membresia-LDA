@@ -1,7 +1,7 @@
 import { notFound, permanentRedirect, redirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getPublishedLanding } from '@/lib/landings';
-import { findPostByOldSlug, getPublishedPost, getRelatedPosts, plainText, renderPostBody } from '@/lib/blog';
+import { findPostByOldSlug, getPublishedPost, getRelatedPosts, plainText, readingMinutes, renderPostWithToc } from '@/lib/blog';
 import { toMetaDescription } from '@/lib/seo';
 import { SiteChrome } from '@/components/SiteChrome';
 import BlogArticle from '@/components/BlogArticle';
@@ -74,9 +74,11 @@ export default async function RootPathPage({ params }: Params) {
     const post = await getPublishedPost(slug);
     if (post) {
       const related = await getRelatedPosts(post);
+      const { html, toc } = renderPostWithToc(post);
+      const cleanExcerpt = post.excerpt && /^Has clic aqu/i.test(post.excerpt) ? null : post.excerpt;
       return (
         <SiteChrome>
-          <BlogArticle post={post} html={renderPostBody(post)} related={related} />
+          <BlogArticle post={{ ...post, excerpt: cleanExcerpt }} html={html} toc={toc} minutes={readingMinutes(html)} related={related} />
         </SiteChrome>
       );
     }
