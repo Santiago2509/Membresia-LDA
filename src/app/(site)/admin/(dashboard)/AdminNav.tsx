@@ -74,6 +74,17 @@ export function AdminNav({ adminEmail }: { adminEmail: string }) {
         },
       ],
     },
+    {
+      group: 'Sitio',
+      items: [
+        {
+          href: '/admin/configuracion',
+          label: 'Configuración',
+          icon: 'settings',
+          exact: false,
+        },
+      ],
+    },
   ];
 
   const isLinkActive = (href: string, exact: boolean) => {

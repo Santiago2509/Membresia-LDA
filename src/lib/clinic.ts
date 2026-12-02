@@ -9,6 +9,11 @@ export const CLINIC = {
   testimonials: 'https://nelsonarturopsicologo.com/testimonios/',
   team: 'https://nelsonarturopsicologo.com/nuestrp-equipo/',
   phoneDisplay: '+57 311 760 61 07',
+  /** Correo para consultas y reclamos sobre datos personales (Ley 1581). */
+  email: 'info@nelsonarturopsicologo.com',
+  /** Razón social y NIT del responsable de los datos: completar con los datos legales de la empresa. */
+  legalName: 'Libre de Ansiedad',
+  legalId: '',
   whatsapp:
     'https://wa.me/573117606107?text=' +
     encodeURIComponent('Hola, te hablo desde la membresía de Libre de Ansiedad y quisiera recibir más información'),
