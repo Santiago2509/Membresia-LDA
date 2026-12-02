@@ -66,6 +66,12 @@ export function AdminNav({ adminEmail }: { adminEmail: string }) {
           icon: 'web',
           exact: false,
         },
+        {
+          href: '/admin/redirecciones',
+          label: 'Redirecciones',
+          icon: 'alt_route',
+          exact: false,
+        },
       ],
     },
   ];

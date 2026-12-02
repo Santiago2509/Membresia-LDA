@@ -15,7 +15,7 @@ export const maxDuration = 60;
 export async function POST(req: NextRequest) {
   const auth = await verifyAdmin(req);
   if (!auth) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-  const { offset = 0, removeGuideLink = false } = await req.json();
+  const { offset = 0, removeGuideLink = false, removeMissing = false } = await req.json();
   const pageSize = 40;
 
   const { data: map, error: mapErr } = await supabaseAdmin.from('media_migrations').select('old_path, new_url');
@@ -35,6 +35,16 @@ export async function POST(req: NextRequest) {
     for (const url of findWpImageUrls(body)) {
       const next = byPath.get(wpPath(url) || '');
       if (next) body = body.split(url).join(next);
+    }
+    // Imágenes de WordPress que no se pudieron copiar porque ya no existen: se quitan
+    if (removeMissing) {
+      for (const url of findWpImageUrls(body)) {
+        if (byPath.has(wpPath(url) || '')) continue;
+        const esc = url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        body = body
+          .replace(new RegExp(`<a[^>]*href="${esc}"[^>]*>\\s*(<img[^>]*>)\\s*</a>`, 'gi'), '$1')
+          .replace(new RegExp(`<img[^>]*src="${esc}"[^>]*>`, 'gi'), '');
+      }
     }
     // srcset con varios tamaños de WordPress: se quita (la imagen nueva ya está optimizada)
     body = body.replace(/\s(?:srcset|sizes)="[^"]*nelsonarturopsicologo\.com\/wp-content[^"]*"/gi, '');

@@ -1,10 +1,11 @@
-import { notFound, permanentRedirect } from 'next/navigation';
+import { notFound, permanentRedirect, redirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getPublishedLanding } from '@/lib/landings';
 import { findPostByOldSlug, getPublishedPost, getRelatedPosts, plainText, renderPostBody } from '@/lib/blog';
 import { toMetaDescription } from '@/lib/seo';
 import { SiteChrome } from '@/components/SiteChrome';
 import BlogArticle from '@/components/BlogArticle';
+import { findRedirect, logNotFound, wordpressPatternRedirect } from '@/lib/redirects';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,8 +14,16 @@ export const dynamic = 'force-dynamic';
  * 1) landings (solas, sin menú), 2) artículos del blog (con el menú del sitio),
  * 3) direcciones viejas de un artículo → redirección permanente a la nueva.
  */
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
+type Params = { params: Promise<{ path: string[] }> };
+
+/** Una sola parte en minúsculas (ej. "como-hablarte..."), o null si la dirección tiene varias partes. */
+function singleSlug(path: string[]): string | null {
+  return path.length === 1 ? decodeURIComponent(path[0]).toLowerCase() : null;
+}
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const slug = singleSlug((await params).path);
+  if (!slug) return { title: 'Página no encontrada', robots: { index: false } };
 
   const landing = await getPublishedLanding(slug);
   if (landing) {
@@ -51,26 +60,39 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: 'Página no encontrada', robots: { index: false } };
 }
 
-export default async function RootSlugPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+export default async function RootPathPage({ params }: Params) {
+  const { path } = await params;
+  const slug = singleSlug(path);
+  const fullPath = '/' + path.map((p) => decodeURIComponent(p)).join('/');
 
-  const landing = await getPublishedLanding(slug);
-  if (landing) {
-    return <div className="lda-landing w-full" dangerouslySetInnerHTML={{ __html: landing.html }} />;
+  if (slug) {
+    const landing = await getPublishedLanding(slug);
+    if (landing) {
+      return <div className="lda-landing w-full" dangerouslySetInnerHTML={{ __html: landing.html }} />;
+    }
+
+    const post = await getPublishedPost(slug);
+    if (post) {
+      const related = await getRelatedPosts(post);
+      return (
+        <SiteChrome>
+          <BlogArticle post={post} html={renderPostBody(post)} related={related} />
+        </SiteChrome>
+      );
+    }
+
+    const newSlug = await findPostByOldSlug(slug);
+    if (newSlug) permanentRedirect(`/${newSlug}`);
   }
 
-  const post = await getPublishedPost(slug);
-  if (post) {
-    const related = await getRelatedPosts(post);
-    return (
-      <SiteChrome>
-        <BlogArticle post={post} html={renderPostBody(post)} related={related} />
-      </SiteChrome>
-    );
-  }
+  // Redirecciones configuradas en el panel
+  const destination = await findRedirect(fullPath);
+  if (destination) permanentRedirect(destination);
 
-  const newSlug = await findPostByOldSlug(slug);
-  if (newSlug) permanentRedirect(`/${newSlug}`);
+  // Direcciones típicas de WordPress (/category/…, /tag/…, /feed…)
+  const pattern = wordpressPatternRedirect(path.map((p) => decodeURIComponent(p)));
+  if (pattern) redirect(pattern);
 
+  logNotFound(fullPath);
   notFound();
 }

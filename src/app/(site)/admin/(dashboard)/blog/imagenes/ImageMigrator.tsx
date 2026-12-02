@@ -14,6 +14,7 @@ export default function ImageMigrator() {
   const [rewrite, setRewrite] = useState<{ processed: number; changed: number; done: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
   const [removeGuide, setRemoveGuide] = useState(true);
+  const [removeMissing, setRemoveMissing] = useState(true);
 
   const [reloadKey, setReloadKey] = useState(0);
   const load = () => setReloadKey((k) => k + 1);
@@ -86,7 +87,7 @@ export default function ImageMigrator() {
       const res = await fetch('/api/admin/blog/images/rewrite', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ offset, removeGuideLink: removeGuide }),
+        body: JSON.stringify({ offset, removeGuideLink: removeGuide, removeMissing }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -161,6 +162,10 @@ export default function ImageMigrator() {
         <label className="flex items-center gap-2 text-sm text-neutral-800">
           <input type="checkbox" checked={removeGuide} onChange={(e) => setRemoveGuide(e.target.checked)} />
           Quitar también el aviso &quot;Has clic aquí → Guía Rápida para la Ansiedad&quot; del inicio de los artículos
+        </label>
+        <label className="flex items-center gap-2 text-sm text-neutral-800">
+          <input type="checkbox" checked={removeMissing} onChange={(e) => setRemoveMissing(e.target.checked)} />
+          Quitar las imágenes que ya no existen en WordPress (para que no se vean rotas)
         </label>
         <button type="button" disabled={busy} onClick={runRewrite} className={btn}>
           Actualizar artículos

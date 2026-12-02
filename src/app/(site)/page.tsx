@@ -3,6 +3,8 @@ import { Hero } from '@/components/Hero';
 import { FAQSection } from '@/components/FAQSection';
 import TherapyCTA from '@/components/TherapyCTA';
 import Link from 'next/link';
+import { permanentRedirect } from 'next/navigation';
+import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import ContentCard from '@/components/ContentCard';
 import { BreathingExercise } from '@/components/BreathingExercise';
 import { SituationPicker } from '@/components/SituationPicker';
@@ -77,7 +79,19 @@ const priceIncludes = [
 
 const LOGO_COLORS = ['#12a04a', '#8dc42a', '#eeab52', '#ec6f31', '#e8363b', '#d6006f', '#b0106a', '#2b93d1', '#133a73'];
 
-export default async function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<{ p?: string; page_id?: string }> }) {
+  // Enlaces viejos de WordPress del tipo /?p=123 → el artículo correspondiente
+  const { p: wpId } = await searchParams;
+  if (wpId && /^\d+$/.test(wpId)) {
+    const { data: post } = await supabaseAdmin
+      .from('blog_posts')
+      .select('slug')
+      .eq('wp_id', Number(wpId))
+      .eq('status', 'published')
+      .maybeSingle();
+    if (post) permanentRedirect(`/${post.slug}`);
+  }
+
   const cookieStore = await cookies();
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
