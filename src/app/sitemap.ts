@@ -40,6 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error('No se pudo armar el mapa del sitio con el contenido:', error);
   }
 
+  try {
   // Artículos del blog publicados
   pages.push({ url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: 'daily', priority: 0.8 });
   const { data: posts } = await supabaseAdmin
@@ -59,6 +60,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .eq('seo_noindex', false);
   for (const l of landings || []) {
     pages.push({ url: `${SITE_URL}/${l.slug}`, lastModified: new Date(l.updated_at), changeFrequency: 'monthly', priority: 0.7 });
+  }
+
+  } catch (error) {
+    console.error('No se pudieron agregar artículos o landings al mapa del sitio:', error);
   }
 
   return pages;
