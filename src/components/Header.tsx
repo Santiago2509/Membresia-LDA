@@ -12,6 +12,7 @@ import { TextSizeControl } from './ui/TextSizeControl';
 const NAV: { href: string; label: string; icon: IconName; match: (p: string) => boolean; mobileOnly?: boolean }[] = [
   { href: '/', label: 'Inicio', icon: 'home', match: (p) => p === '/' },
   { href: '/catalogo', label: 'Catálogo', icon: 'grid', match: (p) => p.startsWith('/catalogo') },
+  { href: '/blog', label: 'Blog', icon: 'book', match: (p) => p.startsWith('/blog') },
   { href: '/testimonios', label: 'Testimonios', icon: 'quote', match: (p) => p.startsWith('/testimonios') },
   { href: '/equipo', label: 'Equipo', icon: 'users', match: (p) => p.startsWith('/equipo') },
   { href: '/contacto', label: 'Contacto', icon: 'chat', match: (p) => p.startsWith('/contacto') },

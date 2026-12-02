@@ -134,10 +134,16 @@ function flattenHtml(nodes: ChildNode[]): ChildNode[] {
   return out;
 }
 
+/** Igual que sanitizeLandingHtml, pero además quita los anuncios de AdSense (<ins>) del blog viejo. */
+export function sanitizeArticleHtml(html: string): string {
+  const withoutAds = (html || '').replace(/<ins\b[^>]*>[\s\S]*?<\/ins>/gi, '');
+  return sanitizeLandingHtml(withoutAds);
+}
+
 export function sanitizeLandingHtml(html: string): string {
   const doc = parseDocument(html || '', { decodeEntities: true, lowerCaseAttributeNames: false });
   const nodes = sanitizeList(extractBody(doc), null);
-  return render(nodes, { decodeEntities: false });
+  return render(nodes, { encodeEntities: 'utf8' });
 }
 
 /** Títulos H1–H6 de la landing, en orden, para mostrarlos en el panel. */

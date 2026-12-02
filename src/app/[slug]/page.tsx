@@ -1,39 +1,76 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getPublishedLanding } from '@/lib/landings';
+import { findPostByOldSlug, getPublishedPost, getRelatedPosts, plainText, renderPostBody } from '@/lib/blog';
 import { toMetaDescription } from '@/lib/seo';
+import { SiteChrome } from '@/components/SiteChrome';
+import BlogArticle from '@/components/BlogArticle';
 
 export const dynamic = 'force-dynamic';
 
 /**
- * Landing pages en la raíz del dominio (ej. /psicoterapia-ansiedad-nelson), igual que
- * en WordPress. Se muestran solas, sin el menú ni el pie del sitio (como "Elementor Canvas").
- * El código se guardó ya limpio (sin scripts) desde el panel de admin.
+ * Direcciones en la raíz del dominio, igual que en WordPress:
+ * 1) landings (solas, sin menú), 2) artículos del blog (con el menú del sitio),
+ * 3) direcciones viejas de un artículo → redirección permanente a la nueva.
  */
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+
   const landing = await getPublishedLanding(slug);
-  if (!landing) return { title: 'Página no encontrada', robots: { index: false } };
-  const title = landing.seo_title || landing.title;
-  const description = toMetaDescription(landing.seo_description) || undefined;
-  return {
-    title,
-    description,
-    robots: landing.seo_noindex ? { index: false, follow: true } : undefined,
-    alternates: { canonical: `/${landing.slug}` },
-    openGraph: {
-      type: 'website',
+  if (landing) {
+    const title = landing.seo_title || landing.title;
+    const description = toMetaDescription(landing.seo_description) || undefined;
+    return {
       title,
       description,
-      images: landing.seo_image ? [landing.seo_image] : undefined,
-    },
-  };
+      robots: landing.seo_noindex ? { index: false, follow: true } : undefined,
+      alternates: { canonical: `/${landing.slug}` },
+      openGraph: { type: 'website', title, description, images: landing.seo_image ? [landing.seo_image] : undefined },
+    };
+  }
+
+  const post = await getPublishedPost(slug);
+  if (post) {
+    const title = post.seo_title || post.title;
+    const description = toMetaDescription(post.seo_description || post.excerpt || plainText(post.body)) || undefined;
+    return {
+      title,
+      description,
+      robots: post.seo_noindex ? { index: false, follow: true } : undefined,
+      alternates: { canonical: `/${post.slug}` },
+      openGraph: {
+        type: 'article',
+        title,
+        description,
+        publishedTime: post.published_at || undefined,
+        images: post.cover_image ? [post.cover_image] : undefined,
+      },
+    };
+  }
+
+  return { title: 'Página no encontrada', robots: { index: false } };
 }
 
-export default async function LandingPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function RootSlugPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const landing = await getPublishedLanding(slug);
-  if (!landing) notFound();
 
-  return <div className="lda-landing w-full" dangerouslySetInnerHTML={{ __html: landing.html }} />;
+  const landing = await getPublishedLanding(slug);
+  if (landing) {
+    return <div className="lda-landing w-full" dangerouslySetInnerHTML={{ __html: landing.html }} />;
+  }
+
+  const post = await getPublishedPost(slug);
+  if (post) {
+    const related = await getRelatedPosts(post);
+    return (
+      <SiteChrome>
+        <BlogArticle post={post} html={renderPostBody(post)} related={related} />
+      </SiteChrome>
+    );
+  }
+
+  const newSlug = await findPostByOldSlug(slug);
+  if (newSlug) permanentRedirect(`/${newSlug}`);
+
+  notFound();
 }

@@ -40,6 +40,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error('No se pudo armar el mapa del sitio con el contenido:', error);
   }
 
+  // Artículos del blog publicados
+  pages.push({ url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: 'daily', priority: 0.8 });
+  const { data: posts } = await supabaseAdmin
+    .from('blog_posts')
+    .select('slug, updated_at')
+    .eq('status', 'published')
+    .eq('seo_noindex', false);
+  for (const p of posts || []) {
+    pages.push({ url: `${SITE_URL}/${p.slug}`, lastModified: new Date(p.updated_at), changeFrequency: 'monthly', priority: 0.6 });
+  }
+
   // Landings publicadas que sí deben aparecer en Google
   const { data: landings } = await supabaseAdmin
     .from('landing_pages')

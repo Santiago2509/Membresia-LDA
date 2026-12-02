@@ -55,6 +55,12 @@ export function AdminNav({ adminEmail }: { adminEmail: string }) {
           exact: false,
         },
         {
+          href: '/admin/blog',
+          label: 'Blog',
+          icon: 'article',
+          exact: false,
+        },
+        {
           href: '/admin/landings',
           label: 'Landing pages',
           icon: 'web',
