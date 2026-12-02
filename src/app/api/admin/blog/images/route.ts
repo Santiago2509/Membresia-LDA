@@ -61,8 +61,14 @@ export async function POST(req: NextRequest) {
   for (const url of valid) {
     const path = wpPath(url)!;
     try {
-      const res = await fetch(url, { cache: 'no-store' });
-      if (!res.ok) throw new Error(`WordPress respondió ${res.status}`);
+      let res = await fetch(url, { cache: 'no-store' });
+      // Si una versión reducida (foto-800x533.jpg) ya no existe, se usa la original (foto.jpg)
+      if (res.status === 404 && /-\d+x\d+\.[a-z]+$/i.test(path)) {
+        const originalUrl = url.replace(/-\d+x\d+(\.[a-z]+)$/i, '$1');
+        const retry = await fetch(originalUrl, { cache: 'no-store' });
+        if (retry.ok) res = retry;
+      }
+      if (!res.ok) throw new Error(`WordPress respondió ${res.status} (la imagen ya no existe)`);
       const original = Buffer.from(await res.arrayBuffer());
       const isGif = /\.gif$/i.test(path);
       const out = isGif
@@ -72,7 +78,14 @@ export async function POST(req: NextRequest) {
             .resize({ width: MAX_WIDTH, withoutEnlargement: true })
             .webp({ quality: 80 })
             .toBuffer();
-      const storagePath = path.replace(/^\/wp-content\/uploads\//, '').replace(/\.(jpe?g|png|webp)$/i, isGif ? '$&' : '.webp');
+      // Nombre seguro para Supabase: sin tildes ni signos (¿, ñ, espacios…)
+      const storagePath = path
+        .replace(/^\/wp-content\/uploads\//, '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9/._-]+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/\.(jpe?g|png|webp)$/i, isGif ? '$&' : '.webp');
       const { error: upErr } = await supabaseAdmin.storage
         .from(MEDIA_BUCKET)
         .upload(storagePath, out, { contentType: isGif ? 'image/gif' : 'image/webp', upsert: true, cacheControl: '31536000' });
