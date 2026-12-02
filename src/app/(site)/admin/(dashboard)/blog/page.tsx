@@ -32,6 +32,9 @@ export default async function AdminBlogPage({ searchParams }: { searchParams: Pr
         </div>
         {!missingTable && (
           <div className="flex gap-2">
+            <Link href="/admin/blog/imagenes" className="px-5 py-2.5 rounded-full border border-outline-variant font-label-md font-bold text-primary">
+              Imágenes
+            </Link>
             <Link href="/admin/blog/importar" className="px-5 py-2.5 rounded-full border border-outline-variant font-label-md font-bold text-primary">
               Importar de WordPress
             </Link>
