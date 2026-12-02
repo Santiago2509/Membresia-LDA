@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { marked } from 'marked';
 import SeoPanel, { type SeoValues } from '@/components/admin/SeoPanel';
 
 export interface BlogFormValues {
@@ -184,7 +185,12 @@ export default function BlogEditor({ initial, categories }: { initial?: BlogForm
       <SeoPanel
         value={v.seo}
         onChange={(seo) => set({ seo })}
-        text={[`# ${v.title}`, v.body].join('\n\n')}
+        text={[
+          `<h1>${v.title}</h1>`,
+          // La imagen destacada cuenta como imagen del artículo (como en Yoast/WordPress)
+          v.cover_image ? `<img src="${v.cover_image}" alt="${v.seo.keyphrase || v.title}">` : '',
+          v.body_format === 'html' ? v.body : (marked.parse(v.body || '', { async: false }) as string),
+        ].join('\n')}
         fallbackTitle={v.title}
         fallbackDescription={v.excerpt}
         path={`/${v.slug || 'articulo'}`}
