@@ -78,3 +78,30 @@ export async function resolveContentAccess(request: NextRequest, contentId: stri
 
   return isMembershipActive(membership) ? { status: 'ok', content } : { status: 'forbidden' };
 }
+
+export type ViewerAccess = { loggedIn: boolean; isMember: boolean };
+
+/**
+ * Quién está viendo una página del servidor (por las cookies de sesión): si inició
+ * sesión y si puede ver el contenido de pago (administrador o membresía activa).
+ * Solo cambia lo que se muestra; el acceso real lo sigue validando cada lección.
+ */
+export async function getViewerAccess(): Promise<ViewerAccess> {
+  const cookieStore = await cookies();
+  const supabaseServer = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    { cookies: { getAll: () => cookieStore.getAll(), setAll() {} } }
+  );
+  const { data } = await supabaseServer.auth.getUser();
+  const user = data?.user;
+  if (!user) return { loggedIn: false, isMember: false };
+
+  const [adminRecordRes, profileRes, membershipRes] = await Promise.all([
+    supabaseAdmin.from('admins').select('id').eq('id', user.id).maybeSingle(),
+    supabaseAdmin.from('profiles').select('role').eq('id', user.id).maybeSingle(),
+    supabaseAdmin.from('memberships').select('status, current_period_end').eq('user_id', user.id).maybeSingle(),
+  ]);
+  const isAdmin = adminRecordRes.data !== null || profileRes.data?.role === 'admin' || isAdminEmail(user.email);
+  return { loggedIn: true, isMember: isAdmin || isMembershipActive(membershipRes.data) };
+}

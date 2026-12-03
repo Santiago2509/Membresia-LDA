@@ -6,6 +6,7 @@ import { SITE_URL, toMetaDescription } from '@/lib/seo';
 import { getSeoFields } from '@/lib/seoFields';
 import { EPAYCO_PLAN_URL, MEMBERSHIP_PRICE_LABEL } from '@/lib/membership';
 import { Icon, type IconName } from '@/components/ui/Icon';
+import { getViewerAccess } from '@/lib/contentAccess';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -52,6 +53,8 @@ export default async function CursoPage({ params }: { params: Promise<{ id: stri
   const result = await getCourseWithLessons(id);
   if (!result) notFound();
   const { course, lessons } = result;
+  const viewer = await getViewerAccess();
+  const hasPremium = lessons.some((l) => l.is_premium);
 
   const courseJsonLd = {
     '@context': 'https://schema.org',
@@ -164,7 +167,9 @@ export default async function CursoPage({ params }: { params: Promise<{ id: stri
                           className="hidden aspect-video w-32 shrink-0 rounded-xl object-cover sm:block"
                         />
                       )}
-                      <Icon name="lock" className="h-4 w-4 shrink-0 text-body/70" />
+                      {lesson.is_premium && !viewer.isMember && (
+                        <Icon name="lock" className="h-4 w-4 shrink-0 text-body/70" />
+                      )}
                     </Link>
                   </li>
                 );
@@ -173,21 +178,33 @@ export default async function CursoPage({ params }: { params: Promise<{ id: stri
           )}
         </section>
 
-        {/* Llamado a la membresía */}
+        {/* Llamado a la membresía: solo para quien todavía no es miembro */}
+        {viewer.isMember ? (
+          <section className="mt-8 flex items-center gap-3 rounded-2xl border border-calm/30 bg-calm/[0.08] p-6">
+            <Icon name="check" className="h-6 w-6 shrink-0 text-calm" />
+            <div>
+              <h2 className="text-lg font-semibold text-ink">Este curso está incluido en tu membresía</h2>
+              <p className="mt-0.5 text-base text-body">Tienes acceso a todas las lecciones. Avanza a tu ritmo.</p>
+            </div>
+          </section>
+        ) : hasPremium ? (
         <section className="mt-8 flex flex-col justify-between gap-4 rounded-2xl border border-ink/10 bg-white p-6 sm:flex-row sm:items-center">
           <div>
             <h2 className="text-lg font-semibold text-ink">Este curso es para miembros</h2>
             <p className="mt-0.5 text-base text-body">Con la membresía accedes a este curso y a toda la biblioteca.</p>
           </div>
           <div className="flex flex-wrap gap-2">
+            {!viewer.loggedIn && (
             <Link href="/login" className="inline-flex h-11 items-center rounded-full border border-ink/20 px-5 text-[15px] font-semibold text-ink hover:border-ink/50">
               Iniciar sesión
             </Link>
+            )}
             <Link href={EPAYCO_PLAN_URL} className="inline-flex h-11 items-center rounded-full bg-ink px-5 text-[15px] font-semibold text-white hover:bg-brand">
               Suscribirme · {MEMBERSHIP_PRICE_LABEL}/mes
             </Link>
           </div>
         </section>
+        ) : null}
       </div>
     </div>
   );

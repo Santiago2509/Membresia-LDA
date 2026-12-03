@@ -221,7 +221,12 @@ export default function LessonView({
           {content?.category && (
             <span className="rounded-full bg-white px-3.5 py-1.5 text-brand">{content.category}</span>
           )}
-          {content?.is_premium ? (
+          {content?.is_premium && hasAccess ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-calm px-3.5 py-1.5 text-white">
+              <Icon name="check" className="h-4 w-4" />
+              Incluido en tu membresía
+            </span>
+          ) : content?.is_premium ? (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-white">
               <Icon name="lock" className="h-4 w-4" />
               Solo miembros
