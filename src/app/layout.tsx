@@ -4,6 +4,8 @@ import "./globals.css";
 import { CookieBanner } from "@/components/CookieBanner";
 import { TrackingScripts } from "@/components/TrackingScripts";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
+import { HeatmapTracker } from "@/components/HeatmapTracker";
+import { SessionRecorder } from "@/components/SessionRecorder";
 import { DEFAULT_DESCRIPTION, DEFAULT_SHARE_IMAGE, ORGANIZATION_JSON_LD, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -64,6 +66,8 @@ export default function RootLayout({
         <CookieBanner />
         <TrackingScripts />
         <SiteAnalytics />
+        <HeatmapTracker />
+        <SessionRecorder />
       </body>
     </html>
   );

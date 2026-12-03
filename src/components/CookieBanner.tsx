@@ -61,7 +61,7 @@ export function CookieBanner() {
             </label>
             <label className="flex cursor-pointer items-start gap-3">
               <input type="checkbox" checked={analytics} onChange={(e) => setAnalytics(e.target.checked)} className="mt-1" />
-              <span><strong className="text-ink">Estadísticas.</strong> Cuántas personas visitan cada página y cómo la usan.</span>
+              <span><strong className="text-ink">Estadísticas.</strong> Cuántas personas visitan cada página y cómo la usan (incluye grabaciones anónimas de la navegación, sin lo que escribes).</span>
             </label>
             <label className="flex cursor-pointer items-start gap-3">
               <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} className="mt-1" />

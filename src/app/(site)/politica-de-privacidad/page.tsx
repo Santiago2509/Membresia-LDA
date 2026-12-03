@@ -105,7 +105,7 @@ export default function PoliticaPrivacidadPage() {
         <p>Las cookies son pequeños archivos que la página guarda en tu navegador. Usamos tres tipos:</p>
         <ul>
           <li><strong>Necesarias:</strong> mantener tu sesión iniciada, la seguridad y tus preferencias (por ejemplo, el tamaño de letra o tu decisión sobre cookies). Siempre están activas.</li>
-          <li><strong>Estadísticas:</strong> saber cuántas personas visitan cada página y cómo la usan, para mejorarla.</li>
+          <li><strong>Estadísticas:</strong> saber cuántas personas visitan cada página y cómo la usan, para mejorarla. Incluye mapas de calor (dónde se hace clic y hasta dónde se baja, de forma anónima) y grabaciones de la navegación (movimientos, clics y desplazamiento en la página) que solo ve el equipo de la clínica. En las grabaciones se oculta todo lo que escribes en los campos, no se graba el aula virtual, los pagos ni el inicio de sesión, y se borran automáticamente a los 30 días.</li>
           <li><strong>Publicidad:</strong> el píxel de Meta y las etiquetas de Google, para medir qué anuncios funcionan, por ejemplo cuántas personas nos escriben por WhatsApp después de ver uno.</li>
         </ul>
         <p>

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { bogotaDayStart } from '@/lib/analytics';
+import { StatsTabs } from './StatsTabs';
 
 export const revalidate = 0;
 
@@ -166,6 +167,7 @@ export default async function EstadisticasPage({ searchParams }: { searchParams:
 
   return (
     <div className="max-w-6xl mx-auto space-y-6 pb-10">
+      <StatsTabs current="resumen" />
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-outline-variant/30 pb-6">
         <div>
           <h1 className="font-headline-md text-headline-md text-primary font-bold tracking-tight">Estadísticas</h1>
