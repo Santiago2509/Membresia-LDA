@@ -1,0 +1,262 @@
+<!-- Landing: Terapia de pareja con Ingrid Argüello
+     Dirección: /terapia-de-pareja-ingrid  (la misma de la pauta)
+     Se pega completa en Admin → Landings → Nueva. Sin scripts: el pixel, las estadísticas
+     y el conteo de clics a WhatsApp los pone el sitio solo. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Libre+Caslon+Text:wght@400;700&display=swap">
+<style>
+.lp{--ink:#1e2933;--muted:#5d6872;--blue:#173d59;--blue2:#28627b;--teal:#0d3743;--coral:#db866f;--cream:#f7f4ee;--line:#e7e2da;--gold:#f0c76d;--wa:#1fae5b;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+:where(.lp) *{box-sizing:border-box}
+:where(.lp) a{text-decoration:none}
+:where(.lp) :where(h1,h2,h3,h4,h5,p){margin:0}
+.lp-serif{font-family:"Libre Caslon Text",Georgia,"Times New Roman",serif}
+.lp-wrap{width:min(1140px,calc(100% - 40px));margin:0 auto}
+
+/* Barra superior */
+.lp-top{background:var(--blue)}
+.lp-top .lp-wrap{min-height:64px;display:flex;align-items:center}
+.lp-logo{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:6px 14px 6px 8px;color:var(--blue);font-weight:900;letter-spacing:.02em;text-transform:uppercase;font-size:.95rem;line-height:1.05}
+.lp-logo img{width:38px;height:38px;object-fit:contain}
+
+/* Portada */
+.lp-hero{position:relative;overflow:hidden;background:#1e3446;color:#fff}
+.lp-hero picture,.lp-hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom}
+.lp-hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(18,38,53,.9) 0%,rgba(19,43,59,.68) 40%,rgba(22,45,61,.12) 100%)}
+.lp-hero:after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,var(--cream))}
+.lp-hero .lp-wrap{position:relative;z-index:2;min-height:760px;display:flex;align-items:center;gap:40px;padding:80px 0 110px}
+.lp-hero-text{max-width:520px}
+.lp-eyebrow{color:var(--gold);font-size:.82rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.lp-hero h1{margin-top:22px;font-size:clamp(2.3rem,4.6vw,3.6rem);line-height:1.08;letter-spacing:-.02em;font-weight:700}
+.lp-hero-text>p{margin-top:24px;font-size:1.06rem;color:#e6eef2}
+.lp-hero-text strong{color:#fff}
+.lp-promo{margin-top:26px;color:var(--gold);font-weight:800;letter-spacing:.08em;font-size:.86rem}
+.lp-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 26px;border-radius:999px;background:var(--wa);color:#fff!important;font-weight:800;font-size:1rem;box-shadow:0 12px 28px rgba(15,90,50,.28);transition:transform .2s}
+.lp-btn:hover{transform:translateY(-2px)}
+.lp-btn svg{width:22px;height:22px;fill:currentColor;flex:none}
+.lp-hero .lp-btn{margin-top:14px}
+.lp-note{margin-top:12px;font-size:.92rem;color:#d3e1e8}
+
+/* Tarjeta de precios */
+.lp-card{margin-left:auto;align-self:flex-start;margin-top:30px;width:min(360px,100%);flex:none;display:block;padding:20px;border:2px solid var(--gold);border-radius:22px;background:rgba(13,55,67,.95);color:#fff!important;box-shadow:0 18px 48px rgba(3,23,30,.4);transition:transform .2s}
+.lp-card:hover{transform:translateY(-3px)}
+.lp-proof{background:#c8282f;color:#fff;border-radius:10px;padding:8px 10px;text-align:center;font-size:.72rem;font-weight:900;letter-spacing:.03em}
+.lp-card h3{margin:14px 0 12px;font-size:1.5rem;line-height:1.15;font-weight:400}
+.lp-step{display:flex;gap:9px;align-items:flex-start;background:rgba(255,255,255,.07);border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:.82rem;color:#e3eeee;line-height:1.35}
+.lp-step b{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#173d3c;font-size:.75rem}
+.lp-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.18);font-size:.88rem;color:#dbe9e8}
+.lp-row strong{font-size:1.12rem;color:#fff;white-space:nowrap}
+.lp-alert{margin:10px 0 12px;padding:10px;border-radius:12px;background:#fff3c7;color:#73362c;font-weight:900;text-align:center;font-size:.85rem}
+.lp-card-cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 14px;border-radius:12px;background:var(--wa);border:2px solid rgba(255,255,255,.5);font-weight:900;font-size:.9rem;text-align:center;line-height:1.2}
+.lp-card-cta svg{width:24px;height:24px;fill:#fff;flex:none}
+
+/* Secciones */
+.lp-sec{padding:84px 0}
+.lp-sec.alt{background:#fff}
+.lp-kicker{color:var(--coral);font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.lp-sec h2{margin-top:12px;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.15;color:var(--blue);font-weight:700;max-width:760px}
+.lp-lead{margin-top:16px;font-size:1.08rem;color:var(--muted);max-width:700px}
+.lp-center{text-align:center}
+.lp-center h2,.lp-center .lp-lead{margin-left:auto;margin-right:auto}
+
+.lp-stories{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.lp-story{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 14px 36px rgba(25,47,62,.08)}
+.lp-story img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.lp-story div{padding:22px}
+.lp-story h5{color:var(--coral);font-size:.74rem;font-weight:800;letter-spacing:.1em}
+.lp-story h3{margin-top:8px;font-size:1.3rem;line-height:1.25;color:var(--blue)}
+.lp-story p{margin-top:10px;color:var(--muted);font-size:.97rem}
+
+.lp-steps{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.lp-pstep{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:28px}
+.lp-num{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:1.1rem}
+.lp-pstep h3{margin-top:16px;font-size:1.3rem;color:var(--blue)}
+.lp-pstep p{margin-top:8px;color:var(--muted)}
+.lp-price{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.lp-price strong{display:block;font-size:1.6rem;color:var(--ink)}
+.lp-price span{font-size:.92rem;color:var(--muted)}
+
+.lp-profile{margin-top:44px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
+.lp-facts{display:grid;gap:16px}
+.lp-fact{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.lp-fact h3{font-size:1.15rem;color:var(--blue)}
+.lp-fact p{margin-top:6px;color:var(--muted);font-size:.97rem}
+.lp-photo{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 18px 48px rgba(25,47,62,.13)}
+.lp-photo img{display:block;width:100%;aspect-ratio:645/734;object-fit:cover}
+.lp-photo div{padding:20px 22px}
+.lp-photo h3{font-size:1.25rem;color:var(--blue)}
+.lp-photo p{color:var(--muted)}
+.lp-areas{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.lp-areas h3{font-size:1.15rem;color:var(--blue)}
+.lp-areas ul{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.lp-areas li{position:relative;padding-left:26px;color:var(--ink);font-size:.96rem}
+.lp-areas li:before{content:"✓";position:absolute;left:0;top:0;color:var(--teal);font-weight:900;color:#27796d}
+.lp-areas p{margin-top:14px;color:var(--muted);font-size:.93rem}
+
+.lp-final{background:var(--blue);color:#fff;text-align:center;padding:84px 0}
+.lp-final h2{color:#fff;margin:0 auto;max-width:720px;font-size:clamp(1.8rem,3.4vw,2.5rem);line-height:1.18}
+.lp-final p{margin:16px auto 0;color:#d5e3e9;font-size:1.08rem;max-width:560px}
+.lp-final .lp-btn{margin-top:28px}
+.lp-foot{background:#10293b;color:#9fb6c3;text-align:center;font-size:.85rem;padding:22px 16px}
+.lp-foot a{color:#d5e3e9}
+
+@media (max-width:980px){
+  .lp-hero .lp-wrap{flex-direction:column;align-items:stretch;min-height:0;padding:300px 0 70px}
+  .lp-hero picture img{object-position:35% top;height:420px}
+  .lp-hero picture{height:420px}
+  .lp-hero:before{background:linear-gradient(180deg,rgba(18,38,53,.15) 0%,rgba(18,38,53,.75) 260px,#1e3446 420px)}
+  .lp-card{margin:8px auto 0;align-self:center}
+  .lp-stories{grid-template-columns:1fr}
+  .lp-steps,.lp-profile{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .lp-wrap{width:calc(100% - 32px)}
+  .lp-sec,.lp-final{padding:60px 0}
+  .lp-hero .lp-wrap{padding-top:250px}
+  .lp-hero picture,.lp-hero picture img{height:360px}
+  .lp-areas ul{grid-template-columns:1fr}
+  .lp-btn{width:100%}
+}
+</style>
+
+<div class="lp">
+  <header class="lp-top">
+    <div class="lp-wrap">
+      <a class="lp-logo" href="/"><img src="/logo-mark.png" alt=""><span>Libre de<br>Ansiedad</span></a>
+    </div>
+  </header>
+
+  <section class="lp-hero">
+    <picture>
+      <source media="(max-width: 767px)" srcset="/wp-content/uploads/2026/11/ingrid-arguello-terapia-pareja-768.webp">
+      <source media="(max-width: 1199px)" srcset="/wp-content/uploads/2026/11/ingrid-arguello-terapia-pareja-1024.webp">
+      <img src="/wp-content/uploads/2026/11/ingrid-arguello-terapia-pareja-1536.webp" alt="Psicóloga Ingrid Argüello durante una sesión virtual de pareja" width="1536" height="864">
+    </picture>
+    <div class="lp-wrap">
+      <div class="lp-hero-text">
+        <h3 class="lp-eyebrow">Terapia psicológica de pareja · Virtual</h3>
+        <h1 class="lp-serif">¿Las discusiones se repiten y sienten que se están alejando?</h1>
+        <p>Acompañamiento virtual con la psicóloga <strong>Ingrid Argüello</strong>, magíster en Psicología Clínica y especialista en evaluación y tratamiento de trastornos emocionales. Con <strong>12 años de experiencia</strong>, será la encargada de acompañarte y guiarte en este proceso.</p>
+        <h4 class="lp-promo">✦ PROMOCIÓN ESPECIAL PARA PAREJAS ✦</h4>
+        <a class="lp-btn" href="https://wa.me/573117606107?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20sesi%C3%B3n%20de%20terapia%20de%20pareja%20con%20Ingrid%20Arg%C3%BCello.%20%C2%BFMe%20pueden%20contar%20la%20disponibilidad%3F" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3A13 13 0 0 0 4.95 22.85L3 29l6.3-1.9A13 13 0 1 0 16 3zm0 23.6a10.5 10.5 0 0 1-5.35-1.47l-.38-.23-3.74 1.13 1.16-3.64-.25-.4A10.56 10.56 0 1 1 16 26.6zm5.78-7.9c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1.01 1.24-.18.21-.37.24-.69.08-.32-.16-1.33-.49-2.53-1.56-.94-.83-1.57-1.86-1.75-2.18-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.35-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.07 1.3 3.28c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.37.18-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
+          Me gustaría agendar sesión con Ingrid →
+        </a>
+        <p class="lp-note">Conéctense desde casa, incluso si están en lugares diferentes.</p>
+      </div>
+
+      <a class="lp-card" href="https://wa.me/573117606107?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20terapia%20de%20pareja%20con%20Ingrid.%20He%20visto%20los%20valores%20de%20las%20sesiones%20y%20quisiera%20conocer%20la%20disponibilidad." target="_blank" rel="noopener noreferrer">
+        <div class="lp-proof">EXPERIENCIA COMPROBADA EN INFIDELIDAD · TESIS DE MAESTRÍA</div>
+        <h3 class="lp-serif">Terapia de pareja con Ingrid</h3>
+        <div class="lp-step"><b>1</b><span>Primero, una sesión individual con cada integrante.</span></div>
+        <div class="lp-step"><b>2</b><span>Después, una sesión conjunta para trabajar como pareja.</span></div>
+        <div class="lp-row"><span>Individual · 1 hora</span><strong>$160.000</strong></div>
+        <div class="lp-row"><span>Pareja · 2 horas</span><strong>$280.000</strong></div>
+        <div class="lp-alert">¡UN DIVORCIO SALE MÁS CARO! 😢</div>
+        <div class="lp-card-cta"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3A13 13 0 0 0 4.95 22.85L3 29l6.3-1.9A13 13 0 1 0 16 3zm0 23.6a10.5 10.5 0 0 1-5.35-1.47l-.38-.23-3.74 1.13 1.16-3.64-.25-.4A10.56 10.56 0 1 1 16 26.6zm5.78-7.9c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1.01 1.24-.18.21-.37.24-.69.08-.32-.16-1.33-.49-2.53-1.56-.94-.83-1.57-1.86-1.75-2.18-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.35-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.07 1.3 3.28c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.37.18-1.51-.08-.13-.29-.21-.61-.37z"/></svg><span>WhatsApp · Consultar disponibilidad</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="lp-sec">
+    <div class="lp-wrap lp-center">
+      <h4 class="lp-kicker">¿Esto también está pasando en su relación?</h4>
+      <h2 class="lp-serif">Se quieren, pero cada conversación los aleja más. No tienen que seguir así.</h2>
+      <p class="lp-lead">Identificar lo que está pasando es el primer paso. En terapia pueden comprender el conflicto, recuperar el diálogo y decidir juntos cómo avanzar.</p>
+    </div>
+    <div class="lp-wrap lp-stories">
+      <article class="lp-story">
+        <img src="/wp-content/uploads/2026/11/pareja-latina-distancia-1-1024x683.jpg" alt="Pareja distanciada después de una discusión" loading="lazy" width="1024" height="683">
+        <div>
+          <h5>1 · CUANDO HABLAR TERMINA EN PELEAR</h5>
+          <h3 class="lp-serif">¿Discuten por lo mismo una y otra vez?</h3>
+          <p>Los mismos temas vuelven, la tensión aumenta y sienten que ya no logran escucharse. Si esto les pasa, no tienen que resolverlo solos.</p>
+        </div>
+      </article>
+      <article class="lp-story">
+        <img src="/wp-content/uploads/2026/11/pareja-latina-incertidumbre-1-1024x683.jpg" alt="Pareja con dudas sobre su relación" loading="lazy" width="1024" height="683">
+        <div>
+          <h5>2 · CUANDO EL AMOR NO PARECE SUFICIENTE</h5>
+          <h3 class="lp-serif">¿Sienten que la relación está al límite?</h3>
+          <p>Hay distancia, dudas o miedo a una separación. Pueden comprender qué se rompió y decidir con claridad si quieren reconstruir la relación.</p>
+        </div>
+      </article>
+      <article class="lp-story">
+        <img src="/wp-content/uploads/2026/11/pareja-latina-conexion-1-1024x683.jpg" alt="Pareja reconectando" loading="lazy" width="1024" height="683">
+        <div>
+          <h5>3 · CUANDO QUIEREN VOLVER A ELEGIRSE</h5>
+          <h3 class="lp-serif">Sí pueden volver a sentirse un equipo</h3>
+          <p>Con acompañamiento profesional, pueden hablar sin atacarse, escucharse de verdad y crear acuerdos para relacionarse de una manera más sana.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="lp-sec alt">
+    <div class="lp-wrap">
+      <h4 class="lp-kicker">Así comienza el proceso</h4>
+      <h2 class="lp-serif">Primero, Ingrid conoce la historia y las necesidades de cada integrante.</h2>
+      <p class="lp-lead">La evaluación inicial se realiza con una sesión individual con cada integrante. Después, de acuerdo con la evaluación, se programan los encuentros de pareja.</p>
+      <div class="lp-steps">
+        <div class="lp-pstep">
+          <div class="lp-num">1</div>
+          <h3 class="lp-serif">Sesión individual con cada integrante</h3>
+          <p>Ingrid conversa por separado con cada persona para conocer su perspectiva y evaluar el caso.</p>
+          <div class="lp-price"><strong>$165.000 COP</strong><span>1 hora · valor por cada sesión individual</span></div>
+        </div>
+        <div class="lp-pstep">
+          <div class="lp-num">2</div>
+          <h3 class="lp-serif">Sesiones de pareja</h3>
+          <p>Después de la evaluación inicial, se programan encuentros con ambos integrantes para trabajar en conjunto.</p>
+          <div class="lp-price"><strong>$280.000 COP</strong><span>2 horas · valor por cada sesión de pareja</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec">
+    <div class="lp-wrap">
+      <h4 class="lp-kicker">Quién les acompaña</h4>
+      <h2 class="lp-serif">Una mirada profesional, cercana y respetuosa</h2>
+      <p class="lp-lead">Ingrid acompaña a cada persona y a cada pareja con atención a su historia, sus emociones y sus necesidades.</p>
+      <div class="lp-profile">
+        <div>
+          <div class="lp-facts">
+            <div class="lp-fact"><h3>12 años de experiencia</h3><p>Experiencia en acompañamiento psicológico, procesos individuales y terapia de pareja.</p></div>
+            <div class="lp-fact"><h3>Formación clínica</h3><p>Magíster en Psicología Clínica y especialista en evaluación y tratamiento de trastornos emocionales.</p></div>
+            <div class="lp-fact"><h3>Atención individual y de pareja</h3><p>Sesiones individuales iniciales y encuentros conjuntos según la evaluación y los objetivos acordados.</p></div>
+          </div>
+          <div class="lp-areas">
+            <h3>Áreas de acompañamiento</h3>
+            <ul>
+              <li>Ansiedad, estrés y pánico</li>
+              <li>Estado de ánimo y depresión</li>
+              <li>TOC y pensamientos intrusivos</li>
+              <li>Insomnio, mareos y síntomas físicos</li>
+              <li>Regulación emocional</li>
+              <li>Terapia de pareja y acompañamiento familiar</li>
+            </ul>
+            <p>Cada proceso se orienta de acuerdo con la situación y las necesidades de quienes consultan.</p>
+          </div>
+          <a class="lp-btn" style="margin-top:22px" href="https://wa.me/573117606107?text=Hola%2C%20me%20gustar%C3%ADa%20consultar%20la%20disponibilidad%20para%20terapia%20de%20pareja%20con%20Ingrid%20Arg%C3%BCello." target="_blank" rel="noopener noreferrer">Consultar disponibilidad con Ingrid →</a>
+        </div>
+        <div class="lp-photo">
+          <img src="/wp-content/uploads/2026/11/ingrid-consultorio-1-1.jpg" alt="Psicóloga Ingrid Argüello en su consultorio" loading="lazy" width="645" height="734">
+          <div><h3 class="lp-serif">Psicóloga Ingrid Argüello</h3><p>Magíster en Psicología Clínica</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-final">
+    <div class="lp-wrap">
+      <h2 class="lp-serif">Un primer paso puede abrir una conversación diferente.</h2>
+      <p>Escríbenos para conocer la disponibilidad y resolver tus preguntas sobre el proceso.</p>
+      <a class="lp-btn" href="https://wa.me/573117606107?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20terapia%20de%20pareja%20con%20Ingrid%20Arg%C3%BCello.%20%C2%BFMe%20pueden%20orientar%3F" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3A13 13 0 0 0 4.95 22.85L3 29l6.3-1.9A13 13 0 1 0 16 3zm0 23.6a10.5 10.5 0 0 1-5.35-1.47l-.38-.23-3.74 1.13 1.16-3.64-.25-.4A10.56 10.56 0 1 1 16 26.6zm5.78-7.9c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1.01 1.24-.18.21-.37.24-.69.08-.32-.16-1.33-.49-2.53-1.56-.94-.83-1.57-1.86-1.75-2.18-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.35-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.07 1.3 3.28c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.37.18-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
+        Hablar por WhatsApp →
+      </a>
+    </div>
+  </section>
+
+  <footer class="lp-foot">© Libre de Ansiedad · <a href="/">nelsonarturopsicologo.com</a> · <a href="/politica-de-privacidad">Política de privacidad</a></footer>
+</div>
