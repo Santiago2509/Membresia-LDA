@@ -9,7 +9,7 @@ export const MAX_CHUNKS = 400;
 /** Tamaño máximo de un pedazo recibido (bytes). */
 export const MAX_CHUNK_BYTES = 3_000_000;
 
-export const PRIVATE_PATH = /^\/(admin|aula|checkout|login|restablecer|api)(\/|$)/;
+export const PRIVATE_PATH = /^\/(admin|checkout|login|restablecer|api)(\/|$)|^\/aula\/perfil(\/|$)/;
 export const DEVICES = new Set(['desktop', 'tablet', 'mobile']);
 
 export function cleanPath(raw: unknown): string | null {

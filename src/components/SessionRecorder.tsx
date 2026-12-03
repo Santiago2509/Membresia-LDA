@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
-import { isPrivatePath, parseConsent, readConsentRaw, subscribeConsent } from '@/lib/consent';
+import { isUntrackedPath, parseConsent, readConsentRaw, subscribeConsent } from '@/lib/consent';
 import { IGNORE_KEY } from '@/components/SiteAnalytics';
 import { deviceForWidth } from '@/components/HeatmapTracker';
 
@@ -36,7 +36,8 @@ type StopFn = () => void;
 /**
  * Grabación de sesión (como un video de cómo navegó la persona) para mejorar la página.
  * Solo con permiso de cookies de estadísticas; lo que se escribe en los campos se oculta.
- * Nunca graba el aula, los pagos, el inicio de sesión ni el panel.
+ * Nunca graba el perfil del miembro, los pagos, el inicio de sesión ni el panel; en el aula
+ * se oculta el nombre del miembro.
  */
 export function SessionRecorder() {
   const pathname = usePathname();
@@ -45,7 +46,7 @@ export function SessionRecorder() {
   const pathRef = useRef(pathname);
   const firstVisit = useRef(true);
 
-  const active = allowedByConsent && !isPrivatePath(pathname);
+  const active = allowedByConsent && !isUntrackedPath(pathname);
 
   useEffect(() => {
     pathRef.current = pathname;
@@ -151,7 +152,7 @@ export function SessionRecorder() {
       .catch(() => finish());
 
     return () => {
-      // Al pasar a una página privada (aula, pagos…) o retirar el permiso: se envía lo pendiente y se detiene
+      // Al pasar a una página privada (perfil, pagos…) o retirar el permiso: se envía lo pendiente y se detiene
       send(false);
       finish();
     };

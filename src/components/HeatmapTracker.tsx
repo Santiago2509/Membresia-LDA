@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { isPrivatePath } from '@/lib/consent';
+import { isUntrackedPath } from '@/lib/consent';
 import { IGNORE_KEY } from '@/components/SiteAnalytics';
 
 export type HeatDevice = 'desktop' | 'tablet' | 'mobile';
@@ -39,13 +39,13 @@ const pageHeight = () => Math.max(document.documentElement.scrollHeight, documen
 
 /**
  * Mapas de calor: guarda dónde hace clic la gente y hasta dónde baja en cada página.
- * Anónimo y sin cookies. Nunca en el aula, los pagos, el inicio de sesión ni el panel.
+ * Anónimo y sin cookies. Nunca en el perfil, los pagos, el inicio de sesión ni el panel.
  */
 export function HeatmapTracker() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (isPrivatePath(pathname) || window.top !== window) return;
+    if (isUntrackedPath(pathname) || window.top !== window) return;
     try {
       if (localStorage.getItem(IGNORE_KEY) === '1') return;
     } catch {}

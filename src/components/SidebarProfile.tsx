@@ -102,11 +102,11 @@ export default function SidebarProfile({
             className="flex items-center gap-3 rounded-2xl bg-paper p-3 transition-colors hover:bg-ink/5"
             title="Ver mi perfil y suscripción"
           >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white">
+            <span className="lda-mask flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white">
               {initials}
             </span>
             <span className="flex min-w-0 flex-col">
-              <span className="truncate text-base font-semibold text-ink">{displayName}</span>
+              <span className="lda-mask truncate text-base font-semibold text-ink">{displayName}</span>
               <span className="flex items-center gap-1.5 text-sm text-body">
                 <span className={`h-2 w-2 rounded-full ${isSubscriber ? 'bg-calm' : 'bg-ink/30'}`} />
                 {isSubscriber ? 'Membresía activa' : 'Sin membresía activa'}

@@ -54,6 +54,15 @@ export function openCookieSettings() {
   window.dispatchEvent(new Event(OPEN_EVENT));
 }
 
+/**
+ * Páginas donde nunca hay mapas de calor ni grabaciones: panel, pagos, inicio de sesión,
+ * contraseña y el perfil del miembro (correo y datos de la cuenta). El resto del aula sí,
+ * con el nombre del miembro oculto en las grabaciones.
+ */
+export function isUntrackedPath(pathname: string): boolean {
+  return /^\/(admin|checkout|login|restablecer|api)(\/|$)|^\/aula\/perfil(\/|$)/.test(pathname);
+}
+
 /** Páginas donde nunca se carga publicidad ni estadísticas, ni se muestra el aviso. */
 export function isPrivatePath(pathname: string): boolean {
   return /^\/(admin|aula|checkout|login|restablecer|api)(\/|$)/.test(pathname);

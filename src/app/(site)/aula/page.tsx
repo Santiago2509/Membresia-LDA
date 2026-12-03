@@ -118,8 +118,8 @@ export default async function AulaDashboard() {
   if (!hasActiveMembership) {
     return (
       <div className="mx-auto max-w-2xl py-6 sm:py-12">
-        <p className="mb-4 text-lg text-body">Hola, {displayName}</p>
-        <div className="rounded-[2rem] bg-white p-7 shadow-[0_10px_40px_rgba(11,31,58,0.06)] sm:p-10">
+        <p className="mb-4 text-lg text-body">Hola, <span className="lda-mask">{displayName}</span></p>
+        <div className="lda-no-rec rounded-[2rem] bg-white p-7 shadow-[0_10px_40px_rgba(11,31,58,0.06)] sm:p-10">
           <MembershipRenewal
             status={membership?.status}
             email={user.email || ''}
@@ -161,7 +161,7 @@ export default async function AulaDashboard() {
       <header className="pb-2">
         <BrandStripe className="mb-6" />
         <h1 className="font-display text-4xl leading-tight tracking-[-0.01em] text-ink sm:text-5xl">
-          Hola, {firstName}
+          Hola, <span className="lda-mask">{firstName}</span>
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-body">
           {isAdmin ? (
