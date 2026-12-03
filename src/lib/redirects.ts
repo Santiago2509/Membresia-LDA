@@ -38,3 +38,29 @@ export function logNotFound(path: string) {
   if (/\.(php|env|xml|txt|js|css|map|ico|png|jpe?g|gif|svg|webp)$/i.test(p) || p.includes('/wp-includes')) return;
   void supabaseAdmin.rpc('log_not_found', { p_path: p });
 }
+
+/** WordPress viejo, que queda de respaldo en un subdominio mientras se migran sus páginas. */
+export const LEGACY_WP_URL = (process.env.LEGACY_WP_URL || 'https://wp.nelsonarturopsicologo.com').replace(/\/+$/, '');
+
+/** El destino apunta al WordPress de respaldo. */
+export function isLegacyWordPress(destination: string): boolean {
+  try {
+    return new URL(destination).origin === new URL(LEGACY_WP_URL).origin;
+  } catch {
+    return false;
+  }
+}
+
+/** Agrega al destino los parámetros de la visita, sin pisar los que el destino ya trae. */
+export function withQuery(destination: string, query: Record<string, string | string[] | undefined>): string {
+  const entries = Object.entries(query).flatMap(([k, v]) => (Array.isArray(v) ? v.map((x) => [k, x]) : v === undefined ? [] : [[k, v]]));
+  if (entries.length === 0) return destination;
+  try {
+    const base = /^https?:\/\//i.test(destination) ? undefined : 'http://local';
+    const url = new URL(destination, base);
+    for (const [k, v] of entries) if (!url.searchParams.has(k)) url.searchParams.append(k, v);
+    return base ? url.pathname + url.search + url.hash : url.toString();
+  } catch {
+    return destination;
+  }
+}

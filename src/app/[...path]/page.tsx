@@ -5,7 +5,7 @@ import { findPostByOldSlug, getPublishedPost, getRelatedPosts, plainText, readin
 import { toMetaDescription } from '@/lib/seo';
 import { SiteChrome } from '@/components/SiteChrome';
 import BlogArticle from '@/components/BlogArticle';
-import { findRedirect, logNotFound, wordpressPatternRedirect } from '@/lib/redirects';
+import { findRedirect, isLegacyWordPress, logNotFound, withQuery, wordpressPatternRedirect } from '@/lib/redirects';
 import { getPublishedQuiz, prepareQuizEmbeds } from '@/lib/quizzes';
 import QuizPage from '@/components/QuizPage';
 import QuizMounter from '@/components/QuizMounter';
@@ -18,6 +18,7 @@ export const dynamic = 'force-dynamic';
  * 3) direcciones viejas de un artículo → redirección permanente a la nueva.
  */
 type Params = { params: Promise<{ path: string[] }> };
+type PageProps = Params & { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 /** Una sola parte en minúsculas (ej. "como-hablarte..."), o null si la dirección tiene varias partes. */
 function singleSlug(path: string[]): string | null {
@@ -76,7 +77,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return { title: 'Página no encontrada', robots: { index: false } };
 }
 
-export default async function RootPathPage({ params }: Params) {
+export default async function RootPathPage({ params, searchParams }: PageProps) {
   const { path } = await params;
   const slug = singleSlug(path);
   const fullPath = '/' + path.map((p) => decodeURIComponent(p)).join('/');
@@ -123,7 +124,14 @@ export default async function RootPathPage({ params }: Params) {
 
   // Redirecciones configuradas en el panel
   const destination = await findRedirect(fullPath);
-  if (destination) permanentRedirect(destination);
+  if (destination) {
+    // Se conservan los parámetros de la visita (utm_*, fbclid, gclid) para no perder la atribución de la pauta.
+    const target = withQuery(destination, await searchParams);
+    // Las páginas que siguen en el WordPress de respaldo se redirigen de forma temporal:
+    // el día que se migren al sitio nuevo, los navegadores no deben tener guardado el destino viejo.
+    if (isLegacyWordPress(destination)) redirect(target);
+    permanentRedirect(target);
+  }
 
   // Direcciones típicas de WordPress (/category/…, /tag/…, /feed…)
   const pattern = wordpressPatternRedirect(path.map((p) => decodeURIComponent(p)));
