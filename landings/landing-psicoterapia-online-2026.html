@@ -1,0 +1,413 @@
+<!-- Landing: Psicoterapia individual online 2026
+     Dirección: /landing-psicoterapia-online-2026  (la misma de la pauta)
+     Se pega completa en Admin → Landings → Nueva. Sin scripts: el pixel, las estadísticas
+     y el conteo de clics a WhatsApp los pone el sitio solo.
+     Reseñas: se usan testimonios reales de /testimonios y comentarios reales de YouTube
+     (la versión de ChatGPT tenía reseñas de muestra presentadas como verificadas). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+.lp{--g900:#0d3229;--g800:#123f33;--g700:#175140;--g600:#1f6650;--g100:#e7f1ec;--sun:#f6c534;--sun2:#ffd95c;--ink:#16231e;--muted:#55635d;--cream:#f7f5ef;--line:#e3e6df;--wa:#1fae5b;font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;scroll-behavior:smooth}
+:where(.lp) *{box-sizing:border-box}
+:where(.lp) a{text-decoration:none;color:inherit}
+:where(.lp) :where(h1,h2,h3,h4,p,ul){margin:0}
+:where(.lp) ul{padding:0;list-style:none}
+:where(.lp) img{display:block;max-width:100%}
+.lp-wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.lp-ico{width:20px;height:20px;fill:currentColor;flex:none}
+
+/* Barra superior */
+.lp-top{position:sticky;top:0;z-index:20;background:var(--g800);border-bottom:1px solid rgba(255,255,255,.08)}
+.lp-top .lp-wrap{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.lp-logo{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:800;text-transform:uppercase;line-height:1;font-size:1rem;letter-spacing:.01em}
+.lp-logo img{width:40px;height:auto;background:#fff;border-radius:10px;padding:4px}
+.lp-nav{display:flex;align-items:center;gap:26px;color:#fff;font-weight:700;font-size:.92rem}
+.lp-nav a:not(.lp-pill):hover{color:var(--sun)}
+.lp-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 22px;border-radius:999px;background:var(--sun);color:var(--g900)!important;font-weight:800;box-shadow:0 8px 22px rgba(246,197,52,.25);transition:transform .2s}
+.lp-pill:hover{transform:translateY(-2px)}
+
+/* Portada */
+.lp-hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1000px 600px at 78% 40%,#2a7a5f 0%,rgba(42,122,95,0) 60%),linear-gradient(120deg,var(--g900) 0%,var(--g800) 45%,var(--g700) 100%)}
+.lp-hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,rgba(13,50,41,.55));pointer-events:none}
+.lp-hero .lp-wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:end;gap:30px;min-height:720px}
+.lp-hero-text{padding:80px 0 70px;position:relative;z-index:2}
+.lp-eyebrow{color:var(--sun);font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.lp-hero h1{margin-top:18px;font-size:clamp(2.4rem,5vw,4rem);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.lp-hero h1 em{font-style:normal;color:var(--sun)}
+.lp-hero h1 small{display:block;margin-top:10px;font-size:.62em;color:var(--sun);letter-spacing:-.02em}
+.lp-lead{margin-top:22px;max-width:590px;font-size:1.04rem;color:#dbe9e3}
+.lp-prices{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.lp-price{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border:1.5px solid rgba(255,255,255,.55);border-radius:12px;font-size:1rem}
+.lp-price b{font-weight:800}
+.lp-currency{margin-top:10px;font-size:.84rem;color:#b9d2c8}
+.lp-currency a{color:var(--sun);font-weight:700;text-decoration:underline}
+
+/* Desplegables (sin código: details/summary) */
+.lp-drops{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.lp-drop{position:relative}
+.lp-drop>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 18px;border-radius:16px;font-weight:800;font-size:.9rem;line-height:1.2;user-select:none}
+.lp-drop>summary::-webkit-details-marker{display:none}
+.lp-drop>summary small{display:block;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.8}
+.lp-drop>summary:after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);margin-left:4px;transition:transform .2s}
+.lp-drop[open]>summary:after{transform:rotate(-135deg) translateY(-1px)}
+.lp-drop-promo>summary{background:linear-gradient(135deg,var(--sun2),var(--sun));color:var(--g900);box-shadow:0 10px 26px rgba(246,197,52,.28)}
+.lp-drop-help>summary{background:#5a9a2c;color:#fff}
+.lp-drop-panel{margin-top:10px;width:min(360px,calc(100vw - 40px));background:#fff;color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 24px 50px rgba(0,0,0,.28)}
+.lp-drop-panel p{font-size:.86rem;color:var(--muted);margin-bottom:10px}
+.lp-drop-panel p b{color:var(--ink)}
+.lp-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-weight:700;font-size:.9rem;transition:background .15s,border-color .15s}
+.lp-opt+.lp-opt{margin-top:8px}
+.lp-opt:hover{background:var(--g100);border-color:#bcd8cb}
+.lp-opt span{font-size:.78rem;color:var(--g600);white-space:nowrap}
+.lp-checks{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.84rem;color:#cfe2da}
+.lp-checks li:before{content:"✓";color:var(--sun);font-weight:800;margin-right:6px}
+
+.lp-hero-photo{position:relative;align-self:end;display:flex;justify-content:center}
+.lp-hero-photo:before{content:"";position:absolute;bottom:0;left:50%;width:min(520px,95%);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(246,197,52,.22),rgba(246,197,52,0) 65%)}
+.lp-hero-photo img{position:relative;width:min(460px,100%);height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.lp-badge{position:absolute;z-index:2;right:0;top:40%;background:#fff;color:var(--ink);border-radius:16px;padding:12px 16px;box-shadow:0 18px 40px rgba(0,0,0,.25);font-size:.82rem;line-height:1.35;max-width:220px}
+.lp-badge b{display:block;color:var(--g700);font-size:.9rem}
+.lp-badge b:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ecc71;margin-right:6px;vertical-align:middle}
+.lp-name{position:absolute;z-index:2;left:6%;bottom:46px;background:rgba(13,50,41,.9);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 16px;font-size:.8rem;color:#cfe2da}
+.lp-name b{display:block;color:#fff;font-size:1rem}
+
+/* Secciones */
+.lp-sec{padding:96px 0}
+.lp-head{max-width:680px}
+.lp-head.center{margin:0 auto;text-align:center}
+.lp-kicker{color:var(--g600);font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.lp-head h2{margin-top:12px;font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.08;letter-spacing:-.03em;font-weight:800;color:var(--g900)}
+.lp-head p{margin-top:14px;font-size:1.04rem;color:var(--muted)}
+
+/* Primer paso */
+.lp-step{padding:70px 0 0}
+.lp-step-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:28px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px 30px 22px 22px;box-shadow:0 18px 50px rgba(16,50,40,.08)}
+.lp-step-img{width:120px;height:120px;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,var(--g700),var(--g900))}
+.lp-step-img img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.lp-step-card h3{font-size:1.45rem;line-height:1.2;letter-spacing:-.02em;color:var(--g900);font-weight:800}
+.lp-step-card p{margin-top:6px;color:var(--muted)}
+.lp-wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 26px;border-radius:999px;background:var(--wa);color:#fff!important;font-weight:800;font-size:1rem;box-shadow:0 12px 28px rgba(15,90,50,.25);transition:transform .2s;white-space:nowrap}
+.lp-wa:hover{transform:translateY(-2px)}
+
+/* Temas */
+.lp-topics{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.lp-topic{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.lp-topic:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(16,50,40,.1);border-color:#bcd8cb}
+.lp-topic-n{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;background:var(--g100);color:var(--g700);font-weight:800}
+.lp-topic h3{margin-top:18px;font-size:1.18rem;line-height:1.25;color:var(--g900);font-weight:800}
+.lp-topic p{margin-top:8px;color:var(--muted);font-size:.95rem;flex:1}
+.lp-topic span{margin-top:16px;color:var(--g600);font-weight:800;font-size:.9rem}
+
+/* Profesionales */
+.lp-team{background:var(--g100)}
+.lp-pros{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.lp-pro{display:flex;flex-direction:column;background:#fff;border-radius:26px;overflow:hidden;border:1px solid #d7e6de}
+.lp-pro-photo{position:relative;aspect-ratio:4/4.2;background:linear-gradient(160deg,var(--g600),var(--g900));overflow:hidden}
+.lp-pro-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.lp-pro-photo.cut img{object-fit:contain;object-position:center bottom;padding-top:16px}
+.lp-pro-tag{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.95);color:var(--g700);border-radius:999px;padding:6px 12px;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.lp-pro-body{display:flex;flex-direction:column;flex:1;padding:24px}
+.lp-pro h3{font-size:1.4rem;letter-spacing:-.02em;color:var(--g900);font-weight:800}
+.lp-pro-role{margin-top:4px;color:var(--g600);font-weight:700;font-size:.9rem}
+.lp-pro-desc{margin-top:12px;color:var(--muted);font-size:.94rem}
+.lp-tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.lp-tags li{background:var(--g100);color:var(--g700);border-radius:999px;padding:4px 10px;font-size:.76rem;font-weight:700}
+.lp-quote{margin-top:16px;padding-left:14px;border-left:3px solid var(--sun);font-style:italic;color:var(--ink);font-size:.92rem;flex:1}
+.lp-pro-foot{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.84rem;color:var(--muted)}
+.lp-pro-foot b{display:block;color:var(--g900);font-size:1.35rem;letter-spacing:-.02em}
+.lp-pro-actions{margin-top:16px;display:grid;gap:8px}
+.lp-pro-actions .lp-wa{min-height:50px;font-size:.95rem}
+.lp-link{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;border:1.5px solid #c9ddd3;color:var(--g700)!important;font-weight:800;font-size:.92rem}
+.lp-link:hover{background:var(--g100)}
+.lp-guide{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--g800);color:#fff;border-radius:22px;padding:22px 28px}
+.lp-guide b{display:block;font-size:1.15rem}
+.lp-guide span{color:#c3d9cf;font-size:.92rem}
+
+/* Testimonios */
+.lp-reviews{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.lp-review{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+.lp-review:before{content:"“";font-size:3.6rem;line-height:.6;color:var(--sun);font-weight:800;height:26px}
+.lp-review p{margin-top:8px;font-size:1.02rem;color:var(--ink);flex:1}
+.lp-who{margin-top:18px;display:flex;align-items:center;gap:12px}
+.lp-av{width:42px;height:42px;border-radius:50%;background:var(--g100);color:var(--g700);display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.lp-who b{display:block;font-size:.95rem;color:var(--g900)}
+.lp-who small{display:block;font-size:.78rem;color:var(--muted);line-height:1.35}
+.lp-more{margin-top:26px;text-align:center}
+.lp-yt{margin-top:56px;background:#fff;border:1px solid var(--line);border-radius:26px;padding:28px}
+.lp-yt-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.lp-yt-head h3{display:flex;align-items:center;gap:10px;font-size:1.25rem;color:var(--g900);font-weight:800}
+.lp-yt-head h3 svg{width:30px;height:30px;fill:#ff0000}
+.lp-yt-head a{color:var(--g600);font-weight:800;font-size:.92rem}
+.lp-yt-list{margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lp-yt-item{background:var(--cream);border-radius:16px;padding:16px}
+.lp-yt-item b{display:block;font-size:.82rem;color:var(--g700);word-break:break-all}
+.lp-yt-item p{margin-top:6px;font-size:.92rem}
+
+/* Cierre */
+.lp-final{background:linear-gradient(120deg,var(--g900),var(--g700));color:#fff;text-align:center}
+.lp-final h2{font-size:clamp(2rem,3.8vw,3rem);line-height:1.08;letter-spacing:-.03em;font-weight:800}
+.lp-final h2 em{font-style:normal;color:var(--sun)}
+.lp-final p{margin:16px auto 0;max-width:620px;color:#cfe2da;font-size:1.05rem}
+.lp-final .lp-wa{margin-top:30px}
+.lp-foot{background:var(--g900);color:#9fbcb0;font-size:.86rem;padding:40px 0}
+.lp-foot .lp-wrap{display:grid;gap:14px}
+.lp-foot-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.lp-foot-links{display:flex;flex-wrap:wrap;gap:18px}
+.lp-foot a:hover{color:#fff}
+.lp-foot small{font-size:.78rem;color:#7f9e92}
+
+/* Botón flotante */
+.lp-float{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.22);font-weight:800;font-size:.86rem;color:var(--g900)!important;line-height:1.15}
+.lp-float img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center top;background:var(--g700)}
+.lp-float small{display:block;font-weight:600;color:var(--wa);font-size:.74rem}
+
+@media (max-width:980px){
+  .lp-nav a:not(.lp-pill){display:none}
+  .lp-hero .lp-wrap{grid-template-columns:1fr;min-height:0}
+  .lp-hero-text{padding:56px 0 10px}
+  .lp-hero-photo img{width:min(340px,80%)}
+  .lp-badge{top:auto;bottom:62%;right:2%}
+  .lp-topics,.lp-pros,.lp-reviews{grid-template-columns:1fr 1fr}
+  .lp-yt-list{grid-template-columns:1fr 1fr}
+  .lp-step-card{grid-template-columns:auto 1fr}
+  .lp-step-card .lp-wa{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .lp-wrap{width:calc(100% - 32px)}
+  .lp-top .lp-wrap{min-height:62px}
+  .lp-logo span{font-size:.86rem}
+  .lp-pill{min-height:40px;padding:8px 16px;font-size:.84rem}
+  .lp-sec{padding:72px 0}
+  .lp-drops{flex-direction:column;align-items:stretch}
+  .lp-drop>summary{justify-content:space-between}
+  .lp-drop-panel{width:100%}
+  .lp-topics,.lp-pros,.lp-reviews,.lp-yt-list{grid-template-columns:1fr}
+  .lp-step-card{grid-template-columns:1fr;text-align:center;justify-items:center;padding:24px}
+  .lp-guide{flex-direction:column;align-items:flex-start}
+  .lp-badge{display:none}
+  .lp-float span{display:none}
+  .lp-float{padding:6px}
+  .lp-final .lp-wa{white-space:normal}
+}
+</style>
+
+<div class="lp" id="inicio">
+
+  <header class="lp-top">
+    <div class="lp-wrap">
+      <a class="lp-logo" href="/"><img src="/logo-mark.png" alt=""><span>Libre de<br>Ansiedad</span></a>
+      <nav class="lp-nav">
+        <a href="#terapias">Tipos de terapia</a>
+        <a href="#profesionales">Profesionales</a>
+        <a href="#resenas">Testimonios</a>
+        <a class="lp-pill" href="https://wa.me/573117606107?text=Hola.%20Quiero%20consultar%20disponibilidad%20para%20una%20sesi%C3%B3n%20de%20psicoterapia%20individual%20online.">Consultar disponibilidad</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="lp-hero">
+    <div class="lp-wrap">
+      <div class="lp-hero-text">
+        <p class="lp-eyebrow">Bienvenido a Libre de Ansiedad</p>
+        <h1>Es posible recuperar <em>tu bienestar</em> y vivir una vida más tranquila. <small>Aquí podemos ayudarte.</small></h1>
+        <p class="lp-lead">Hemos acompañado a muchas personas de todo el mundo a recuperar su tranquilidad. En Libre de Ansiedad contamos con profesionales con amplia experiencia, listos para comprender tu caso, orientarte y acompañarte paso a paso en tu proceso terapéutico.</p>
+
+        <div class="lp-prices">
+          <span class="lp-price"><b>Doc Nelson</b> · $120 USD</span>
+          <span class="lp-price"><b>Psicólogas del equipo</b> · $50 USD</span>
+        </div>
+        <p class="lp-currency">¿Pagas en otra moneda? <a href="https://wa.me/573117606107?text=Hola.%20Quiero%20saber%20el%20valor%20de%20la%20sesi%C3%B3n%20de%20psicoterapia%20en%20mi%20moneda.">Te damos el valor exacto por WhatsApp</a>.</p>
+
+        <div class="lp-drops">
+          <details class="lp-drop lp-drop-promo">
+            <summary><span><small>🎁 Promoción especial</small>Promoción especial para el día de hoy</span></summary>
+            <div class="lp-drop-panel">
+              <p><b>Disponible por tiempo limitado.</b> Elige tu promoción especial:</p>
+              <a class="lp-opt" href="https://wa.me/573117606107?text=Hola.%20Me%20gustar%C3%ADa%20conocer%20la%20promoci%C3%B3n%20especial%20por%20cuatro%20sesiones%20con%20las%20psic%C3%B3logas%20de%20Libre%20de%20Ansiedad.">4 sesiones con las psicólogas <span>Conocer →</span></a>
+              <a class="lp-opt" href="https://wa.me/573117606107?text=Hola%2C%20Doc%20Nelson.%20Me%20gustar%C3%ADa%20conocer%20la%20promoci%C3%B3n%20especial%20por%20cuatro%20sesiones%20con%20usted.">4 sesiones con el Doc Nelson <span>Conocer →</span></a>
+            </div>
+          </details>
+          <details class="lp-drop lp-drop-help">
+            <summary><span><small>¿No sabes qué elegir?</small>Encontrar una opción</span></summary>
+            <div class="lp-drop-panel">
+              <p>Selecciona el tema que más se parece a lo que estás sintiendo y te llevamos directo a WhatsApp:</p>
+              <a class="lp-opt" href="https://wa.me/573117606107?text=Hola%2C%20Doc%20Nelson.%20Quiero%20ayuda%20con%20ansiedad%20y%20ataques%20de%20p%C3%A1nico.">Ansiedad y ataques de pánico <span>→</span></a>
+              <a class="lp-opt" href="https://wa.me/573117606107?text=Hola%2C%20Doc%20Nelson.%20Quiero%20ayuda%20con%20depresi%C3%B3n%20y%20desmotivaci%C3%B3n.">Depresión y desmotivación <span>→</span></a>
+              <a class="lp-opt" href="https://wa.me/573117606107?text=Hola%2C%20Doc%20Nelson.%20Quiero%20ayuda%20con%20pensamientos%20intrusivos%20y%20TOC.">Pensamientos intrusivos y TOC <span>→</span></a>
+              <a class="lp-opt" href="https://wa.me/573117606107?text=Hola%2C%20Doc%20Nelson.%20Quiero%20ayuda%20con%20insomnio%20y%20descanso.">Insomnio y descanso <span>→</span></a>
+              <a class="lp-opt" href="https://wa.me/573117606107?text=Hola%2C%20Doc%20Nelson.%20Quiero%20ayuda%20con%20tinnitus%20y%20ac%C3%BAfenos.">Tinnitus y acúfenos <span>→</span></a>
+              <a class="lp-opt" href="https://wa.me/573117606107?text=Hola%2C%20Doc%20Nelson.%20Quiero%20ayuda%20con%20mareos%20y%20s%C3%ADntomas%20f%C3%ADsicos.">Mareos y síntomas físicos <span>→</span></a>
+            </div>
+          </details>
+        </div>
+
+        <ul class="lp-checks">
+          <li>Atención personalizada</li>
+          <li>Terapia 100 % online</li>
+          <li>Un espacio seguro y confidencial</li>
+        </ul>
+      </div>
+
+      <div class="lp-hero-photo">
+        <img src="/landings/doc-nelson-sin-fondo.webp" alt="Doc Nelson Arturo, psicólogo clínico, fundador de Libre de Ansiedad" width="680" height="1243">
+        <div class="lp-badge"><b>Doc Nelson</b>Te da la bienvenida</div>
+        <div class="lp-name"><b>Doc Nelson Arturo</b>Psicólogo clínico · 25+ años</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-step">
+    <div class="lp-wrap">
+      <div class="lp-step-card">
+        <div class="lp-step-img"><img src="/landings/doc-nelson-sin-fondo.webp" alt="" loading="lazy"></div>
+        <div>
+          <h3>¿No sabes por dónde iniciar? Demos ese primer paso juntos.</h3>
+          <p>Escríbele al Doc Nelson. Te orientamos según lo que estás viviendo, tu presupuesto y tu disponibilidad.</p>
+        </div>
+        <a class="lp-wa" href="https://wa.me/573117606107?text=Hola%2C%20Doc%20Nelson.%20Vi%20su%20mensaje%20en%20la%20p%C3%A1gina%20y%20quisiera%20saber%20c%C3%B3mo%20puedo%20empezar."><svg class="lp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2A11.8 11.8 0 0 0 12 0C5.5 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4z"/></svg> Dar el primer paso</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec" id="terapias">
+    <div class="lp-wrap">
+      <div class="lp-head">
+        <p class="lp-kicker">Áreas de acompañamiento</p>
+        <h2>¿Qué te gustaría trabajar?</h2>
+        <p>Elige el motivo que más se acerca a lo que estás viviendo. Después podrás conocer a los profesionales y solicitar un horario.</p>
+      </div>
+      <div class="lp-topics">
+        <a class="lp-topic" href="https://wa.me/573117606107?text=Hola.%20Quiero%20conocer%20opciones%20de%20psicoterapia%20para%20ansiedad%20y%20ataques%20de%20p%C3%A1nico."><span class="lp-topic-n">01</span><h3>Ansiedad y ataques de pánico</h3><p>Crisis, miedo, palpitaciones, sensación de ahogo y temor a perder el control.</p><span>Conocer opciones →</span></a>
+        <a class="lp-topic" href="https://wa.me/573117606107?text=Hola.%20Quiero%20conocer%20opciones%20de%20psicoterapia%20para%20depresi%C3%B3n%20y%20des%C3%A1nimo."><span class="lp-topic-n">02</span><h3>Depresión y desánimo</h3><p>Tristeza, agotamiento, pérdida de interés, aislamiento y desesperanza.</p><span>Conocer opciones →</span></a>
+        <a class="lp-topic" href="https://wa.me/573117606107?text=Hola.%20Quiero%20conocer%20opciones%20de%20psicoterapia%20para%20pensamientos%20intrusivos%20y%20TOC."><span class="lp-topic-n">03</span><h3>Pensamientos intrusivos y TOC</h3><p>Ideas repetitivas, obsesiones, rituales y miedo ante los propios pensamientos.</p><span>Conocer opciones →</span></a>
+        <a class="lp-topic" href="https://wa.me/573117606107?text=Hola.%20Quiero%20conocer%20opciones%20de%20psicoterapia%20para%20insomnio%20y%20descanso."><span class="lp-topic-n">04</span><h3>Insomnio y descanso</h3><p>Dificultad para dormir, despertares nocturnos y ansiedad al acostarse.</p><span>Conocer opciones →</span></a>
+        <a class="lp-topic" href="https://wa.me/573117606107?text=Hola.%20Quiero%20conocer%20opciones%20de%20psicoterapia%20para%20tinnitus%20y%20ansiedad."><span class="lp-topic-n">05</span><h3>Tinnitus y ansiedad</h3><p>Zumbidos, hipervigilancia, estrés y atención constante al sonido.</p><span>Conocer opciones →</span></a>
+        <a class="lp-topic" href="https://wa.me/573117606107?text=Hola.%20Quiero%20conocer%20opciones%20de%20psicoterapia%20para%20mareos%20y%20s%C3%ADntomas%20f%C3%ADsicos."><span class="lp-topic-n">06</span><h3>Mareos y síntomas físicos</h3><p>Mareo, tensión, palpitaciones y otras sensaciones que generan preocupación.</p><span>Conocer opciones →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec lp-team" id="profesionales">
+    <div class="lp-wrap">
+      <div class="lp-head center">
+        <p class="lp-kicker">Equipo de especialistas</p>
+        <h2>Conoce a nuestros profesionales</h2>
+        <p>Elige con quién quieres dar el primer paso.</p>
+      </div>
+      <div class="lp-pros">
+
+        <article class="lp-pro">
+          <div class="lp-pro-photo cut"><img src="/landings/doc-nelson-sin-fondo.webp" alt="Doc Nelson Arturo" loading="lazy"><span class="lp-pro-tag">Fundador de Libre de Ansiedad</span></div>
+          <div class="lp-pro-body">
+            <h3>Doc Nelson Arturo</h3>
+            <p class="lp-pro-role">Psicólogo clínico · Máster · 25+ años</p>
+            <p class="lp-pro-desc">Especialista en ansiedad, ataques de pánico y problemas relacionados. Integra herramientas de Terapia Cognitivo-Conductual dentro de un proceso estructurado y cercano.</p>
+            <ul class="lp-tags"><li>Ansiedad</li><li>Pánico</li><li>Síntomas físicos</li><li>Tinnitus</li></ul>
+            <p class="lp-quote">“La ansiedad no define quién eres; es un proceso que puedes comprender, tratar y superar”.</p>
+            <div class="lp-pro-foot"><span>Online · ≈ 60 min</span><b>$120 USD</b></div>
+            <div class="lp-pro-actions">
+              <a class="lp-wa" href="https://wa.me/573117606107?text=Hola.%20Quiero%20consultar%20disponibilidad%20con%20el%20Doc%20Nelson%20Arturo%20para%20psicoterapia%20individual%20online."><svg class="lp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2A11.8 11.8 0 0 0 12 0C5.5 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4z"/></svg> Consultar disponibilidad</a>
+              <a class="lp-link" href="/equipo">Conoce a Nelson</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="lp-pro">
+          <div class="lp-pro-photo"><img src="/equipo/erika-espinoza.jpg" alt="Psicóloga Erika Espinoza" loading="lazy"><span class="lp-pro-tag">Equipo clínico</span></div>
+          <div class="lp-pro-body">
+            <h3>Erika Espinoza</h3>
+            <p class="lp-pro-role">Psicóloga clínica · Regulación emocional</p>
+            <p class="lp-pro-desc">Acompaña a personas que enfrentan ansiedad, depresión, estrés, insomnio, tinnitus y otras dificultades emocionales dentro de un espacio profesional y respetuoso.</p>
+            <ul class="lp-tags"><li>Ansiedad</li><li>Bienestar emocional</li><li>Autocuidado</li></ul>
+            <p class="lp-quote">“Pedir ayuda no es una señal de debilidad, sino una decisión para comenzar a cuidar de ti”.</p>
+            <div class="lp-pro-foot"><span>Online · ≈ 60 min</span><b>$50 USD</b></div>
+            <div class="lp-pro-actions">
+              <a class="lp-wa" href="https://wa.me/573117606107?text=Hola.%20Quiero%20consultar%20disponibilidad%20con%20la%20psic%C3%B3loga%20Erika%20Espinoza%20para%20psicoterapia%20individual%20online."><svg class="lp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2A11.8 11.8 0 0 0 12 0C5.5 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4z"/></svg> Consultar disponibilidad</a>
+              <a class="lp-link" href="/equipo#erika-espinoza">Conoce a Erika</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="lp-pro">
+          <div class="lp-pro-photo"><img src="/equipo/ingrid-arguello.jpg" alt="Psicóloga Ingrid Argüello" loading="lazy"><span class="lp-pro-tag">Directora de Psicología</span></div>
+          <div class="lp-pro-body">
+            <h3>Ingrid Argüello</h3>
+            <p class="lp-pro-role">Magíster y especialista · 12 años</p>
+            <p class="lp-pro-desc">Atención individual, terapia de pareja y acompañamiento familiar. Experiencia en evaluación y acompañamiento de dificultades emocionales y afectivas.</p>
+            <ul class="lp-tags"><li>Ansiedad</li><li>Emociones</li><li>Pareja y familia</li></ul>
+            <p class="lp-quote">“No tienes que tener todas las respuestas para comenzar; podemos construirlas juntos durante el proceso”.</p>
+            <div class="lp-pro-foot"><span>Online · ≈ 60 min</span><b>$50 USD</b></div>
+            <div class="lp-pro-actions">
+              <a class="lp-wa" href="https://wa.me/573117606107?text=Hola.%20Quiero%20consultar%20disponibilidad%20con%20la%20psic%C3%B3loga%20Ingrid%20Arg%C3%BCello%20para%20psicoterapia%20individual%20online."><svg class="lp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2A11.8 11.8 0 0 0 12 0C5.5 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4z"/></svg> Consultar disponibilidad</a>
+              <a class="lp-link" href="/equipo#ingrid-arguello">Conoce a Ingrid</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <div class="lp-guide">
+        <div><b>¿No sabes a quién elegir?</b><span>Te orientamos según tus preferencias, presupuesto y disponibilidad, sin pedir información clínica por chat.</span></div>
+        <a class="lp-pill" href="https://wa.me/573117606107?text=Hola.%20No%20s%C3%A9%20con%20qu%C3%A9%20profesional%20empezar%2C%20%C2%BFme%20pueden%20orientar%3F">Recibir orientación →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec" id="resenas">
+    <div class="lp-wrap">
+      <div class="lp-head center">
+        <p class="lp-kicker">Voces de nuestra comunidad</p>
+        <h2>Experiencias que acompañan</h2>
+        <p>Historias reales de pacientes que trabajaron su ansiedad con el equipo de Libre de Ansiedad, con sus propias palabras.</p>
+      </div>
+      <div class="lp-reviews">
+        <figure class="lp-review" style="margin:0"><p>Ya no soy esclava de mis emociones y puedo llevar una vida más tranquila, en paz y disfrutar de la vida. ¡Nunca es tarde para pedir ayuda!</p><figcaption class="lp-who"><span class="lp-av">PV</span><span><b>Patricia Velásquez</b><small>Calama, Chile · Paciente de la psicóloga Ingrid Argüello</small></span></figcaption></figure>
+        <figure class="lp-review" style="margin:0"><p>Ahora puedo nuevamente salir sola sin ningún problema, puedo hacer todas mis actividades.</p><figcaption class="lp-who"><span class="lp-av">LD</span><span><b>Lorena Durán</b><small>Paciente de la psicóloga Camila Antilaf</small></span></figcaption></figure>
+        <figure class="lp-review" style="margin:0"><p>Veo hacia atrás y me doy cuenta que mi vida ahora es mejor que antes. Fue mi mejor inversión.</p><figcaption class="lp-who"><span class="lp-av">JS</span><span><b>Johel David Solano</b><small>Costa Rica · Paciente de la psicóloga Camila Antilaf</small></span></figcaption></figure>
+        <figure class="lp-review" style="margin:0"><p>Gracias a Libre de Ansiedad y a la doctora Ingrid ahora puedo hacer muchas cosas por mí misma.</p><figcaption class="lp-who"><span class="lp-av">DR</span><span><b>Digna Robles</b><small>Paciente de la psicóloga Ingrid Argüello</small></span></figcaption></figure>
+        <figure class="lp-review" style="margin:0"><p>En mi caso no tuve que tomar medicamentos, solo puse en práctica las indicaciones de mi terapeuta.</p><figcaption class="lp-who"><span class="lp-av">EV</span><span><b>Elia Vásquez</b><small>Paciente de la psicóloga Ingrid Argüello</small></span></figcaption></figure>
+        <figure class="lp-review" style="margin:0"><p>Volví a mi profesión. He vuelto a ser yo, aceptándome a mí misma.</p><figcaption class="lp-who"><span class="lp-av">CE</span><span><b>Claudia Escorcia</b><small>Curso grupal con la psicóloga Ingrid Argüello</small></span></figcaption></figure>
+      </div>
+      <p class="lp-more"><a class="lp-link" style="padding:0 24px" href="/testimonios">Leer todas las historias completas →</a></p>
+
+      <div class="lp-yt">
+        <div class="lp-yt-head">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>Comentarios reales de YouTube</h3>
+          <a href="https://www.youtube.com/@LibredeAnsiedad/videos" target="_blank" rel="noopener">Ver el canal →</a>
+        </div>
+        <div class="lp-yt-list">
+          <div class="lp-yt-item"><b>@SABINAMARTINEZ-w6o</b><p>Sabina desde México, muy buena explicación para nosotros los estresados.</p></div>
+          <div class="lp-yt-item"><b>@EledénDelSabor</b><p>Es el mejor video que haya podido encontrar; fue el único que realmente me ayudó en un ataque de pánico.</p></div>
+          <div class="lp-yt-item"><b>@Jeison-n4n</b><p>Con solo escuchar a este señor mejoro muchísimo.</p></div>
+          <div class="lp-yt-item"><b>@manuelcopadoramirez4100</b><p>A ponerlos en práctica 👍</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec lp-final">
+    <div class="lp-wrap">
+      <h2>Tu tranquilidad <em>puede volver</em>.<br>Demos el primer paso juntos.</h2>
+      <p>Escríbenos por WhatsApp y te ayudamos a elegir profesional y horario. La hora se confirma por WhatsApp.</p>
+      <a class="lp-wa" href="https://wa.me/573117606107?text=Hola.%20Quiero%20solicitar%20una%20sesi%C3%B3n%20de%20psicoterapia%20individual%20online."><svg class="lp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2A11.8 11.8 0 0 0 12 0C5.5 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4z"/></svg> Solicitar una sesión</a>
+    </div>
+  </section>
+
+  <footer class="lp-foot">
+    <div class="lp-wrap">
+      <div class="lp-foot-row">
+        <a class="lp-logo" href="/"><img src="/logo-mark.png" alt=""><span>Libre de<br>Ansiedad</span></a>
+        <div class="lp-foot-links">
+          <a href="#terapias">Tipos de terapia</a>
+          <a href="#profesionales">Profesionales</a>
+          <a href="#resenas">Testimonios</a>
+          <a href="/politica-de-privacidad">Política de privacidad</a>
+        </div>
+      </div>
+      <small>Esta información no reemplaza una consulta profesional. Si estás ante una emergencia o riesgo inmediato, comunícate con los servicios de emergencia de tu localidad.</small>
+      <small>© 2026 Libre de Ansiedad S.A.S.</small>
+    </div>
+  </footer>
+
+  <a class="lp-float" href="https://wa.me/573117606107?text=Hola%2C%20Doc%20Nelson.%20Vi%20su%20mensaje%20en%20la%20p%C3%A1gina%20y%20quisiera%20saber%20c%C3%B3mo%20puedo%20empezar."><img src="/landings/doc-nelson-sin-fondo.webp" alt=""><span>Doc Nelson<small>● Disponible por WhatsApp</small></span></a>
+
+</div>
