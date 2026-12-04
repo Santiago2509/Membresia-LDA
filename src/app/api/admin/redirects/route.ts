@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { verifyAdmin } from '@/lib/authAdmin';
+import { logAdminAction } from '@/lib/adminLog';
 import { normalizePath } from '@/lib/redirects';
 
 export const dynamic = 'force-dynamic';
@@ -40,6 +41,9 @@ export async function POST(req: NextRequest) {
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
     await supabaseAdmin.from('not_found_log').delete().in('path', rows.map((r) => r.source_path));
   }
+  if (rows.length) {
+    await logAdminAction(auth, 'creó', 'redirecciones', { label: rows.length === 1 ? `${rows[0].source_path} → ${rows[0].destination}` : `${rows.length} redirecciones` }, rows.length > 1 ? { redirecciones: rows.slice(0, 50).map((r) => `${r.source_path} → ${r.destination}`) } : undefined);
+  }
   return NextResponse.json({ saved: rows.length, errors });
 }
 
@@ -51,5 +55,6 @@ export async function DELETE(req: NextRequest) {
   const column = notFound ? 'path' : 'source_path';
   const { error } = await supabaseAdmin.from(table).delete().eq(column, String(source));
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  await logAdminAction(auth, 'borró', 'redirecciones', { label: notFound ? `${source} (de la lista de direcciones que no existen)` : String(source) });
   return NextResponse.json({ success: true });
 }

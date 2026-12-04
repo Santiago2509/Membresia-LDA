@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { verifyAdmin } from '@/lib/authAdmin';
+import { labelOf, logAdminAction, logResult } from '@/lib/adminLog';
 import { saveBlogPost } from '@/lib/blogSave';
 
 export const dynamic = 'force-dynamic';
@@ -11,14 +12,16 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
   const auth = await verifyAdmin(req);
   if (!auth) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   const { id } = await params;
-  return saveBlogPost(await req.json(), id);
+  return logResult(await saveBlogPost(await req.json(), id), auth, 'editó', 'blog');
 }
 
 export async function DELETE(req: NextRequest, { params }: Ctx) {
   const auth = await verifyAdmin(req);
   if (!auth) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   const { id } = await params;
+  const label = await labelOf('blog_posts', id);
   const { error } = await supabaseAdmin.from('blog_posts').delete().eq('id', id);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  await logAdminAction(auth, 'borró', 'blog', { id, label: label });
   return NextResponse.json({ success: true });
 }

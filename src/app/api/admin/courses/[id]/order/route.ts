@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { verifyAdmin } from '@/lib/authAdmin';
+import { labelOf, logAdminAction } from '@/lib/adminLog';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,5 +23,6 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   );
   const failed = results.find((r) => r.error);
   if (failed?.error) return NextResponse.json({ error: failed.error.message }, { status: 500 });
+  await logAdminAction(auth, 'cambió', 'cursos', { id, label: `Orden de lecciones de «${await labelOf('courses', id)}»` });
   return NextResponse.json({ success: true });
 }

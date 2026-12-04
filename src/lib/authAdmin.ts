@@ -3,11 +3,35 @@ import { NextRequest } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import { supabaseAdmin } from './supabaseAdmin';
 
+import { redirect } from 'next/navigation';
 import { isAdminEmail } from './membership';
+import { canAccess, homeFor, sectionsFor, sectionsForApi, type AdminAccess, type AdminRole, type AdminSection } from './adminAccess';
 
 export { ADMIN_EMAILS } from './membership';
 
+/**
+ * Administrador de la petición, con su tipo y secciones. Si se pasa la petición de una API
+ * del panel, además comprueba que tenga permiso para esa API (si no, devuelve null).
+ */
 export async function verifyAdmin(req?: NextRequest) {
+  const auth = await resolveAdmin(req);
+  if (!auth) return null;
+  if (req) {
+    const allowed = sectionsForApi(req.nextUrl.pathname);
+    if (!allowed.some((s) => canAccess(auth.access, s))) return null;
+  }
+  return auth;
+}
+
+/** Para las páginas del panel: sin sesión va al inicio de sesión; sin permiso, a su primera sección. */
+export async function requireSection(section: AdminSection) {
+  const auth = await resolveAdmin();
+  if (!auth) redirect('/admin/login');
+  if (!canAccess(auth.access, section)) redirect(homeFor(auth.access));
+  return auth;
+}
+
+async function resolveAdmin(req?: NextRequest) {
   let user: any = null;
 
   // 1. Probar primero si viene token Bearer en el header Authorization
@@ -51,20 +75,32 @@ export async function verifyAdmin(req?: NextRequest) {
 
   const email = (user.email || '').toLowerCase().trim();
 
-  // 1. Comprobación directa por lista de correos administradores
+  const access = (role: AdminRole, sections?: string[] | null): AdminAccess => ({ role, sections: sectionsFor(role, sections) });
+
+  // 1. Correos fijos (variable ADMIN_EMAILS): siempre super administradores, para no quedar
+  //    nunca sin acceso al panel.
   if (isAdminEmail(email)) {
-    return { user, profile: { role: 'admin', email } };
+    return { user, profile: { role: 'admin', email }, access: access('super') };
   }
 
-  // 2. Verificar en la tabla dedicada de administradores ('admins')
-  const { data: adminRecord } = await supabaseAdmin
+  // 2. Tabla de administradores, con su tipo y secciones (columnas de supabase_administradores.sql)
+  let adminRecord: { id: string; email: string | null; full_name: string | null; role?: string | null; sections?: string[] | null } | null = null;
+  const withRole = await supabaseAdmin
     .from('admins')
-    .select('id, email, full_name')
+    .select('id, email, full_name, role, sections')
     .eq('id', user.id)
-    .single();
+    .maybeSingle();
+  if (withRole.error) {
+    // Antes de ejecutar el SQL nuevo la tabla no tiene tipo: todos quedan como administradores
+    const { data } = await supabaseAdmin.from('admins').select('id, email, full_name').eq('id', user.id).maybeSingle();
+    adminRecord = data;
+  } else {
+    adminRecord = withRole.data;
+  }
 
   if (adminRecord) {
-    return { user, profile: { ...adminRecord, role: 'admin' } };
+    const role: AdminRole = adminRecord.role === 'super' || adminRecord.role === 'editor' ? adminRecord.role : 'admin';
+    return { user, profile: { ...adminRecord, role: 'admin' }, access: access(role, adminRecord.sections) };
   }
 
   // 3. Respaldo: verificar en 'profiles' con role = 'admin'
@@ -75,7 +111,7 @@ export async function verifyAdmin(req?: NextRequest) {
     .single();
 
   if (profile && profile.role === 'admin') {
-    return { user, profile };
+    return { user, profile, access: access('admin') };
   }
 
   return null;

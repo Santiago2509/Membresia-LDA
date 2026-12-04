@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { verifyAdmin } from '@/lib/authAdmin';
+import { labelOf, logAdminAction } from '@/lib/adminLog';
 
 export async function POST(req: NextRequest) {
   const auth = await verifyAdmin(req);
@@ -25,5 +26,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
+  await logAdminAction(auth, newStatus === 'active' ? 'activó' : 'desactivó', 'suscriptores', {
+    id: membershipId,
+    label: `Membresía de ${data?.user_id ? await labelOf('profiles', data.user_id, 'email') : membershipId}`,
+  });
   return NextResponse.json({ success: true, membership: data });
 }

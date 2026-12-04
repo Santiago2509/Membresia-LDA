@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { verifyAdmin } from '@/lib/authAdmin';
+import { logAdminAction } from '@/lib/adminLog';
 import { sanitizeArticleHtml } from '@/lib/landingHtml';
 import { plainText } from '@/lib/blog';
 
@@ -67,5 +68,6 @@ export async function POST(req: NextRequest) {
 
   const { error } = await supabaseAdmin.from('blog_posts').upsert(rows, { onConflict: 'wp_id' });
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  await logAdminAction(auth, 'importó', 'blog', { label: `${rows.length} artículos desde WordPress` });
   return NextResponse.json({ success: true, saved: rows.length });
 }

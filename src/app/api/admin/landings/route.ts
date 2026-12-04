@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { verifyAdmin } from '@/lib/authAdmin';
+import { logResult } from '@/lib/adminLog';
 import { saveLanding } from '@/lib/landingSave';
 
 export const dynamic = 'force-dynamic';
@@ -19,5 +20,5 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const auth = await verifyAdmin(req);
   if (!auth) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-  return saveLanding(await req.json(), null);
+  return logResult(await saveLanding(await req.json(), null), auth, 'creó', 'landings');
 }

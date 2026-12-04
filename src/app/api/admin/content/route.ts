@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { verifyAdmin } from '@/lib/authAdmin';
+import { logResult } from '@/lib/adminLog';
 import { getVideoThumbnail } from '@/lib/videoUtils';
 import { nextLessonPosition } from '@/lib/courses';
 import { pickSeoFields, withSeoFallback } from '@/lib/seoFields';
@@ -68,5 +69,5 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  return NextResponse.json({ success: true, item: data });
+  return logResult(NextResponse.json({ success: true, item: data }), auth, 'creó', 'contenido');
 }

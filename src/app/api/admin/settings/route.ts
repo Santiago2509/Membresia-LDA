@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { verifyAdmin } from '@/lib/authAdmin';
+import { logAdminAction } from '@/lib/adminLog';
 import { normalizeTracking } from '@/lib/siteSettings';
 
 export const dynamic = 'force-dynamic';
@@ -16,5 +17,6 @@ export async function PUT(req: NextRequest) {
     .from('site_settings')
     .upsert({ key: 'tracking', value, updated_at: new Date().toISOString() });
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  await logAdminAction(auth, 'cambió', 'configuracion', { label: 'Píxeles y etiquetas de seguimiento' });
   return NextResponse.json({ ok: true, tracking: value });
 }

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { verifyAdmin } from '@/lib/authAdmin';
+import { labelOf, logAdminAction } from '@/lib/adminLog';
 import { pickSeoFields, withSeoFallback } from '@/lib/seoFields';
 import { getCourseWithLessons } from '@/lib/courses';
 
@@ -46,6 +47,7 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
   );
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  await logAdminAction(auth, 'editó', 'cursos', { id, label: data?.title });
   return NextResponse.json({ success: true, course: data });
 }
 
@@ -55,8 +57,10 @@ export async function DELETE(req: NextRequest, { params }: Ctx) {
   if (!auth) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
 
   const { id } = await params;
+  const label = await labelOf('courses', id);
   await supabaseAdmin.from('content').update({ course_id: null, position: 0 }).eq('course_id', id);
   const { error } = await supabaseAdmin.from('courses').delete().eq('id', id);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  await logAdminAction(auth, 'borró', 'cursos', { id, label: label });
   return NextResponse.json({ success: true });
 }

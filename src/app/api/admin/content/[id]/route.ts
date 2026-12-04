@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { verifyAdmin } from '@/lib/authAdmin';
+import { labelOf, logAdminAction, logResult } from '@/lib/adminLog';
 import { getVideoThumbnail } from '@/lib/videoUtils';
 import { nextLessonPosition } from '@/lib/courses';
 import { pickSeoFields, withSeoFallback } from '@/lib/seoFields';
@@ -104,7 +105,7 @@ export async function PUT(
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  return NextResponse.json({ success: true, item: data });
+  return logResult(NextResponse.json({ success: true, item: data }), auth, 'editó', 'contenido');
 }
 
 export async function DELETE(
@@ -115,6 +116,7 @@ export async function DELETE(
   if (!auth) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
 
   const { id } = await params;
+  const label = await labelOf('content', id);
 
   const { error } = await supabaseAdmin
     .from('content')
@@ -125,5 +127,6 @@ export async function DELETE(
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
+  await logAdminAction(auth, 'borró', 'contenido', { id, label });
   return NextResponse.json({ success: true });
 }

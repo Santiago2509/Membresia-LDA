@@ -3,12 +3,14 @@ import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { cookies } from 'next/headers';
 import { countMembershipStates, getMembershipState, MEMBERSHIP_STATE_LABEL } from '@/lib/membership';
 import Link from 'next/link';
+import { requireSection } from '@/lib/authAdmin';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 
 export const revalidate = 0; // Datos frescos en cada carga
 
 export default async function AdminDashboard() {
+  await requireSection('dashboard');
   const cookieStore = await cookies();
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

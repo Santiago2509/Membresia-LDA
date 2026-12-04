@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { verifyAdmin } from '@/lib/authAdmin';
+import { logAdminAction } from '@/lib/adminLog';
 import { pickSeoFields, withSeoFallback } from '@/lib/seoFields';
 import { getCoursesWithCounts } from '@/lib/courses';
 
@@ -38,5 +39,6 @@ export async function POST(req: NextRequest) {
   );
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  await logAdminAction(auth, 'creó', 'cursos', { id: data?.id, label: data?.title });
   return NextResponse.json({ success: true, course: data });
 }

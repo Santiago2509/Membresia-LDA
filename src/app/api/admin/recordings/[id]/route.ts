@@ -3,6 +3,7 @@ import { gunzipSync } from 'zlib';
 import { verifyAdmin } from '@/lib/authAdmin';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { RECORDINGS_BUCKET, removeRecordingFiles } from '@/lib/replay';
+import { logAdminAction } from '@/lib/adminLog';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,9 +34,11 @@ export async function GET(req: NextRequest, { params }: Ctx) {
 
 /** Borra una grabación. */
 export async function DELETE(req: NextRequest, { params }: Ctx) {
-  if (!(await verifyAdmin(req))) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
+  const auth = await verifyAdmin(req);
+  if (!auth) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   const { id } = await params;
   await removeRecordingFiles(id);
   await supabaseAdmin.from('session_recordings').delete().eq('id', id);
+  await logAdminAction(auth, 'borró', 'estadisticas', { id, label: 'Grabación de sesión' });
   return NextResponse.json({ ok: true });
 }

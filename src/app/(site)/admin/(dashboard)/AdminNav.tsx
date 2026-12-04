@@ -4,12 +4,13 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import SignOutButton from '@/components/SignOutButton';
+import { SECTION_HOME, type AdminSection } from '@/lib/adminAccess';
 
-export function AdminNav({ adminEmail }: { adminEmail: string }) {
+export function AdminNav({ adminEmail, sections, roleLabel }: { adminEmail: string; sections: AdminSection[]; roleLabel: string }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const links = [
+  const allLinks = [
     {
       group: 'General',
       items: [
@@ -106,9 +107,34 @@ export function AdminNav({ adminEmail }: { adminEmail: string }) {
           icon: 'settings',
           exact: false,
         },
+        {
+          href: '/admin/administradores',
+          label: 'Administradores',
+          icon: 'admin_panel_settings',
+          exact: false,
+        },
+        {
+          href: '/admin/historial',
+          label: 'Historial',
+          icon: 'history',
+          exact: false,
+        },
       ],
     },
   ];
+
+  // Cada enlace pertenece a una sección; solo se muestran las que esta persona puede usar
+  const sectionOf = (href: string): AdminSection | null => {
+    if (href === '/admin/contenido/nuevo') return 'contenido';
+    const entry = (Object.entries(SECTION_HOME) as [AdminSection, string][]).find(([, home]) => home === href);
+    return entry ? entry[0] : null;
+  };
+  const links = allLinks
+    .map((group) => ({ ...group, items: group.items.filter((item) => {
+      const section = sectionOf(item.href);
+      return section !== null && sections.includes(section);
+    }) }))
+    .filter((group) => group.items.length > 0);
 
   const isLinkActive = (href: string, exact: boolean) => {
     if (exact) return pathname === href;
@@ -194,6 +220,7 @@ export function AdminNav({ adminEmail }: { adminEmail: string }) {
 
             <div className="pt-4 border-t border-outline-variant/30">
               <p className="text-label-xs text-on-surface-variant font-bold truncate">{adminEmail}</p>
+              <p className="text-label-xs text-secondary font-bold uppercase tracking-wider">{roleLabel}</p>
               <SignOutButton
                 type="admin"
                 className="mt-3 flex items-center gap-2 px-3 py-2 text-error font-label-md font-bold hover:bg-error/10 rounded-xl transition-colors"
@@ -253,7 +280,7 @@ export function AdminNav({ adminEmail }: { adminEmail: string }) {
         <div className="px-4 pt-6 border-t border-outline-variant/30 mt-4">
           <div className="px-4 py-2 mb-2">
             <p className="text-label-xs text-on-surface-variant font-bold truncate">{adminEmail}</p>
-            <p className="text-label-xs text-secondary font-bold uppercase tracking-wider">Administrador</p>
+            <p className="text-label-xs text-secondary font-bold uppercase tracking-wider">{roleLabel}</p>
           </div>
           <SignOutButton
             type="admin"
