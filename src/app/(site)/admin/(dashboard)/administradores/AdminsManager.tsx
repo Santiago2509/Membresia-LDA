@@ -182,7 +182,7 @@ export function AdminsManager({ rows, fixed, me }: { rows: AdminRow[]; fixed: st
             <li key={email} className="flex flex-wrap items-center justify-between gap-3 p-4">
               <div>
                 <p className="font-semibold text-neutral-900">{email}</p>
-                <p className="text-xs text-neutral-500">Super administrador fijo (configurado en Vercel, no se puede quitar desde aquí)</p>
+                <p className="text-xs text-neutral-500">Super administrador fijo (definido en el código, no se puede quitar desde aquí)</p>
               </div>
               <span className="rounded-full bg-[#133a73]/10 px-3 py-1 text-xs font-bold text-[#133a73]">{ROLE_LABEL.super}</span>
             </li>
