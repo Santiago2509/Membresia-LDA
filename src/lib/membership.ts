@@ -17,16 +17,14 @@ export const MEMBERSHIP_PRICE_LABEL = '$30 USD';
 export const MEMBERSHIP_GRACE_DAYS = 3;
 
 /**
- * Correos con acceso de administrador aunque no estén en la tabla `admins`.
- * Se puede sobrescribir con la variable de entorno ADMIN_EMAILS (separados por coma).
+ * Super administradores fijos: correos de la variable de entorno ADMIN_EMAILS en Vercel
+ * (separados por coma). Ningún correo queda escrito en el código. Los demás
+ * administradores se manejan desde el panel (tabla `admins`).
  */
-const DEFAULT_ADMIN_EMAILS = ['santiago@gmail.com', 'adminlibredeansiedad@gmail.com'];
-
 export const ADMIN_EMAILS: string[] = (process.env.ADMIN_EMAILS || '')
   .split(',')
   .map((e) => e.trim().toLowerCase())
-  .filter(Boolean)
-  .concat(process.env.ADMIN_EMAILS ? [] : DEFAULT_ADMIN_EMAILS);
+  .filter(Boolean);
 
 export function isAdminEmail(email?: string | null): boolean {
   if (!email) return false;
