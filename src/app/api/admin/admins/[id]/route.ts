@@ -61,6 +61,8 @@ export async function DELETE(req: NextRequest, { params }: Ctx) {
   const { data: current } = await supabaseAdmin.from('admins').select('email').eq('id', id).maybeSingle();
   const { error } = await supabaseAdmin.from('admins').delete().eq('id', id);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  // Cuentas antiguas también tenían acceso por profiles.role = 'admin': se retira para que quitar sea quitar
+  await supabaseAdmin.from('profiles').update({ role: 'user' }).eq('id', id).eq('role', 'admin');
   await logAdminAction(auth, 'borró', 'administradores', { id, label: current?.email || id });
   return NextResponse.json({ ok: true });
 }
