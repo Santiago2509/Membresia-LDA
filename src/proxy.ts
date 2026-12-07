@@ -61,11 +61,11 @@ export const config = {
   matcher: [
     /*
      * Excluir archivos estáticos, imágenes y favicons para evitar ejecuciones innecesarias.
-     * También los envíos de mapas de calor y grabaciones (/api/h, /api/r): llegan cada pocos
+     * También los envíos de estadísticas, mapas de calor y grabaciones (/api/e, /api/h, /api/r): llegan cada pocos
      * segundos y al salir de cada página, y si pasaran por aquí renovarían la sesión en
      * paralelo con la navegación; una renovación perdida invalida la sesión y saca al miembro.
      */
-    '/((?!_next/static|_next/image|favicon.ico|api/h$|api/r$|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|api/e$|api/h$|api/r$|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 };
 
