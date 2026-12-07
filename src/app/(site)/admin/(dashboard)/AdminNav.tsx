@@ -74,6 +74,12 @@ export function AdminNav({ adminEmail, sections, roleLabel }: { adminEmail: stri
           exact: false,
         },
         {
+          href: '/admin/medios',
+          label: 'Medios',
+          icon: 'photo_library',
+          exact: false,
+        },
+        {
           href: '/admin/redirecciones',
           label: 'Redirecciones',
           icon: 'alt_route',

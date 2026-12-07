@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { marked } from 'marked';
 import SeoPanel, { type SeoValues } from '@/components/admin/SeoPanel';
+import { MediaPicker } from '@/components/admin/MediaLibrary';
 
 export interface BlogFormValues {
   id?: string;
@@ -43,21 +44,9 @@ export default function BlogEditor({ initial, categories }: { initial?: BlogForm
     }
   );
   const [slugTouched, setSlugTouched] = useState(Boolean(initial?.slug));
-  const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ type: 'ok' | 'error'; text: string } | null>(null);
   const set = (patch: Partial<BlogFormValues>) => setV((x) => ({ ...x, ...patch }));
-
-  const upload = async (file: File) => {
-    setUploading(true);
-    const fd = new FormData();
-    fd.append('file', file);
-    const res = await fetch('/api/admin/upload', { method: 'POST', body: fd });
-    const data = await res.json().catch(() => ({}));
-    setUploading(false);
-    if (res.ok) set({ cover_image: data.publicUrl });
-    else setMessage({ type: 'error', text: data.error || 'No se pudo subir la imagen.' });
-  };
 
   const save = async (status: 'draft' | 'published') => {
     setSaving(true);
@@ -148,10 +137,7 @@ export default function BlogEditor({ initial, categories }: { initial?: BlogForm
         </div>
         <div className="space-y-1.5 md:col-span-2">
           <label className={label}>Imagen destacada</label>
-          <div className="flex flex-wrap items-center gap-3">
-            <input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} className="text-sm" />
-            {uploading && <span className="text-sm text-neutral-500">Subiendo…</span>}
-          </div>
+          <div><MediaPicker onPick={(url) => set({ cover_image: url })} /></div>
           <input type="url" value={v.cover_image} onChange={(e) => set({ cover_image: e.target.value })} placeholder="O pega el enlace de la imagen" className={input} />
           {v.cover_image && <img src={v.cover_image} alt="" className="mt-2 max-h-48 rounded-xl object-cover" />}
         </div>

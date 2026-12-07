@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import SeoPanel, { type SeoValues } from '@/components/admin/SeoPanel';
+import { MediaPicker } from '@/components/admin/MediaLibrary';
 
 export interface CourseFormValues {
   title: string;
@@ -19,7 +20,6 @@ export default function CourseForm({ courseId, initial }: { courseId?: string; i
   const [description, setDescription] = useState(initial?.description || '');
   const [category, setCategory] = useState(initial?.category || '');
   const [coverUrl, setCoverUrl] = useState(initial?.cover_url || '');
-  const [coverFile, setCoverFile] = useState<File | null>(null);
   const [seo, setSeo] = useState<SeoValues>(initial?.seo || { keyphrase: '', title: '', description: '', noindex: false });
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ type: 'ok' | 'error'; text: string } | null>(null);
@@ -29,15 +29,7 @@ export default function CourseForm({ courseId, initial }: { courseId?: string; i
     setSaving(true);
     setMessage(null);
     try {
-      let finalCover = coverUrl.trim() || null;
-      if (coverFile) {
-        const formData = new FormData();
-        formData.append('file', coverFile);
-        const uploadRes = await fetch('/api/admin/upload', { method: 'POST', body: formData });
-        const uploadData = await uploadRes.json().catch(() => ({}));
-        if (!uploadRes.ok) throw new Error(uploadData.error || 'No se pudo subir la portada.');
-        finalCover = uploadData.publicUrl;
-      }
+      const finalCover = coverUrl.trim() || null;
 
       const res = await fetch(courseId ? `/api/admin/courses/${courseId}` : '/api/admin/courses', {
         method: courseId ? 'PUT' : 'POST',
@@ -58,7 +50,6 @@ export default function CourseForm({ courseId, initial }: { courseId?: string; i
 
       if (courseId) {
         setCoverUrl(finalCover || '');
-        setCoverFile(null);
         setMessage({ type: 'ok', text: 'Curso guardado.' });
         router.refresh();
       } else {
@@ -71,7 +62,7 @@ export default function CourseForm({ courseId, initial }: { courseId?: string; i
     }
   };
 
-  const preview = coverFile ? URL.createObjectURL(coverFile) : coverUrl;
+  const preview = coverUrl;
   const input =
     'w-full px-4 py-3 bg-neutral-50 rounded-xl border border-black/10 focus:outline-none focus:ring-2 focus:ring-[#133a73]/40 text-sm';
 
@@ -92,7 +83,7 @@ export default function CourseForm({ courseId, initial }: { courseId?: string; i
         </div>
         <div className="space-y-1.5">
           <label className="text-xs font-bold text-neutral-800 uppercase tracking-wider">Portada</label>
-          <input type="file" accept="image/*" onChange={(e) => setCoverFile(e.target.files?.[0] || null)} className="block w-full text-sm" />
+          <div><MediaPicker onPick={setCoverUrl} /></div>
           <input type="url" value={coverUrl} onChange={(e) => setCoverUrl(e.target.value)} placeholder="O pega el enlace de una imagen" className={input} />
         </div>
       </div>

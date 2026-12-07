@@ -1,50 +1,25 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { verifyAdmin } from '@/lib/authAdmin';
+import { missingMediaTable, nameFromFile, saveMedia } from '@/lib/media';
 
+export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
+
+/** Subida rápida desde un formulario: también queda en la biblioteca de Medios, comprimida. */
 export async function POST(req: NextRequest) {
+  const auth = await verifyAdmin(req);
+  if (!auth) return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
+  const form = await req.formData();
+  const file = form.get('file');
+  if (!(file instanceof File)) return NextResponse.json({ error: 'No se envió ningún archivo' }, { status: 400 });
   try {
-    const auth = await verifyAdmin(req);
-    if (!auth) {
-      return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
-    }
-
-    const formData = await req.formData();
-    const file = formData.get('file') as File | null;
-
-    if (!file) {
-      return NextResponse.json({ error: 'No se envió ningún archivo' }, { status: 400 });
-    }
-
-    const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
-
-    const fileExt = file.name.split('.').pop() || 'jpg';
-    const fileName = `${Math.random().toString(36).substring(2, 12)}_${Date.now()}.${fileExt}`;
-    const filePath = `${fileName}`;
-
-    const { error: uploadError } = await supabaseAdmin.storage
-      .from('thumbnails')
-      .upload(filePath, buffer, {
-        contentType: file.type || 'image/jpeg',
-        upsert: false,
-      });
-
-    if (uploadError) {
-      console.error('Error subiendo a Supabase Storage:', uploadError);
-      return NextResponse.json({ error: uploadError.message }, { status: 500 });
-    }
-
-    const { data: publicUrlData } = supabaseAdmin.storage
-      .from('thumbnails')
-      .getPublicUrl(filePath);
-
-    return NextResponse.json({
-      success: true,
-      publicUrl: publicUrlData.publicUrl,
-    });
-  } catch (error: any) {
-    console.error('Error en /api/admin/upload:', error);
-    return NextResponse.json({ error: error.message || 'Error al procesar la imagen' }, { status: 500 });
+    const item = await saveMedia(file, String(form.get('name') || '') || nameFromFile(file.name), auth.user?.email || null);
+    return NextResponse.json({ success: true, publicUrl: item.url, item });
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : 'Error';
+    return NextResponse.json(
+      { error: missingMediaTable(msg) ? 'Falta preparar la biblioteca: ejecuta supabase_medios.sql en Supabase → SQL Editor.' : msg },
+      { status: 500 }
+    );
   }
 }

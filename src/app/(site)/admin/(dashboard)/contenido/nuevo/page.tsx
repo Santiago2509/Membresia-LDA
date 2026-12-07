@@ -7,6 +7,7 @@ import { getEmbedUrl, getVideoThumbnail, isDriveUrl } from '@/lib/videoUtils';
 import AdminPdfPreview from '@/components/AdminPdfPreview';
 import CourseSelect from '@/components/admin/CourseSelect';
 import SeoPanel, { type SeoValues } from '@/components/admin/SeoPanel';
+import { MediaPicker } from '@/components/admin/MediaLibrary';
 
 export default function NuevoContenidoPage() {
   const router = useRouter();
@@ -35,7 +36,6 @@ export default function NuevoContenidoPage() {
   const [resourceUrl, setResourceUrl] = useState(''); // Enlace final
   const [resourceTitle, setResourceTitle] = useState(''); // Título del enlace final
 
-  const [thumbnailFile, setThumbnailFile] = useState<File | null>(null);
   const [thumbnailUrlInput, setThumbnailUrlInput] = useState('');
 
   // Video embed preview
@@ -51,26 +51,8 @@ export default function NuevoContenidoPage() {
     setError(null);
 
     try {
-      let finalThumbnailUrl = thumbnailUrlInput.trim() || autoDetectedThumbnail || null;
+      const finalThumbnailUrl = thumbnailUrlInput.trim() || autoDetectedThumbnail || null;
 
-      // 1. Subir miniatura a través de endpoint seguro del servidor si hay archivo local
-      if (thumbnailFile) {
-        const formData = new FormData();
-        formData.append('file', thumbnailFile);
-
-        const uploadRes = await fetch('/api/admin/upload', {
-          method: 'POST',
-          body: formData,
-        });
-
-        if (!uploadRes.ok) {
-          const errData = await uploadRes.json().catch(() => ({}));
-          throw new Error(errData.error || 'Error al subir la imagen de miniatura.');
-        }
-
-        const uploadData = await uploadRes.json();
-        finalThumbnailUrl = uploadData.publicUrl;
-      }
 
       // 2. Insertar contenido estructurado
       const res = await fetch('/api/admin/content', {
@@ -243,7 +225,7 @@ export default function NuevoContenidoPage() {
             <div className="space-y-2 md:col-span-2">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-bold text-neutral-800 uppercase tracking-wider">Imagen de Miniatura</label>
-                {autoDetectedThumbnail && !thumbnailFile && !thumbnailUrlInput && (
+                {autoDetectedThumbnail && !thumbnailUrlInput && (
                   <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full flex items-center gap-1">
                     <span className="material-symbols-outlined text-[14px]">auto_awesome</span>
                     <span>Detectada automáticamente del video</span>
@@ -252,24 +234,10 @@ export default function NuevoContenidoPage() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <label className="flex flex-col items-center justify-center h-28 border-2 border-black/15 border-dashed rounded-xl cursor-pointer bg-neutral-50 hover:bg-neutral-100 transition-colors p-3">
-                  <span className="material-symbols-outlined text-[28px] text-neutral-500 mb-1">cloud_upload</span>
-                  <p className="text-xs text-neutral-600 text-center truncate max-w-full">
-                    {thumbnailFile ? (
-                      <strong className="text-[#133a73]">{thumbnailFile.name}</strong>
-                    ) : (
-                      <span>Seleccionar archivo local (JPG, PNG, WEBP)</span>
-                    )}
-                  </p>
-                  <input 
-                    type="file" 
-                    accept="image/*" 
-                    className="hidden" 
-                    onChange={(e) => {
-                      if (e.target.files?.[0]) setThumbnailFile(e.target.files[0]);
-                    }}
-                  />
-                </label>
+                <div className="flex flex-col items-center justify-center gap-2 h-28 border-2 border-black/15 border-dashed rounded-xl bg-neutral-50 p-3">
+                  <MediaPicker onPick={setThumbnailUrlInput} />
+                  <span className="text-[11px] text-neutral-500 text-center">Busca en la biblioteca o sube una nueva</span>
+                </div>
 
                 <div className="flex flex-col justify-center gap-2">
                   <input 

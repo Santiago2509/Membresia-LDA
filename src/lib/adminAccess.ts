@@ -14,6 +14,7 @@ export const ADMIN_SECTIONS = [
   { key: 'contenido', label: 'Catálogo y crear contenido', group: 'Contenido' },
   { key: 'blog', label: 'Blog', group: 'Contenido' },
   { key: 'landings', label: 'Landing pages', group: 'Contenido' },
+  { key: 'medios', label: 'Medios (imágenes)', group: 'Contenido' },
   { key: 'redirecciones', label: 'Redirecciones', group: 'Contenido' },
   { key: 'contactos', label: 'Contactos', group: 'Contactos' },
   { key: 'cuestionarios', label: 'Cuestionarios', group: 'Contactos' },
@@ -24,7 +25,7 @@ export type AdminSection = (typeof ADMIN_SECTIONS)[number]['key'] | 'administrad
 
 const ALL: AdminSection[] = ADMIN_SECTIONS.map((s) => s.key);
 /** Lo que ve un editor de contenido si no se le marcan secciones a mano. */
-export const EDITOR_DEFAULT: AdminSection[] = ['cursos', 'contenido', 'blog', 'landings'];
+export const EDITOR_DEFAULT: AdminSection[] = ['cursos', 'contenido', 'blog', 'landings', 'medios'];
 
 export const ROLE_LABEL: Record<AdminRole, string> = {
   super: 'Super administrador',
@@ -64,6 +65,7 @@ export const SECTION_HOME: Record<AdminSection, string> = {
   contenido: '/admin/contenido',
   blog: '/admin/blog',
   landings: '/admin/landings',
+  medios: '/admin/medios',
   redirecciones: '/admin/redirecciones',
   contactos: '/admin/contactos',
   cuestionarios: '/admin/cuestionarios',
@@ -72,7 +74,7 @@ export const SECTION_HOME: Record<AdminSection, string> = {
   historial: '/admin/historial',
 };
 
-const CONTENT_SECTIONS: AdminSection[] = ['cursos', 'contenido', 'blog', 'landings', 'cuestionarios'];
+const CONTENT_SECTIONS: AdminSection[] = ['cursos', 'contenido', 'blog', 'landings', 'cuestionarios', 'medios'];
 
 /**
  * Qué secciones permiten usar cada API del panel. Basta con tener una de ellas.
@@ -85,6 +87,8 @@ const API_RULES: [RegExp, AdminSection[]][] = [
   [/^\/api\/admin\/courses(\/|$)/, ['cursos', 'contenido']],
   [/^\/api\/admin\/drive-pdf(\/|$)/, ['contenido', 'cursos']],
   [/^\/api\/admin\/landings(\/|$)/, ['landings']],
+  // Medios: también quien edita contenido, para elegir imágenes desde sus formularios
+  [/^\/api\/admin\/media(\/|$)/, CONTENT_SECTIONS],
   [/^\/api\/admin\/quizzes(\/|$)/, ['cuestionarios']],
   [/^\/api\/admin\/recordings(\/|$)/, ['estadisticas']],
   [/^\/api\/admin\/redirects(\/|$)/, ['redirecciones']],
