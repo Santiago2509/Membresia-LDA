@@ -126,7 +126,7 @@ https://nelsonarturopsicologo.com/curso-supera-la-ansiedad/ /catalogo
                 >
                   Redirigir
                 </button>
-                <button type="button" onClick={() => remove(m.path, true)} className="text-xs text-neutral-500 underline">
+                <button type="button" onClick={() => remove(m.path, true)} className="adm-btn adm-btn-muted">
                   Ignorar
                 </button>
               </li>
@@ -156,7 +156,7 @@ https://nelsonarturopsicologo.com/curso-supera-la-ansiedad/ /catalogo
                   <td className="py-2.5 pr-3 font-mono text-xs text-[#133a73] break-all">{r.destination}</td>
                   <td className="py-2.5 text-right text-xs">{r.hits}</td>
                   <td className="py-2.5 text-right">
-                    <button type="button" onClick={() => remove(r.source_path)} className="text-xs text-red-700 underline">
+                    <button type="button" onClick={() => remove(r.source_path)} className="adm-btn adm-btn-danger">
                       Quitar
                     </button>
                   </td>

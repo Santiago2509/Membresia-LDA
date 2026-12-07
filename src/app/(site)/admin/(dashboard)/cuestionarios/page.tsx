@@ -71,8 +71,8 @@ export default async function CuestionariosPage() {
                   <td className="p-4 text-right font-bold tabular-nums">{counts[i]}</td>
                   <td className="p-4 hidden md:table-cell text-sm text-on-surface-variant">{format(new Date(q.updated_at), 'dd MMM yyyy', { locale: es })}</td>
                   <td className="p-4 text-right whitespace-nowrap text-sm font-semibold">
-                    <Link href={`/admin/cuestionarios/${q.id}/respuestas`} className="mr-4 text-secondary hover:underline">Respuestas</Link>
-                    <Link href={`/admin/cuestionarios/${q.id}`} className="text-primary hover:underline">Editar</Link>
+                    <Link href={`/admin/cuestionarios/${q.id}/respuestas`} className="adm-btn mr-2"><span className="material-symbols-outlined">inbox</span>Respuestas</Link>
+                    <Link href={`/admin/cuestionarios/${q.id}`} className="adm-btn"><span className="material-symbols-outlined">edit</span>Editar</Link>
                   </td>
                 </tr>
               ))}

@@ -160,7 +160,7 @@ export function AddContact() {
         <button type="submit" disabled={saving} className="rounded-full bg-[#133a73] px-5 py-2 text-sm font-bold text-white disabled:opacity-40">
           {saving ? 'Guardando…' : 'Guardar'}
         </button>
-        <button type="button" onClick={() => setOpen(false)} className="text-sm font-semibold text-neutral-600">Cancelar</button>
+        <button type="button" onClick={() => setOpen(false)} className="rounded-full border border-black/15 bg-white px-4 py-2 text-sm font-semibold text-neutral-700 hover:bg-neutral-50">Cancelar</button>
       </div>
     </form>
   );

@@ -136,7 +136,7 @@ function AdminForm({ initial, onDone, isMe }: { initial?: AdminRow; onDone: () =
         <button disabled={busy} className="rounded-full bg-[#133a73] px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50">
           {busy ? 'Guardando…' : initial ? 'Guardar cambios' : 'Agregar administrador'}
         </button>
-        <button type="button" onClick={onDone} className="rounded-full px-4 py-2.5 text-sm font-semibold text-neutral-600">Cancelar</button>
+        <button type="button" onClick={onDone} className="rounded-full border border-black/15 bg-white px-4 py-2.5 text-sm font-semibold text-neutral-700 hover:bg-neutral-50">Cancelar</button>
       </div>
     </form>
   );
@@ -205,9 +205,9 @@ export function AdminsManager({ rows, fixed, me }: { rows: AdminRow[]; fixed: st
                     <span className={`rounded-full px-3 py-1 text-xs font-bold ${row.role === 'editor' ? 'bg-emerald-50 text-emerald-800' : 'bg-[#133a73]/10 text-[#133a73]'}`}>
                       {ROLE_LABEL[row.role || 'admin']}
                     </span>
-                    <button onClick={() => setEditing(row.id)} className="rounded-full border border-black/15 px-3 py-1 text-xs font-semibold text-neutral-700">Editar</button>
+                    <button onClick={() => setEditing(row.id)} className="adm-btn"><span className="material-symbols-outlined">edit</span>Editar</button>
                     {row.id !== me && (
-                      <button onClick={() => remove(row)} className="rounded-full px-3 py-1 text-xs font-semibold text-red-700 hover:bg-red-50">Quitar</button>
+                      <button onClick={() => remove(row)} className="adm-btn adm-btn-danger"><span className="material-symbols-outlined">person_remove</span>Quitar</button>
                     )}
                   </div>
                 </div>

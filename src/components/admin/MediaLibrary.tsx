@@ -75,9 +75,12 @@ function Uploader({ onUploaded }: { onUploaded: (items: MediaItem[]) => void }) 
   return (
     <div className="space-y-3 rounded-2xl border border-black/10 bg-white p-4">
       <label className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-black/15 bg-neutral-50 p-5 text-center hover:bg-neutral-100">
-        <span className="material-symbols-outlined text-[28px] text-neutral-500">cloud_upload</span>
-        <span className="text-sm font-semibold text-neutral-800">Subir imágenes</span>
-        <span className="text-xs text-neutral-500">JPG, PNG o WEBP. Se comprimen solas para que pesen poco.</span>
+        <span className="material-symbols-outlined text-[32px] text-[#133a73]">cloud_upload</span>
+        <span className="mt-1 inline-flex items-center gap-2 rounded-xl bg-[#133a73] px-5 py-2.5 text-sm font-bold text-white shadow-sm">
+          <span className="material-symbols-outlined text-[18px]">add_photo_alternate</span>
+          Elegir imágenes de mi computador
+        </span>
+        <span className="mt-1 text-xs text-neutral-500">JPG, PNG o WEBP. Se comprimen solas para que pesen poco.</span>
         <input ref={fileRef} type="file" accept="image/*" multiple className="hidden" onChange={(e) => pick(e.target.files)} />
       </label>
 
@@ -237,17 +240,17 @@ export function MediaManager() {
                     <input value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} onKeyDown={(e) => e.key === 'Enter' && rename()} className={input} autoFocus maxLength={120} />
                     <div className="flex gap-2 text-xs font-semibold">
                       <button type="button" onClick={rename} className="rounded-lg bg-[#133a73] px-3 py-1.5 text-white">Guardar</button>
-                      <button type="button" onClick={() => setEditing(null)} className="px-2 text-neutral-600">Cancelar</button>
+                      <button type="button" onClick={() => setEditing(null)} className="adm-btn adm-btn-muted">Cancelar</button>
                     </div>
                   </div>
                 ) : (
                   <p className="break-words text-sm font-semibold text-neutral-900 [overflow-wrap:anywhere]" title={m.name}>{m.name}</p>
                 )}
                 <p className="text-xs text-neutral-500">{sizeLabel(m)}</p>
-                <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold">
-                  <button type="button" onClick={() => setEditing({ id: m.id, name: m.name })} className="text-[#133a73]">Renombrar</button>
-                  <button type="button" onClick={() => copy(m)} className="text-[#133a73]">Copiar enlace</button>
-                  <button type="button" onClick={() => remove(m)} className="text-red-700">Borrar</button>
+                <div className="flex flex-wrap gap-1.5">
+                  <button type="button" onClick={() => setEditing({ id: m.id, name: m.name })} className="adm-btn"><span className="material-symbols-outlined">edit</span>Renombrar</button>
+                  <button type="button" onClick={() => copy(m)} className="adm-btn"><span className="material-symbols-outlined">link</span>Copiar enlace</button>
+                  <button type="button" onClick={() => remove(m)} className="adm-btn adm-btn-danger"><span className="material-symbols-outlined">delete</span>Borrar</button>
                 </div>
               </div>
             </li>

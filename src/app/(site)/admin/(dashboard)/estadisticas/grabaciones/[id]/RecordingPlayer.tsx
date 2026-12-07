@@ -71,7 +71,7 @@ export function RecordingPlayer({ id, width, height }: { id: string; width: numb
         {state === 'empty' && <p className="p-10 text-center text-sm text-neutral-500">Esta grabación quedó vacía (la persona salió antes de que cargara la página).</p>}
         {state === 'error' && <p className="p-10 text-center text-sm text-red-700">No se pudo cargar la grabación.</p>}
       </div>
-      <button type="button" onClick={remove} disabled={deleting} className="text-sm font-semibold text-red-700 hover:underline disabled:opacity-50">
+      <button type="button" onClick={remove} disabled={deleting} className="adm-btn adm-btn-danger">
         {deleting ? 'Borrando…' : 'Borrar grabación'}
       </button>
     </div>

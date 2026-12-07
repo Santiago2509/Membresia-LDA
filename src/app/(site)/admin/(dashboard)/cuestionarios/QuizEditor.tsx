@@ -417,7 +417,7 @@ export default function QuizEditor({ initial }: { initial?: QuizEditorInitial })
             <a href={`/${slug}`} target="_blank" className="text-sm font-semibold text-[#133a73] hover:underline">Ver publicado ↗</a>
           )}
           {initial && (
-            <button type="button" onClick={remove} className="ml-auto text-sm font-semibold text-red-700 hover:underline">Borrar</button>
+            <button type="button" onClick={remove} className="adm-btn adm-btn-danger ml-auto"><span className="material-symbols-outlined">delete</span>Borrar</button>
           )}
           {message && <p className={`w-full text-sm ${message.ok ? 'text-green-700' : 'text-red-700'}`}>{message.text}</p>}
         </div>

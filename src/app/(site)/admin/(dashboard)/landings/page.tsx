@@ -79,12 +79,12 @@ export default async function AdminLandingsPage() {
                   </td>
                   <td className="p-4 text-right whitespace-nowrap">
                     {l.status === 'published' && (
-                      <Link href={`/${l.slug}`} target="_blank" className="mr-4 text-sm font-semibold text-secondary hover:underline">
-                        Ver
+                      <Link href={`/${l.slug}`} target="_blank" className="adm-btn mr-2">
+                        <span className="material-symbols-outlined">open_in_new</span>Ver
                       </Link>
                     )}
-                    <Link href={`/admin/landings/${l.id}`} className="text-sm font-semibold text-primary hover:underline">
-                      Editar
+                    <Link href={`/admin/landings/${l.id}`} className="adm-btn">
+                      <span className="material-symbols-outlined">edit</span>Editar
                     </Link>
                   </td>
                 </tr>
