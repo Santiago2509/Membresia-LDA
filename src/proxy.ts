@@ -31,20 +31,10 @@ export async function proxy(request: NextRequest) {
   );
 
   // Refrescar sesión para que las cookies viajen siempre actualizadas a los Server Components
-  const { data: { user } } = await supabase.auth.getUser();
+  await supabase.auth.getUser();
 
-  const url = request.nextUrl.clone();
-  const isAdminLoginRoute = url.pathname === '/admin/login';
-
-  // Si ya tiene sesión activa de admin y entra a /admin/login, enviarlo al dashboard
-  if (user && isAdminLoginRoute) {
-    url.pathname = '/admin';
-    const redirectResponse = NextResponse.redirect(url);
-    supabaseResponse.cookies.getAll().forEach((cookie) => {
-      redirectResponse.cookies.set(cookie.name, cookie.value);
-    });
-    return redirectResponse;
-  }
+  // Nota: /admin/login ya no redirige al panel solo por tener sesión. Un miembro con sesión
+  // quedaba rebotando entre /admin y /admin/login sin fin; el panel decide en el servidor.
 
   // Dirección de prueba (*.vercel.app): que Google no la indexe, para no duplicar el
   // contenido del dominio real. En el dominio real no se agrega nada.

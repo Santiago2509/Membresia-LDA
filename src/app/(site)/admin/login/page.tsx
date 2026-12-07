@@ -1,15 +1,24 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { createSupabaseBrowserClient } from '@/lib/supabase';
 import Link from 'next/link';
-import { isAdminEmail } from '@/lib/membership';
 
 export default function AdminLogin() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Si ya tiene sesión de administrador, directo al panel
+  useEffect(() => {
+    fetch('/api/auth/admin-check', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((d) => {
+        if (d?.admin) window.location.replace('/admin');
+      })
+      .catch(() => {});
+  }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,16 +39,11 @@ export default function AdminLogin() {
       return;
     }
 
-    // Verificar que sea efectivamente un administrador
-    const [profileRes, adminRes] = await Promise.all([
-      supabase.from('profiles').select('role').eq('id', signInData.user.id).maybeSingle(),
-      supabase.from('admins').select('id').eq('id', signInData.user.id).maybeSingle(),
-    ]);
-
-    const isAdmin =
-      profileRes.data?.role === 'admin' ||
-      adminRes.data !== null ||
-      isAdminEmail(signInData.user.email);
+    // Verificar en el servidor que sea administrador (tabla admins, perfil o variable ADMIN_EMAILS)
+    const check = await fetch('/api/auth/admin-check', { cache: 'no-store' })
+      .then((r) => r.json())
+      .catch(() => ({ admin: false }));
+    const isAdmin = check?.admin === true;
 
     if (!isAdmin) {
       await supabase.auth.signOut({ scope: 'local' });

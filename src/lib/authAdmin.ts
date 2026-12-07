@@ -4,6 +4,7 @@ import { createServerClient } from '@supabase/ssr';
 import { supabaseAdmin } from './supabaseAdmin';
 
 import { redirect } from 'next/navigation';
+import { toSessionCookieOptions } from './supabase';
 import { isAdminEmail } from './membership';
 import { canAccess, homeFor, sectionsFor, sectionsForApi, type AdminAccess, type AdminRole, type AdminSection } from './adminAccess';
 
@@ -58,7 +59,8 @@ async function resolveAdmin(req?: NextRequest) {
           setAll: (cookiesToSet) => {
             try {
               cookiesToSet.forEach(({ name, value, options }) => {
-                cookieStore.set(name, value, options);
+                // Igual que en el resto del sitio: la sesión se borra al cerrar el navegador
+                cookieStore.set(name, value, toSessionCookieOptions(options));
               });
             } catch {
               // Puede fallar silenciosamente en Server Components de solo lectura
