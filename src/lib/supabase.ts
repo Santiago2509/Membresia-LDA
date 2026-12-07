@@ -1,7 +1,25 @@
 import { createBrowserClient } from '@supabase/ssr';
-import { createClient } from '@supabase/supabase-js';
 
 let cachedBrowserClient: ReturnType<typeof createBrowserClient> | null = null;
+
+/**
+ * fetch para el cliente de autenticación. Si Supabase responde 429 ("demasiadas
+ * solicitudes") al renovar la sesión, la librería lo toma como sesión inválida y
+ * saca al usuario. Un 429 es un límite temporal, no una sesión mala: lo pasamos
+ * como 503 para que la librería lo trate como falla pasajera, reintente y conserve
+ * la sesión. Solo aplica a la renovación; el 429 del inicio de sesión se deja igual.
+ */
+export const sessionSafeFetch: typeof fetch = async (input, init) => {
+  const res = await fetch(input, init);
+  if (res.status !== 429) return res;
+  const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+  if (!url.includes('/auth/v1/token') || !url.includes('grant_type=refresh_token')) return res;
+  return new Response(await res.text(), {
+    status: 503,
+    statusText: 'Rate limited',
+    headers: res.headers,
+  });
+};
 
 /**
  * Convierte las opciones de cookie en "cookie de sesión": sin maxAge/expires,
@@ -50,6 +68,7 @@ export function createSupabaseBrowserClient() {
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
       {
+        global: { fetch: sessionSafeFetch },
         cookies: {
           getAll() {
             return readDocumentCookies();
@@ -64,8 +83,3 @@ export function createSupabaseBrowserClient() {
 
   return cachedBrowserClient;
 }
-
-// Cliente legacy para compatibilidad (solo lectura pública, sin sesión de servidor)
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
