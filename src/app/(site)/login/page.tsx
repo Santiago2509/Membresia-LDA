@@ -50,7 +50,7 @@ export default function LoginPage() {
 
         // El admin nunca podrá iniciar sesión por la parte de los miembros
         if (profile?.role === 'admin') {
-          await supabase.auth.signOut();
+          await supabase.auth.signOut({ scope: 'local' });
           setError('Esta sección es exclusiva para miembros suscriptores. Para ingresar al panel de administración, accede desde el login administrativo.');
           setLoading(false);
           return;

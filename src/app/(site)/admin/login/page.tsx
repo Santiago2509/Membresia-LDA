@@ -42,7 +42,7 @@ export default function AdminLogin() {
       isAdminEmail(signInData.user.email);
 
     if (!isAdmin) {
-      await supabase.auth.signOut();
+      await supabase.auth.signOut({ scope: 'local' });
       setError('No tienes permisos de administrador. Por favor ingresa desde el aula virtual de miembros.');
       setLoading(false);
       return;
