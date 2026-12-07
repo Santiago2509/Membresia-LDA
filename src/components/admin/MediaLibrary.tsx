@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 export interface MediaItem {
   id: string;
@@ -26,10 +27,37 @@ function sizeLabel(m: MediaItem) {
 const nameFromFile = (fileName: string) =>
   fileName.replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
 
+const UPLOAD_LIMIT = 4 * 1024 * 1024;
+const SHRINK_MAX = 2000;
+
+/**
+ * Achica la foto en el navegador antes de enviarla (máximo 2000 px, WebP), para que las fotos
+ * del celular de varios MB se puedan subir. GIF y SVG se envían tal cual. El servidor luego
+ * la deja en 1600 px.
+ */
+async function shrinkImage(file: File): Promise<File> {
+  if (/image\/(gif|svg\+xml)/.test(file.type)) return file;
+  try {
+    const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const scale = Math.min(1, SHRINK_MAX / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/webp', 0.9));
+    if (!blob || blob.size >= file.size) return file.size <= UPLOAD_LIMIT || !blob ? file : new File([blob], 'imagen.webp', { type: blob.type });
+    return new File([blob], file.name.replace(/\.[a-z0-9]+$/i, '') + (blob.type === 'image/webp' ? '.webp' : '.png'), { type: blob.type });
+  } catch {
+    return file;
+  }
+}
+
 /** Formulario para subir una o varias imágenes, cada una con su nombre. */
 function Uploader({ onUploaded }: { onUploaded: (items: MediaItem[]) => void }) {
   const [files, setFiles] = useState<{ file: File; name: string; preview: string }[]>([]);
   const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState('');
   const [error, setError] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -54,22 +82,32 @@ function Uploader({ onUploaded }: { onUploaded: (items: MediaItem[]) => void }) 
     }
     setBusy(true);
     setError(null);
-    const fd = new FormData();
-    files.forEach((f) => {
-      fd.append('file', f.file);
-      fd.append('name', f.name.trim());
-    });
-    const res = await fetch('/api/admin/media', { method: 'POST', body: fd });
-    const data = await res.json().catch(() => ({}));
-    setBusy(false);
-    if (!res.ok) {
-      setError(data.error || 'No se pudo subir.');
-      return;
+    // Una por una y achicadas antes de enviarlas: el servidor no acepta envíos de más de 4 MB
+    const added: MediaItem[] = [];
+    const failed: string[] = [];
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      setProgress(files.length > 1 ? `Subiendo ${i + 1} de ${files.length}…` : 'Subiendo…');
+      try {
+        const small = await shrinkImage(f.file);
+        if (small.size > UPLOAD_LIMIT) throw new Error('es demasiado pesada (máximo 4 MB para GIF o SVG)');
+        const fd = new FormData();
+        fd.append('file', small);
+        fd.append('name', f.name.trim());
+        const res = await fetch('/api/admin/media', { method: 'POST', body: fd });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || (res.status === 413 ? 'es demasiado pesada' : 'no se pudo subir'));
+        added.push(...(data.items || []));
+      } catch (e) {
+        failed.push(`${f.name}: ${e instanceof Error ? e.message : 'no se pudo subir'}`);
+      }
     }
-    if (data.errors?.length) setError(`Algunas no se subieron: ${data.errors.join(' · ')}`);
-    setFiles([]);
+    setBusy(false);
+    setProgress('');
+    setFiles((list) => list.filter((x) => failed.some((m) => m.startsWith(`${x.name}:`))));
+    if (failed.length) setError(`No se subieron: ${failed.join(' · ')}`);
     if (fileRef.current) fileRef.current.value = '';
-    onUploaded(data.items || []);
+    if (added.length) onUploaded(added);
   };
 
   return (
@@ -103,7 +141,7 @@ function Uploader({ onUploaded }: { onUploaded: (items: MediaItem[]) => void }) 
             </div>
           ))}
           <button type="button" onClick={upload} disabled={busy} className="rounded-xl bg-[#133a73] px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60">
-            {busy ? 'Subiendo…' : files.length > 1 ? `Subir ${files.length} imágenes` : 'Subir imagen'}
+            {busy ? progress || 'Subiendo…' : files.length > 1 ? `Subir ${files.length} imágenes` : 'Subir imagen'}
           </button>
         </div>
       )}
@@ -274,15 +312,18 @@ export function MediaPicker({ onPick, label = 'Elegir de Medios' }: { onPick: (u
         <span className="material-symbols-outlined text-[18px]">photo_library</span>
         {label}
       </button>
-      {open && (
-        <PickerDialog
+      {open &&
+        createPortal(
+          <PickerDialog
           onClose={() => setOpen(false)}
-          onPick={(url) => {
-            onPick(url);
-            setOpen(false);
-          }}
-        />
-      )}
+            onPick={(url) => {
+              onPick(url);
+              setOpen(false);
+            }}
+          />,
+          // Fuera del formulario: así Enter en el buscador no guarda el curso o el artículo
+          document.body
+        )}
     </>
   );
 }
