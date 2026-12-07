@@ -7,7 +7,7 @@ import { getEmbedUrl, getVideoThumbnail, isDriveUrl } from '@/lib/videoUtils';
 import AdminPdfPreview from '@/components/AdminPdfPreview';
 import CourseSelect from '@/components/admin/CourseSelect';
 import SeoPanel, { type SeoValues } from '@/components/admin/SeoPanel';
-import { MediaPicker } from '@/components/admin/MediaLibrary';
+import { MediaField } from '@/components/admin/MediaLibrary';
 
 export default function EditarContenidoPage() {
   const router = useRouter();
@@ -34,12 +34,11 @@ export default function EditarContenidoPage() {
   const [resourceUrl, setResourceUrl] = useState('');
   const [resourceTitle, setResourceTitle] = useState('');
 
-  const [currentThumbnailUrl, setCurrentThumbnailUrl] = useState<string | null>(null);
   const [thumbnailUrlInput, setThumbnailUrlInput] = useState('');
 
   const embedPreviewUrl = getEmbedUrl(url);
   const autoDetectedThumbnail = getVideoThumbnail(url);
-  const effectiveThumbnail = thumbnailUrlInput.trim() || autoDetectedThumbnail || currentThumbnailUrl;
+  const effectiveThumbnail = thumbnailUrlInput.trim() || autoDetectedThumbnail;
 
   useEffect(() => {
     if (!contentId) return;
@@ -69,7 +68,6 @@ export default function EditarContenidoPage() {
         setBodyAfter(item.body_after || '');
         setResourceUrl(item.resource_url || '');
         setResourceTitle(item.resource_title || '');
-        setCurrentThumbnailUrl(item.thumbnail_url || null);
         setThumbnailUrlInput(item.thumbnail_url || '');
       } catch (err: any) {
         setError(err.message || 'Error cargando datos');
@@ -87,7 +85,7 @@ export default function EditarContenidoPage() {
     setError(null);
 
     try {
-      const finalThumbnailUrl = thumbnailUrlInput.trim() || autoDetectedThumbnail || currentThumbnailUrl;
+      const finalThumbnailUrl = thumbnailUrlInput.trim() || autoDetectedThumbnail || null;
 
 
       // 2. Actualizar contenido
@@ -272,28 +270,12 @@ export default function EditarContenidoPage() {
                 )}
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="flex flex-col items-center justify-center gap-2 h-28 border-2 border-black/15 border-dashed rounded-xl bg-neutral-50 p-3">
-                  <MediaPicker onPick={setThumbnailUrlInput} />
-                  <span className="text-[11px] text-neutral-500 text-center">Busca en la biblioteca o sube una nueva</span>
-                </div>
-
-                <div className="flex flex-col justify-center gap-2">
-                  <input 
-                    type="url" 
-                    value={thumbnailUrlInput}
-                    onChange={(e) => setThumbnailUrlInput(e.target.value)}
-                    placeholder="O enlace directo a la imagen..."
-                    className="w-full px-4 py-3 bg-neutral-50 rounded-xl border border-black/10 focus:outline-none focus:ring-2 focus:ring-[#133a73]/40 text-xs transition-all"
-                  />
-                  {effectiveThumbnail && (
-                    <div className="flex items-center gap-2 text-xs text-neutral-500">
-                      <span className="material-symbols-outlined text-[16px] text-green-600">check_circle</span>
-                      <span>Miniatura configurada</span>
-                    </div>
-                  )}
-                </div>
-              </div>
+              <MediaField
+                value={thumbnailUrlInput}
+                onChange={setThumbnailUrlInput}
+                fallback={autoDetectedThumbnail}
+                hint={autoDetectedThumbnail && !thumbnailUrlInput ? 'Se está usando la imagen del video. Puedes elegir otra de Medios.' : undefined}
+              />
             </div>
           </div>
         </div>

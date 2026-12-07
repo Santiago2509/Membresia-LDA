@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { marked } from 'marked';
 import SeoPanel, { type SeoValues } from '@/components/admin/SeoPanel';
-import { MediaPicker } from '@/components/admin/MediaLibrary';
+import { MediaField } from '@/components/admin/MediaLibrary';
 
 export interface BlogFormValues {
   id?: string;
@@ -137,9 +137,7 @@ export default function BlogEditor({ initial, categories }: { initial?: BlogForm
         </div>
         <div className="space-y-1.5 md:col-span-2">
           <label className={label}>Imagen destacada</label>
-          <div><MediaPicker onPick={(url) => set({ cover_image: url })} /></div>
-          <input type="url" value={v.cover_image} onChange={(e) => set({ cover_image: e.target.value })} placeholder="O pega el enlace de la imagen" className={input} />
-          {v.cover_image && <img src={v.cover_image} alt="" className="mt-2 max-h-48 rounded-xl object-cover" />}
+          <MediaField value={v.cover_image} onChange={(url) => set({ cover_image: url })} />
         </div>
       </section>
 

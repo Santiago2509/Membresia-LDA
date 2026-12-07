@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import SeoPanel, { type SeoValues } from '@/components/admin/SeoPanel';
-import { MediaPicker } from '@/components/admin/MediaLibrary';
+import { MediaField } from '@/components/admin/MediaLibrary';
 
 export interface CourseFormValues {
   title: string;
@@ -62,7 +62,6 @@ export default function CourseForm({ courseId, initial }: { courseId?: string; i
     }
   };
 
-  const preview = coverUrl;
   const input =
     'w-full px-4 py-3 bg-neutral-50 rounded-xl border border-black/10 focus:outline-none focus:ring-2 focus:ring-[#133a73]/40 text-sm';
 
@@ -81,16 +80,12 @@ export default function CourseForm({ courseId, initial }: { courseId?: string; i
           <label className="text-xs font-bold text-neutral-800 uppercase tracking-wider">Tema (para los filtros del catálogo)</label>
           <input value={category} onChange={(e) => setCategory(e.target.value)} placeholder="Ej: Tinnitus" className={input} />
         </div>
-        <div className="space-y-1.5">
+        <div className="space-y-1.5 md:col-span-2">
           <label className="text-xs font-bold text-neutral-800 uppercase tracking-wider">Portada</label>
-          <div><MediaPicker onPick={setCoverUrl} /></div>
-          <input type="url" value={coverUrl} onChange={(e) => setCoverUrl(e.target.value)} placeholder="O pega el enlace de una imagen" className={input} />
+          <MediaField value={coverUrl} onChange={setCoverUrl} />
         </div>
       </div>
 
-      {preview && (
-        <img src={preview} alt="Portada del curso" className="w-full max-w-md aspect-[16/9] object-cover rounded-2xl border border-black/10" />
-      )}
 
       <SeoPanel
         value={seo}
@@ -99,7 +94,7 @@ export default function CourseForm({ courseId, initial }: { courseId?: string; i
         fallbackTitle={title}
         fallbackDescription={description}
         path={courseId ? `/cursos/${courseId}` : '/cursos/nuevo'}
-        image={preview || null}
+        image={coverUrl || null}
       />
 
       {message && (

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import SeoPanel, { type SeoValues } from '@/components/admin/SeoPanel';
-import { MediaPicker } from '@/components/admin/MediaLibrary';
+import { MediaField } from '@/components/admin/MediaLibrary';
 
 export interface LandingFormValues {
   id?: string;
@@ -174,14 +174,7 @@ export default function LandingEditor({ initial }: { initial?: LandingFormValues
         </div>
         <div className="space-y-1.5 md:col-span-2">
           <label className="text-xs font-bold uppercase tracking-wider text-neutral-800">Imagen al compartir (opcional)</label>
-          <div><MediaPicker onPick={(url) => set({ seo_image: url })} /></div>
-          <input
-            type="url"
-            value={values.seo_image}
-            onChange={(e) => set({ seo_image: e.target.value })}
-            placeholder="Enlace a la imagen que aparece al compartir en WhatsApp o Facebook"
-            className={input}
-          />
+          <MediaField value={values.seo_image} onChange={(url) => set({ seo_image: url })} hint="La imagen que aparece al compartir el enlace en WhatsApp o Facebook." />
         </div>
       </section>
 

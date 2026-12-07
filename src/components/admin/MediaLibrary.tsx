@@ -397,3 +397,45 @@ function PickerDialog({ onClose, onPick }: { onClose: () => void; onPick: (url: 
     </div>
   );
 }
+
+/**
+ * Campo de imagen para los formularios: muestra la imagen elegida, el botón «Elegir de Medios»
+ * y «Quitar». Es la única forma de poner imágenes, para no confundir.
+ */
+export function MediaField({
+  value,
+  onChange,
+  hint,
+  fallback,
+}: {
+  value: string;
+  onChange: (url: string) => void;
+  hint?: string;
+  /** Imagen que se usa si no se elige ninguna (por ejemplo, la del video). */
+  fallback?: string | null;
+}) {
+  const shown = value || fallback || '';
+  return (
+    <div className="flex flex-col gap-3 rounded-xl border border-black/10 bg-neutral-50 p-3 sm:flex-row sm:items-center">
+      {shown ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={shown} alt="Imagen elegida" className="aspect-[16/10] w-full shrink-0 rounded-lg bg-white object-cover sm:w-40" />
+      ) : (
+        <div className="flex aspect-[16/10] w-full shrink-0 items-center justify-center rounded-lg border-2 border-dashed border-black/15 bg-white text-neutral-400 sm:w-40">
+          <span className="material-symbols-outlined text-[32px]">image</span>
+        </div>
+      )}
+      <div className="flex flex-col items-start gap-2">
+        <div className="flex flex-wrap gap-2">
+          <MediaPicker onPick={onChange} label={value ? 'Cambiar imagen' : 'Elegir de Medios'} />
+          {value && (
+            <button type="button" onClick={() => onChange('')} className="adm-btn adm-btn-danger">
+              <span className="material-symbols-outlined">close</span>Quitar
+            </button>
+          )}
+        </div>
+        {hint && <p className="text-xs text-neutral-500">{hint}</p>}
+      </div>
+    </div>
+  );
+}
