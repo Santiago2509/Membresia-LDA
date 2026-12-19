@@ -379,7 +379,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
                 <p className="text-sm font-semibold uppercase tracking-[0.18em] text-calm">Membresía mensual</p>
                 <h2 className="mt-4 font-display text-4xl leading-tight text-ink">Todo el contenido, una sola tarifa</h2>
                 <div className="mt-8 flex items-baseline gap-3">
-                  <span className="font-display text-8xl leading-none text-ink">$30</span>
+                  <span className="font-display text-8xl leading-none text-ink">$10</span>
                   <span className="text-xl text-body">USD al mes</span>
                 </div>
                 <p className="mt-6 max-w-sm text-lg leading-relaxed text-body">

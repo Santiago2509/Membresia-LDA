@@ -8,7 +8,7 @@ export const EPAYCO_PLAN_URL =
   'https://subscription-landing.epayco.co/plan/a29e87ce7cb8b4eef061e42';
 
 /** Precio que se muestra en la web. */
-export const MEMBERSHIP_PRICE_LABEL = '$30 USD';
+export const MEMBERSHIP_PRICE_LABEL = '$10 USD';
 
 /**
  * Días extra que se suman a cada mes pagado. Evitan que el usuario pierda
