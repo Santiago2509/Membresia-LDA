@@ -312,3 +312,122 @@ input[type='file']:disabled {
 .adm-btn-muted {
   color: #525252;
 }
+
+/* ======================================================================
+   Panel administrativo: tema propio (solo dentro de .adm-shell)
+   Fondo claro y frío, tarjetas blancas con sombra suave, azul marino de la marca
+   y los colores del logo como acentos. No afecta al sitio público.
+   ====================================================================== */
+.adm-shell {
+  --color-surface-container-low: #f3f5f9;
+  --color-surface-container: #eef1f6;
+  --color-surface-container-high: #e5e9f0;
+  --color-surface-container-highest: #dde2ea;
+  --color-surface-variant: #e8ecf2;
+  --color-surface: #eef1f6;
+  --color-outline-variant: #dde3ec;
+  --color-primary: #0b1f3a;
+  --color-secondary: #1f5ea8;
+  --color-primary-container: #133a73;
+  --color-on-primary-container: #ffffff;
+  --adm-shadow: 0 1px 2px rgb(11 31 58 / 0.04), 0 8px 24px rgb(11 31 58 / 0.05);
+  --adm-shadow-hover: 0 2px 4px rgb(11 31 58 / 0.05), 0 16px 36px rgb(11 31 58 / 0.09);
+  background: #f3f5f9;
+}
+
+/* Tarjetas y contenedores blancos: borde fino, sombra suave, esquinas amplias */
+.adm-shell main [class*='bg-surface-container-lowest'],
+.adm-shell main [class*='rounded-2xl'][class*='bg-white'],
+.adm-shell main [class*='rounded-3xl'][class*='bg-white'] {
+  box-shadow: var(--adm-shadow);
+}
+.adm-shell main [class*='rounded-2xl'][class*='border-black/10'],
+.adm-shell main [class*='rounded-3xl'][class*='border-black/10'] {
+  border-color: #e3e8ef;
+}
+.adm-shell main a[class*='bg-surface-container-lowest'],
+.adm-shell main .adm-card-hover {
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.adm-shell main a[class*='bg-surface-container-lowest']:hover,
+.adm-shell main .adm-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--adm-shadow-hover);
+}
+
+/* Tablas: encabezado limpio, filas con hover suave */
+.adm-shell main table thead tr {
+  background: #f7f9fc;
+}
+.adm-shell main table th {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: #6b7686;
+}
+.adm-shell main table tbody tr {
+  transition: background-color 0.15s;
+}
+.adm-shell main table tbody tr:hover {
+  background: #f5f8fd;
+}
+
+/* Campos de formulario: foco visible con el azul de la marca */
+.adm-shell main input:not([type='checkbox']):not([type='radio']):not([type='file']):focus,
+.adm-shell main select:focus,
+.adm-shell main textarea:focus {
+  outline: none;
+  border-color: #1f5ea8;
+  box-shadow: 0 0 0 4px rgb(31 94 168 / 0.12);
+}
+.adm-shell main input, .adm-shell main select, .adm-shell main textarea {
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+/* Botones principales: leve elevación al pasar el mouse */
+.adm-shell main button[class*='bg-primary'], .adm-shell main a[class*='bg-primary'] {
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s, opacity 0.2s;
+}
+.adm-shell main button[class*='bg-primary']:not(:disabled):hover, .adm-shell main a[class*='bg-primary']:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgb(19 58 115 / 0.25);
+}
+
+/* Entrada suave de cada página */
+@keyframes adm-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.adm-enter { animation: adm-enter 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* Menú lateral oscuro */
+.adm-nav-link { position: relative; transition: background-color 0.2s, color 0.2s; }
+.adm-nav-link::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  width: 4px;
+  height: 0;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #2b93d1, #12a04a 35%, #eeab52 65%, #d6006f);
+  transform: translateY(-50%);
+  transition: height 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.adm-nav-link[aria-current='page']::before { height: 60%; }
+.adm-nav-link .material-symbols-outlined { transition: transform 0.2s; }
+.adm-nav-link:hover .material-symbols-outlined { transform: scale(1.08); }
+.adm-nav-scroll { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.15) transparent; }
+
+/* Cajón del menú en celular */
+@keyframes adm-drawer { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes adm-fade { from { opacity: 0; } to { opacity: 1; } }
+.adm-drawer { animation: adm-drawer 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.adm-fade { animation: adm-fade 0.25s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-enter, .adm-drawer, .adm-fade { animation: none; }
+  .adm-shell main a[class*='bg-surface-container-lowest']:hover,
+  .adm-shell main .adm-card-hover:hover,
+  .adm-shell main button[class*='bg-primary']:hover,
+  .adm-shell main a[class*='bg-primary']:hover { transform: none; }
+}

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
+import { Pagination, pageSlice, readPage } from '@/components/admin/Pagination';
 
 export const revalidate = 0;
 
@@ -18,8 +19,9 @@ interface Resp {
   contact: { id: string; name: string | null; phone: string | null; email: string | null } | null;
 }
 
-export default async function RespuestasPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function RespuestasPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ pagina?: string }> }) {
   const { id } = await params;
+  const { pagina } = await searchParams;
   const { data: quiz } = await supabaseAdmin.from('quizzes').select('id, title, slug').eq('id', id).maybeSingle();
   if (!quiz) notFound();
   const { data } = await supabaseAdmin
@@ -62,7 +64,7 @@ export default async function RespuestasPage({ params }: { params: Promise<{ id:
         <div className="p-10 text-center rounded-3xl border border-black/10 bg-white text-neutral-500">Todavía nadie ha respondido este cuestionario.</div>
       ) : (
         <div className="space-y-3">
-          {responses.map((r) => (
+          {pageSlice(responses, readPage(pagina), 25).items.map((r) => (
             <details key={r.id} className="group rounded-2xl border border-black/10 bg-white">
               <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-6 gap-y-1 p-4">
                 <span className="min-w-[180px] flex-1">
@@ -94,6 +96,10 @@ export default async function RespuestasPage({ params }: { params: Promise<{ id:
               </ol>
             </details>
           ))}
+          {(() => {
+            const view = pageSlice(responses, readPage(pagina), 25);
+            return <Pagination basePath={`/admin/cuestionarios/${id}/respuestas`} page={view.page} totalPages={view.totalPages} total={view.total} pageSize={25} label="respuestas" />;
+          })()}
         </div>
       )}
     </div>

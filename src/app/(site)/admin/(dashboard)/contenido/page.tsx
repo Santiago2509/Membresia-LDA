@@ -3,10 +3,12 @@ import Link from 'next/link';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { DeleteContentButton } from './DeleteContentButton';
+import { Pagination, pageSlice, readPage } from '@/components/admin/Pagination';
 
 export const revalidate = 0; 
 
-export default async function AdminContenidoPage() {
+export default async function AdminContenidoPage({ searchParams }: { searchParams: Promise<{ pagina?: string }> }) {
+  const { pagina } = await searchParams;
   // Consultar todos los contenidos con supabaseAdmin para evitar restricciones de RLS
   const { data: contents, error } = await supabaseAdmin
     .from('content')
@@ -56,7 +58,7 @@ export default async function AdminContenidoPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-outline-variant/30">
-                {contents.map((item) => (
+                {pageSlice(contents, readPage(pagina), 20).items.map((item) => (
                   <tr key={item.id} className="hover:bg-surface-container/30 transition-colors">
                     <td className="p-4">
                       <div className="flex items-center gap-4">
@@ -122,6 +124,12 @@ export default async function AdminContenidoPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+          <div className="border-t border-outline-variant/30 px-4 py-2">
+            {(() => {
+              const view = pageSlice(contents, readPage(pagina), 20);
+              return <Pagination basePath="/admin/contenido" page={view.page} totalPages={view.totalPages} total={view.total} pageSize={20} label="lecciones" />;
+            })()}
           </div>
         </div>
       ) : (

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
+import { Pagination, pageSlice, readPage } from '@/components/admin/Pagination';
 import { bogotaDayStart } from '@/lib/analytics';
 import { RECORDING_RETENTION_DAYS, formatDuration } from '@/lib/replay';
 import { StatsTabs } from '../StatsTabs';
@@ -34,7 +35,7 @@ const regionNames = (() => {
   }
 })();
 
-type Search = { dias?: string; wa?: string; disp?: string; cortas?: string };
+type Search = { dias?: string; wa?: string; disp?: string; cortas?: string; pagina?: string };
 
 export default async function GrabacionesPage({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
@@ -58,6 +59,7 @@ export default async function GrabacionesPage({ searchParams }: { searchParams: 
   const duration = (r: Rec) => (r.first_ts && r.last_ts ? r.last_ts - r.first_ts : 0);
   // Las de menos de 5 segundos casi nunca dicen nada: se ocultan salvo que se pidan
   const rows = showShort ? all : all.filter((r) => duration(r) >= 5000 || r.clicks > 0);
+  const view = pageSlice(rows, readPage(sp.pagina), 25);
 
   const link = (patch: Partial<Search>) => {
     const q = new URLSearchParams();
@@ -128,7 +130,7 @@ export default async function GrabacionesPage({ searchParams }: { searchParams: 
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-black/5">
-                  {rows.map((r) => (
+                  {view.items.map((r) => (
                     <tr key={r.id} className="hover:bg-neutral-50">
                       <td className="whitespace-nowrap px-4 py-3 text-neutral-700">{fmtDate.format(new Date(r.created_at))}</td>
                       <td className="max-w-[260px] px-4 py-3">
@@ -151,6 +153,17 @@ export default async function GrabacionesPage({ searchParams }: { searchParams: 
                   ))}
                 </tbody>
               </table>
+              <div className="border-t border-outline-variant/30 px-4 py-2">
+                <Pagination
+                  basePath="/admin/estadisticas/grabaciones"
+                  page={view.page}
+                  totalPages={view.totalPages}
+                  total={view.total}
+                  pageSize={25}
+                  params={{ dias: String(days), wa: onlyWa ? '1' : undefined, disp: device || undefined, cortas: showShort ? '1' : undefined }}
+                  label="grabaciones"
+                />
+              </div>
             </div>
           )}
         </>

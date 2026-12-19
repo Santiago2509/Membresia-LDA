@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Pagination } from '@/components/admin/Pagination';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
@@ -134,13 +135,17 @@ export default async function ContactosPage({ searchParams }: { searchParams: Pr
               </table>
             </div>
           )}
-          {total > PAGE && (
-            <div className="flex items-center justify-between text-sm">
-              {page > 0 ? <Link href={link({ p: page - 1 })} className="font-semibold text-[#133a73]">← Anteriores</Link> : <span />}
-              <span className="text-neutral-500">Página {page + 1} de {Math.ceil(total / PAGE)}</span>
-              {(page + 1) * PAGE < total ? <Link href={link({ p: page + 1 })} className="font-semibold text-[#133a73]">Siguientes →</Link> : <span />}
-            </div>
-          )}
+          <Pagination
+            basePath="/admin/contactos"
+            page={page + 1}
+            totalPages={Math.max(1, Math.ceil(total / PAGE))}
+            total={total}
+            pageSize={PAGE}
+            params={{ q: q || undefined, estado: estado || undefined }}
+            param="p"
+            firstPage={0}
+            label="contactos"
+          />
         </>
       )}
     </div>

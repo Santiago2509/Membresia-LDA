@@ -1,6 +1,7 @@
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
+import { Pagination, pageSlice, readPage } from '@/components/admin/Pagination';
 
 export const revalidate = 0;
 
@@ -34,7 +35,8 @@ function processingResult(event: WebhookEvent) {
   return { label: 'Error', tone: 'text-error' };
 }
 
-export default async function AdminPagosPage() {
+export default async function AdminPagosPage({ searchParams }: { searchParams: Promise<{ pagina?: string }> }) {
+  const { pagina } = await searchParams;
   const { data, error } = await supabaseAdmin
     .from('webhook_events')
     .select('id, epayco_reference, status, payload, error_message, created_at')
@@ -44,6 +46,7 @@ export default async function AdminPagosPage() {
   const events = (data || []) as WebhookEvent[];
   const accepted = events.filter((e) => paymentResult(e.payload || {}).label === 'Aceptado').length;
   const withError = events.filter((e) => e.status === 'failed' && !e.error_message?.startsWith('Omitido')).length;
+  const view = pageSlice(events, readPage(pagina), 25);
 
   return (
     <div className="max-w-6xl mx-auto space-y-8 pb-10">
@@ -95,7 +98,7 @@ export default async function AdminPagosPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-outline-variant/30">
-                {events.map((event) => {
+                {view.items.map((event) => {
                   const p = event.payload || {};
                   const name = `${p.x_customer_name || ''} ${p.x_customer_last_name || ''}`.trim();
                   const email = p.x_customer_email || p.email || p.customer_email || 'Sin correo';
@@ -138,6 +141,9 @@ export default async function AdminPagosPage() {
                 })}
               </tbody>
             </table>
+          </div>
+          <div className="border-t border-outline-variant/30 px-4 py-2">
+            <Pagination basePath="/admin/pagos" page={view.page} totalPages={view.totalPages} total={view.total} pageSize={25} label="avisos" />
           </div>
           <div className="p-4 border-t border-outline-variant/30 font-label-xs text-on-surface-variant text-center">
             <strong>Cobro</strong> es lo que respondió ePayco. <strong>Plataforma</strong> es lo que hizo la página con el aviso:

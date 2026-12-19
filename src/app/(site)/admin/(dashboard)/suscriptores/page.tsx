@@ -2,6 +2,7 @@ import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { SuspendButton } from './SuspendButton';
+import { Pagination, pageSlice, readPage } from '@/components/admin/Pagination';
 import { countMembershipStates, getMembershipState, MEMBERSHIP_STATE_LABEL, type MembershipState } from '@/lib/membership';
 
 const STATE_BADGE: Record<MembershipState, { box: string; dot: string }> = {
@@ -14,7 +15,8 @@ const STATE_BADGE: Record<MembershipState, { box: string; dot: string }> = {
 
 export const revalidate = 0;
 
-export default async function AdminSuscriptoresPage() {
+export default async function AdminSuscriptoresPage({ searchParams }: { searchParams: Promise<{ pagina?: string }> }) {
+  const { pagina } = await searchParams;
   // Fetch memberships joined with profiles
   const { data: memberships, error } = await supabaseAdmin
     .from('memberships')
@@ -24,6 +26,7 @@ export default async function AdminSuscriptoresPage() {
   // Estadísticas
   // Al día = pagada y vigente; Pendientes de pago = vencida o cobro fallido; Suspendidas = por un admin
   const counts = countMembershipStates(memberships || []);
+  const view = pageSlice(memberships || [], readPage(pagina), 20);
 
   return (
     <div className="max-w-6xl mx-auto space-y-8 pb-10">
@@ -72,7 +75,7 @@ export default async function AdminSuscriptoresPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-outline-variant/30">
-                {memberships.map((sub) => {
+                {view.items.map((sub) => {
                   const profile = sub.profiles as any;
                   const email = profile?.email || 'Sin correo';
                   const name = profile?.full_name || email.split('@')[0];
@@ -137,6 +140,9 @@ export default async function AdminSuscriptoresPage() {
                 })}
               </tbody>
             </table>
+          </div>
+          <div className="border-t border-outline-variant/30 px-4 py-2">
+            <Pagination basePath="/admin/suscriptores" page={view.page} totalPages={view.totalPages} total={view.total} pageSize={20} label="suscriptores" />
           </div>
           {/* Footer de la tabla */}
           <div className="px-4 py-3 bg-surface-container/30 border-t border-outline-variant/30 text-right">

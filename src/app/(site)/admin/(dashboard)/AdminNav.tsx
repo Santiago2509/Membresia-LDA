@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import SignOutButton from '@/components/SignOutButton';
@@ -147,155 +147,130 @@ export function AdminNav({ adminEmail, sections, roleLabel }: { adminEmail: stri
     return pathname.startsWith(href);
   };
 
+  // El cajón del celular se cierra solo al cambiar de página y bloquea el scroll de fondo
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
+
+  const initial = (adminEmail || 'A').charAt(0).toUpperCase();
+
+  const brand = (
+    <Link href="/admin" className="group flex items-center gap-3" aria-label="Libre de Ansiedad, inicio del panel">
+      <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white shadow-[0_6px_18px_rgba(0,0,0,0.25)] transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">
+        <img src="/logo-mark.png" alt="" className="h-8 w-auto" />
+      </span>
+      <span className="leading-tight">
+        <span className="block font-display text-[19px] text-white">Libre de Ansiedad</span>
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45">Panel</span>
+      </span>
+    </Link>
+  );
+
+  const nav = (onNavigate?: () => void) => (
+    <div className="space-y-6">
+      {links.map((section) => (
+        <div key={section.group}>
+          <span className="mb-2 block px-3 text-[11px] font-bold uppercase tracking-[0.16em] text-white/35">{section.group}</span>
+          <nav className="space-y-0.5">
+            {section.items.map((item) => {
+              const active = isLinkActive(item.href, item.exact);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  prefetch={false}
+                  onClick={onNavigate}
+                  aria-current={active ? 'page' : undefined}
+                  className={`adm-nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] ${
+                    active ? 'bg-white/[0.12] font-semibold text-white' : 'text-white/65 hover:bg-white/[0.06] hover:text-white'
+                  }`}
+                >
+                  <span className={`material-symbols-outlined text-[20px] ${active ? 'text-white' : 'text-white/55'}`}>{item.icon}</span>
+                  <span className="truncate">{item.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      ))}
+    </div>
+  );
+
+  const account = (
+    <div className="rounded-2xl bg-white/[0.06] p-3">
+      <div className="flex items-center gap-3">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#2b93d1] to-[#133a73] text-sm font-bold text-white ring-2 ring-white/15">
+          {initial}
+        </span>
+        <div className="min-w-0">
+          <p className="truncate text-[13px] font-semibold text-white">{adminEmail}</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#7fc0ea]">{roleLabel}</p>
+        </div>
+      </div>
+      <div className="mt-3 flex gap-2">
+        <Link
+          href="/"
+          target="_blank"
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-white/[0.08] px-3 py-2 text-[12px] font-semibold text-white/80 transition-colors hover:bg-white/[0.14] hover:text-white"
+        >
+          <span className="material-symbols-outlined text-[16px]">open_in_new</span>
+          Ver sitio
+        </Link>
+        <SignOutButton
+          type="admin"
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-white/[0.08] px-3 py-2 text-[12px] font-semibold text-white/80 transition-colors hover:bg-[#d6006f]/25 hover:text-white"
+        >
+          <span className="material-symbols-outlined text-[16px]">logout</span>
+          <span>Salir</span>
+        </SignOutButton>
+      </div>
+    </div>
+  );
+
   return (
     <>
-      {/* Top bar for Mobile */}
-      <header className="md:hidden bg-surface-container-lowest/90 backdrop-blur-xl border-b border-outline-variant/30 px-4 py-3 flex items-center justify-between sticky top-0 z-40">
-        <Link href="/" className="inline-flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary">
-            <span className="material-symbols-outlined text-[18px]">admin_panel_settings</span>
-          </div>
-          <span className="font-headline-sm text-title-sm text-primary font-bold">
-            Libre de Ansiedad
-          </span>
-        </Link>
+      {/* Barra superior en celular */}
+      <header className="sticky top-0 z-40 flex items-center justify-between bg-[#0b1f3a] px-4 py-3 shadow-lg md:hidden">
+        {brand}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="p-2 rounded-lg bg-surface-container text-on-surface"
-          aria-label="Abrir menú"
+          className="rounded-xl bg-white/10 p-2 text-white transition-colors hover:bg-white/20"
+          aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
+          aria-expanded={mobileOpen}
         >
-          <span className="material-symbols-outlined text-[24px]">
-            {mobileOpen ? 'close' : 'menu'}
-          </span>
+          <span className="material-symbols-outlined text-[24px]">{mobileOpen ? 'close' : 'menu'}</span>
         </button>
       </header>
 
-      {/* Mobile Drawer */}
+      {/* Cajón del menú en celular */}
       {mobileOpen && (
-        <div className="md:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex">
-          <div className="w-72 bg-surface-container-lowest h-full p-6 flex flex-col justify-between gap-6 overflow-y-auto shadow-2xl">
-            <div>
-              <div className="flex justify-between items-center mb-6">
-                <Link href="/" className="inline-flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary">
-                    <span className="material-symbols-outlined text-[18px]">admin_panel_settings</span>
-                  </div>
-                  <span className="font-headline-sm text-title-sm text-primary font-bold">
-                    Admin
-                  </span>
-                </Link>
-                <button
-                  onClick={() => setMobileOpen(false)}
-                  className="p-1 rounded-md text-on-surface-variant"
-                >
-                  <span className="material-symbols-outlined text-[22px]">close</span>
-                </button>
-              </div>
-
-              <div className="space-y-6">
-                {links.map((section) => (
-                  <div key={section.group}>
-                    <span className="px-3 text-label-xs font-bold uppercase tracking-wider text-on-surface-variant/60 mb-2 block">
-                      {section.group}
-                    </span>
-                    <nav className="space-y-1">
-                      {section.items.map((item) => {
-                        const active = isLinkActive(item.href, item.exact);
-                        return (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            prefetch={false}
-                            onClick={() => setMobileOpen(false)}
-                            className={`flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-md text-label-md transition-all ${
-                              active
-                                ? 'bg-primary-container text-on-primary-container font-bold shadow-sm'
-                                : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
-                            }`}
-                          >
-                            <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
-                            <span>{item.label}</span>
-                          </Link>
-                        );
-                      })}
-                    </nav>
-                  </div>
-                ))}
-              </div>
+        <div className="fixed inset-0 z-50 flex md:hidden">
+          <div className="adm-drawer flex h-full w-[86%] max-w-[300px] flex-col gap-6 overflow-y-auto bg-[#0b1f3a] p-5 shadow-2xl adm-nav-scroll">
+            <div className="flex items-center justify-between">
+              {brand}
+              <button onClick={() => setMobileOpen(false)} className="rounded-lg p-1.5 text-white/70 hover:bg-white/10" aria-label="Cerrar menú">
+                <span className="material-symbols-outlined text-[22px]">close</span>
+              </button>
             </div>
-
-            <div className="pt-4 border-t border-outline-variant/30">
-              <p className="text-label-xs text-on-surface-variant font-bold truncate">{adminEmail}</p>
-              <p className="text-label-xs text-secondary font-bold uppercase tracking-wider">{roleLabel}</p>
-              <SignOutButton
-                type="admin"
-                className="mt-3 flex items-center gap-2 px-3 py-2 text-error font-label-md font-bold hover:bg-error/10 rounded-xl transition-colors"
-              >
-                <span className="material-symbols-outlined text-[20px]">logout</span>
-                <span>Cerrar sesión</span>
-              </SignOutButton>
-            </div>
+            <div className="flex-1">{nav(() => setMobileOpen(false))}</div>
+            {account}
           </div>
-          <div className="flex-1" onClick={() => setMobileOpen(false)} />
+          <div className="adm-fade flex-1 bg-[#0b1f3a]/50 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
         </div>
       )}
 
-      {/* Desktop Sidebar */}
-      <aside className="w-72 bg-surface-container-lowest/80 backdrop-blur-xl border-r border-outline-variant/30 flex-col justify-between hidden md:flex shrink-0 pt-8 pb-4 h-screen sticky top-0 shadow-[4px_0_24px_rgba(19,42,74,0.02)]">
-        <div className="px-6 pb-8">
-          <Link href="/" className="inline-flex items-center gap-space-sm group">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-              <span className="material-symbols-outlined text-on-primary text-[18px]">admin_panel_settings</span>
-            </div>
-            <span className="font-headline-sm text-title-md text-primary tracking-tight font-bold">
-              Libre de Ansiedad
-            </span>
-          </Link>
+      {/* Menú lateral en computador */}
+      <aside className="sticky top-0 hidden h-screen w-[272px] shrink-0 flex-col bg-[#0b1f3a] md:flex">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -left-20 -top-24 h-64 w-64 rounded-full bg-[#2b93d1]/20 blur-3xl" />
+          <div className="absolute -bottom-24 -right-16 h-56 w-56 rounded-full bg-[#d6006f]/10 blur-3xl" />
         </div>
-
-        <div className="flex-1 min-h-0 px-4 space-y-5 overflow-y-auto">
-          {links.map((section) => (
-            <div key={section.group}>
-              <span className="px-4 text-label-xs font-bold uppercase tracking-wider text-on-surface-variant/60 mb-2 block">
-                {section.group}
-              </span>
-              <nav className="space-y-1">
-                {section.items.map((item) => {
-                  const active = isLinkActive(item.href, item.exact);
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      prefetch={false}
-                      className={`flex items-center gap-3 px-4 py-2.5 rounded-xl font-label-md text-label-md transition-all ${
-                        active
-                          ? 'bg-primary-container text-on-primary-container font-bold shadow-sm'
-                          : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
-                      }`}
-                    >
-                      <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
-                      <span>{item.label}</span>
-                    </Link>
-                  );
-                })}
-              </nav>
-            </div>
-          ))}
-        </div>
-
-        <div className="px-4 pt-6 border-t border-outline-variant/30 mt-4">
-          <div className="px-4 py-2 mb-2">
-            <p className="text-label-xs text-on-surface-variant font-bold truncate">{adminEmail}</p>
-            <p className="text-label-xs text-secondary font-bold uppercase tracking-wider">{roleLabel}</p>
-          </div>
-          <SignOutButton
-            type="admin"
-            className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-error font-label-md text-label-md transition-all group"
-          >
-            <span className="material-symbols-outlined text-[20px] group-hover:text-error transition-colors">logout</span>
-            <span>Cerrar sesión</span>
-          </SignOutButton>
-        </div>
+        <div className="relative px-6 pb-6 pt-7">{brand}</div>
+        <div className="adm-nav-scroll relative min-h-0 flex-1 overflow-y-auto px-4 pb-4">{nav()}</div>
+        <div className="relative border-t border-white/[0.08] p-4">{account}</div>
       </aside>
     </>
   );

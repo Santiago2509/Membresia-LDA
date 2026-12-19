@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Pagination, pageSlice, readPage } from '@/components/admin/Pagination';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { requireSection } from '@/lib/authAdmin';
 import { ADMIN_SECTIONS } from '@/lib/adminAccess';
@@ -47,7 +48,7 @@ function since(days: number) {
   return new Date(new Date(`${today}T00:00:00-05:00`).getTime() - (days - 1) * 86400000).toISOString();
 }
 
-type Search = { dias?: string; quien?: string; seccion?: string };
+type Search = { dias?: string; quien?: string; seccion?: string; pagina?: string };
 
 export default async function HistorialPage({ searchParams }: { searchParams: Promise<Search> }) {
   await requireSection('historial');
@@ -71,6 +72,7 @@ export default async function HistorialPage({ searchParams }: { searchParams: Pr
   ]);
   const missing = Boolean(error && /admin_activity|schema cache|relation/i.test(error.message));
   const rows = (data || []) as Activity[];
+  const view = pageSlice(rows, readPage(sp.pagina), 30);
   const actors = [...new Set((people || []).map((p) => p.actor_email).filter(Boolean) as string[])].sort();
 
   const link = (patch: Partial<Search>) => {
@@ -125,7 +127,7 @@ export default async function HistorialPage({ searchParams }: { searchParams: Pr
             </div>
           ) : (
             <ol className="divide-y divide-black/5 overflow-hidden rounded-2xl border border-black/10 bg-white">
-              {rows.map((r) => (
+              {view.items.map((r) => (
                 <li key={r.id} className="flex flex-col gap-1 p-4 sm:flex-row sm:items-start sm:gap-4">
                   <span className="w-32 shrink-0 text-xs tabular-nums text-neutral-500 sm:pt-0.5">{fmt.format(new Date(r.created_at))}</span>
                   <div className="min-w-0 flex-1 text-sm">
@@ -141,6 +143,15 @@ export default async function HistorialPage({ searchParams }: { searchParams: Pr
               ))}
             </ol>
           )}
+          <Pagination
+            basePath="/admin/historial"
+            page={view.page}
+            totalPages={view.totalPages}
+            total={view.total}
+            pageSize={30}
+            params={{ dias: String(days), quien: who || undefined, seccion: section || undefined }}
+            label="acciones"
+          />
           {rows.length === 500 && <p className="text-xs text-neutral-500">Se muestran las 500 acciones más recientes. Usa los filtros para ver más atrás.</p>}
         </>
       )}

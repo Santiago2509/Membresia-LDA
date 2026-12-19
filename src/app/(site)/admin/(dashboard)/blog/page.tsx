@@ -2,10 +2,11 @@ import Link from 'next/link';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
+import { Pagination } from '@/components/admin/Pagination';
 
 export const revalidate = 0;
 
-const PAGE_SIZE = 50;
+const PAGE_SIZE = 25;
 
 export default async function AdminBlogPage({ searchParams }: { searchParams: Promise<{ q?: string; pagina?: string }> }) {
   const { q, pagina } = await searchParams;
@@ -91,13 +92,7 @@ export default async function AdminBlogPage({ searchParams }: { searchParams: Pr
               </table>
             </div>
           )}
-          {totalPages > 1 && (
-            <div className="flex items-center justify-center gap-4 text-sm">
-              {page > 1 && <Link href={`/admin/blog?${new URLSearchParams({ ...(q ? { q } : {}), pagina: String(page - 1) })}`}>← Anterior</Link>}
-              <span>Página {page} de {totalPages}</span>
-              {page < totalPages && <Link href={`/admin/blog?${new URLSearchParams({ ...(q ? { q } : {}), pagina: String(page + 1) })}`}>Siguiente →</Link>}
-            </div>
-          )}
+          <Pagination basePath="/admin/blog" page={page} totalPages={totalPages} total={count || 0} pageSize={PAGE_SIZE} params={{ q }} label="artículos" />
         </>
       )}
     </div>
