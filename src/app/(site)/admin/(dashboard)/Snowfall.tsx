@@ -1,11 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 
 const KEY = 'lda_admin_snow_off';
 
 /** Temporada navideña: del 1 de diciembre al 6 de enero (Reyes). */
-function isSeason(d = new Date()) {
+export function isSeason(d = new Date()) {
   const m = d.getMonth();
   return m === 11 || (m === 0 && d.getDate() <= 6);
 }
@@ -145,5 +145,37 @@ export function Snowfall() {
         {!on && <FlakeShapes />}
       </button>
     </>
+  );
+}
+
+/** Gorrito navideño para el logo del panel (solo en temporada). */
+export function SantaHat({ className = '' }: { className?: string }) {
+  const [show, setShow] = useState(false);
+  // Id propio: el gorro aparece en el menú de celular y en el de computador
+  const red = `adm-hat-red-${useId().replace(/:/g, '')}`;
+  useEffect(() => {
+    // Se decide en el navegador, con la fecha de quien mira el panel
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setShow(isSeason());
+  }, []);
+  if (!show) return null;
+  return (
+    <svg viewBox="0 0 64 56" aria-hidden className={`adm-hat pointer-events-none absolute ${className}`}>
+      <defs>
+        <linearGradient id={red} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ef3b3b" />
+          <stop offset="1" stopColor="#b3121f" />
+        </linearGradient>
+      </defs>
+      {/* Cuerpo del gorro, con la punta caída hacia la derecha */}
+      <path d="M9 44C11 27 22 11 40 7c11-2.5 19 3 19 12-4.5-2.5-10.5-1-12.5 5L50 44Z" fill={`url(#${red})`} />
+      <path d="M40 7c11-2.5 19 3 19 12-4.5-2.5-10.5-1-12.5 5C45 15 43 10 40 7Z" fill="#9e0f1b" opacity="0.45" />
+      {/* Borde de peluche */}
+      <rect x="3" y="39" width="52" height="13" rx="6.5" fill="#ffffff" />
+      <path d="M8 45.5h42" stroke="#e6edf5" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="0.1 6" />
+      {/* Pompón */}
+      <circle cx="58" cy="21" r="6.5" fill="#ffffff" />
+      <circle cx="56.5" cy="19.5" r="2.2" fill="#e6edf5" />
+    </svg>
   );
 }

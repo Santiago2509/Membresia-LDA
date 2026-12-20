@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import SignOutButton from '@/components/SignOutButton';
+import { SantaHat } from './Snowfall';
 import { SECTION_HOME, type AdminSection } from '@/lib/adminAccess';
 
 export function AdminNav({ adminEmail, sections, roleLabel }: { adminEmail: string; sections: AdminSection[]; roleLabel: string }) {
@@ -159,8 +160,9 @@ export function AdminNav({ adminEmail, sections, roleLabel }: { adminEmail: stri
 
   const brand = (
     <Link href="/admin" className="group flex items-center gap-3" aria-label="Libre de Ansiedad, inicio del panel">
-      <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white shadow-[0_6px_18px_rgba(0,0,0,0.25)] transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">
+      <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white shadow-[0_6px_18px_rgba(0,0,0,0.25)] transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">
         <img src="/logo-mark.png" alt="" className="h-8 w-auto" />
+        <SantaHat className="-right-3 -top-[18px] h-[30px] w-[34px]" />
       </span>
       <span className="leading-tight">
         <span className="block font-display text-[19px] text-white">Libre de Ansiedad</span>

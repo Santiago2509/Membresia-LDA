@@ -448,6 +448,9 @@ input[type='file']:disabled {
   animation-iteration-count: infinite;
   will-change: transform;
 }
+/* Gorrito navideño del logo: se mece suave al pasar el mouse */
+.adm-hat { transform: rotate(14deg); transform-origin: 30% 85%; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3)); transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.group:hover .adm-hat { transform: rotate(4deg) translateY(-1px); }
 .adm-flake-light { color: #ffffff; filter: drop-shadow(0 0 2px rgba(19, 58, 115, 0.35)); }
 @media (prefers-reduced-motion: reduce) {
   .adm-snow { display: none; }
