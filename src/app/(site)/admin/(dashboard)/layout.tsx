@@ -3,6 +3,7 @@ import { verifyAdmin } from '@/lib/authAdmin';
 import { AdminNav } from './AdminNav';
 import { ROLE_LABEL } from '@/lib/adminAccess';
 import { IgnoreThisBrowser } from '@/components/SiteAnalytics';
+import { Snowfall } from './Snowfall';
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const auth = await verifyAdmin();
@@ -19,6 +20,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <AdminNav adminEmail={adminEmail || ''} sections={auth.access.sections} roleLabel={ROLE_LABEL[auth.access.role]} />
       {/* Las visitas de quien administra no se cuentan en las estadísticas */}
       <IgnoreThisBrowser />
+      {/* Nieve de fondo en temporada navideña (1 dic – 6 ene) */}
+      <Snowfall />
 
       <div className="relative flex min-w-0 flex-1 flex-col">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-[#e4ecf7] to-transparent" />
