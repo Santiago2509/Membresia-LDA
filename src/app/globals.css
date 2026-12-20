@@ -434,28 +434,21 @@ input[type='file']:disabled {
 
 /* Nieve navideña del panel (fondo, sin clics) */
 @keyframes adm-snowfall {
-  0% { transform: translate3d(0, -5vh, 0) rotate(0deg); }
-  50% { transform: translate3d(calc(var(--drift, 0px) * 0.5), 50vh, 0) rotate(180deg); }
-  100% { transform: translate3d(var(--drift, 0px), 105vh, 0) rotate(360deg); }
+  0% { transform: translate3d(0, -40px, 0) rotate(0deg); }
+  50% { transform: translate3d(calc(var(--drift, 0px) * 0.5), 50vh, 0) rotate(calc(var(--spin, 180deg) * 0.5)); }
+  100% { transform: translate3d(var(--drift, 0px), calc(100vh + 40px), 0) rotate(var(--spin, 180deg)); }
 }
 .adm-flake {
   position: absolute;
-  top: -12px;
-  border-radius: 9999px;
-  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #e3f0fc 40%, #a9cdee 75%, rgba(169, 205, 238, 0) 100%);
-  box-shadow: 0 0 8px rgba(43, 147, 209, 0.45);
+  top: 0;
+  color: #8bbde8;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.9));
   animation-name: adm-snowfall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   will-change: transform;
 }
-.adm-flake-star {
-  background: none;
-  box-shadow: none;
-  line-height: 1;
-  color: #8fc0ea;
-  text-shadow: 0 0 6px rgba(255, 255, 255, 0.9), 0 0 2px rgba(19, 58, 115, 0.25);
-}
+.adm-flake-light { color: #ffffff; filter: drop-shadow(0 0 2px rgba(19, 58, 115, 0.35)); }
 @media (prefers-reduced-motion: reduce) {
   .adm-snow { display: none; }
 }
