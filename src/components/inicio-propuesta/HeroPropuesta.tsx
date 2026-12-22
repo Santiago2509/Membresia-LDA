@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { Icon, type IconName } from '../ui/Icon';
 import { EPAYCO_PLAN_URL } from '@/lib/membership';
+import { TEAM } from '@/lib/team';
 import { LOGO_SVG } from './logoSvg';
 
 /** Retraso de la animación de cada elemento. */
@@ -13,25 +14,25 @@ const FEATURES: { title: string; icon: IconName; color: string; pos: string }[] 
     title: 'Psicólogos especializados',
     icon: 'users',
     color: '#12a04a',
-    pos: 'lg:left-[-5%] lg:top-[10%]',
+    pos: 'lg:left-0 lg:top-[22%]',
   },
   {
     title: 'Sesiones online',
     icon: 'home',
     color: '#2b93d1',
-    pos: 'lg:right-[-4%] lg:top-[40%]',
+    pos: 'lg:left-[5%] lg:top-[38%]',
   },
   {
     title: 'Sin medicamentos',
     icon: 'heart',
     color: '#d6006f',
-    pos: 'lg:left-[-2%] lg:top-[58%]',
+    pos: 'lg:left-[1%] lg:top-[54%]',
   },
   {
     title: 'A tu ritmo, desde casa',
     icon: 'calendar',
     color: '#eeab52',
-    pos: 'lg:right-[-2%] lg:top-[74%]',
+    pos: 'lg:left-[6%] lg:top-[70%]',
   },
 ];
 
@@ -88,8 +89,9 @@ export function HeroPropuesta() {
             <em className="font-normal italic text-brand">Para que vuelvas a vivir con calma.</em>
           </h1>
 
-          <p className="lp-up mt-5 max-w-lg text-xl leading-relaxed text-body" style={delay(0.6)}>
-            Terapia online y una membresía para manejar tu ansiedad desde casa.
+          <p className="lp-up mt-5 max-w-xl text-lg leading-relaxed text-body sm:text-xl" style={delay(0.6)}>
+            Un equipo de psicólogos clínicos especializados en ansiedad, ataques de pánico y estrés. Te acompañamos con
+            terapia online 1 a 1 y con una membresía de videos, audios y guías para avanzar desde casa.
           </p>
 
           <div className="lp-up mt-8 flex flex-col gap-3 sm:flex-row" style={delay(0.75)}>
@@ -108,11 +110,25 @@ export function HeroPropuesta() {
               Hablar con un psicólogo
             </a>
           </div>
+
+          <div className="lp-up mt-7 flex items-center gap-3" style={delay(0.9)}>
+            <span className="flex -space-x-2.5">
+              {TEAM.map((m) => (
+                <img key={m.id} src={m.photo} alt="" className="h-10 w-10 rounded-full border-2 border-white object-cover object-top" />
+              ))}
+            </span>
+            <p className="text-sm leading-snug text-body sm:text-base">
+              <strong className="font-semibold text-ink">1000+ pacientes</strong> atendidos
+              <span className="mx-1.5 text-ink/30">·</span>
+              <Icon name="spark" className="mr-1 inline h-4 w-4 align-[-2px] text-sun" />
+              <strong className="font-semibold text-ink">4.6/5</strong> de calificación
+            </p>
+          </div>
         </div>
 
         {/* Derecha: Nelson llega desde la derecha, con las ideas clave alrededor */}
         <div className="relative lg:col-span-6 lg:self-end">
-          <div className="relative mx-auto w-full max-w-[280px] sm:max-w-[340px] lg:max-w-[400px]">
+          <div className="relative mx-auto w-full max-w-[280px] sm:max-w-[340px] lg:mr-[-4%] lg:max-w-[380px]">
             <div aria-hidden="true" className="absolute inset-x-[10%] bottom-0 top-[16%] rounded-t-full bg-white/50 blur-2xl" />
             <img
               alt="Psic. Nelson Arturo, fundador de Libre de Ansiedad"
