@@ -1,4 +1,3 @@
-import { AnimatedLogoIntro } from '@/components/AnimatedLogoIntro';
 import { HeroPropuesta } from '@/components/inicio-propuesta/HeroPropuesta';
 import { FAQSection } from '@/components/FAQSection';
 import TherapyCTA from '@/components/TherapyCTA';
@@ -134,12 +133,9 @@ export default async function InicioPropuesta() {
 
   return (
     <>
-      {/* 0. Animación de entrada del logo (se mantiene tal cual) */}
-      <AnimatedLogoIntro />
-
       <div className="relative overflow-hidden bg-[linear-gradient(180deg,#f7f5f0_0%,#eef5f1_16%,#f7f5f0_30%,#edf3f8_46%,#f3eff7_62%,#eef5f1_80%,#f7f5f0_100%)]">
 
-      {/* 1. Primer pantallazo: quiénes somos, qué hacemos y cómo ayudamos */}
+      {/* 1. Primer pantallazo (intro + portada en uno): el logo se forma a la izquierda y Nelson llega desde la derecha */}
       <HeroPropuesta />
 
       {/* 2. Nelson: quién está detrás */}
