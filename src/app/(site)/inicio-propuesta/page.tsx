@@ -169,12 +169,6 @@ export default async function InicioPropuesta() {
               <p className="mt-6 font-semibold text-ink">
                 Nelson Arturo <span className="font-normal text-body">· Psicólogo especialista en ansiedad, fundador</span>
               </p>
-              {/* Dato enviado por el cliente para la propuesta: confirmar con Nelson antes de publicar. */}
-              <p className="mt-6 text-lg leading-relaxed text-body">
-                Magíster y psicólogo clínico con más de 25 años de experiencia. Fundó {CLINIC.name} para ayudar a
-                otras personas a entender su ansiedad y aprender a manejarla con herramientas de la Terapia
-                Cognitivo-Conductual.
-              </p>
             </Reveal>
 
             {/* En el celular: la foto arriba del texto */}
